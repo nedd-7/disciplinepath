@@ -4,10 +4,11 @@ import { Check, X } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { LoadingScreen, useDPGate } from "@/components/dp/app-shell";
-import { MoveFigure } from "@/components/dp/move-figure";
+import { MovePicture } from "@/components/dp/move-picture";
 import { MAIN_BUTTON, SOFT_BUTTON, Stepper } from "@/components/dp/plain";
 import { usePlanAccess } from "@/lib/coaching";
 import { useDP } from "@/lib/dp-store";
+import { hasPicture } from "@/lib/exercise-pictures";
 import { showExercises, type ShownExercise } from "@/lib/exercise-guide";
 import { badgeById } from "@/lib/gamification";
 import { isPerHand, useLifts, useSaveLifts, usesWeight, type Lift } from "@/lib/lifts";
@@ -183,19 +184,17 @@ function Workout({
       </div>
 
       <div className="mt-4 grid flex-1 grid-rows-[auto_1fr] gap-5 lg:grid-cols-2 lg:grid-rows-1 lg:items-center lg:gap-12">
-        <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-3xl bg-black">
-          {exercise.photo ? (
-            <img
-              src={exercise.photo}
-              alt={`How to do it: ${exercise.name}`}
-              className="h-full w-full object-cover"
-            />
-          ) : exercise.drawn ? (
-            <MoveFigure key={exercise.name} name={exercise.name} moving className="h-full w-full" />
-          ) : (
-            <p className="dp-wide p-8 text-center text-2xl text-gold lg:text-4xl">{exercise.tip}</p>
-          )}
-        </div>
+        {hasPicture(exercise.name) ? (
+          <MovePicture
+            key={exercise.name}
+            name={exercise.name}
+            className="aspect-[6/5] w-full rounded-3xl"
+          />
+        ) : (
+          <p className="dp-wide flex aspect-[4/3] w-full items-center justify-center rounded-3xl bg-black p-8 text-center text-2xl text-gold lg:text-4xl">
+            {exercise.tip}
+          </p>
+        )}
 
         <div className="flex flex-col">
           {restUntil ? (
@@ -210,9 +209,7 @@ function Workout({
             <>
               <h1 className="dp-wide text-3xl lg:text-4xl">{exercise.name}</h1>
               <p className="mt-2 text-xl font-semibold">{exercise.amount}</p>
-              {(exercise.photo || exercise.drawn) && (
-                <p className="mt-2 text-neutral-600">{exercise.tip}</p>
-              )}
+              {hasPicture(exercise.name) && <p className="mt-2 text-neutral-600">{exercise.tip}</p>}
               {exercise.insteadOf && (
                 <p className="mt-2 font-semibold">Instead of {exercise.insteadOf}</p>
               )}

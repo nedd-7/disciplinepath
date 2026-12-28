@@ -171,6 +171,17 @@ export function AppShell({
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 text-xs text-muted-foreground">
           <p>DP is coaching guidance, not medical care.</p>
           <p>Copyright ©2026 DP. All rights reserved.</p>
+          <p>
+            <a
+              href="https://repdb.co"
+              target="_blank"
+              rel="noopener nofollow"
+              className="underline underline-offset-2 hover:text-foreground"
+            >
+              Exercise data by RepDB (repdb.co)
+            </a>
+          </p>
+          <p>Food data by USDA FoodData Central</p>
           <p className="flex flex-wrap gap-x-3 gap-y-1">
             <Link to="/terms" className="underline underline-offset-2 hover:text-foreground">
               Terms of Service

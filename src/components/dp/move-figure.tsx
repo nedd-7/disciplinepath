@@ -194,7 +194,7 @@ export function MoveFigure({
   name: string;
   /** Shows the whole move. Otherwise a still picture: the start is faint. */
   moving?: boolean;
-  className?: string;
+  className?: string | undefined;
 }) {
   const still = useNoMotion() || !moving;
   const move = moveFor(name);

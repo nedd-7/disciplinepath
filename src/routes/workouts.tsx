@@ -5,10 +5,11 @@ import { AppShell, LoadingScreen, useDPGate } from "@/components/dp/app-shell";
 import { Folder } from "@/components/dp/folder";
 import { CouldNotLoad, PhotoCard } from "@/components/dp/home-parts";
 import { LiftList } from "@/components/dp/lift-list";
-import { MoveFigure } from "@/components/dp/move-figure";
+import { MovePicture, MoveThumb } from "@/components/dp/move-picture";
 import { Choice, MAIN_BUTTON } from "@/components/dp/plain";
 import { FIRST_PHOTO, photosForWeek } from "@/components/dp/sport-photos";
 import { useDP } from "@/lib/dp-store";
+import { hasPicture } from "@/lib/exercise-pictures";
 import { showExercises, type ShownExercise } from "@/lib/exercise-guide";
 import { useLifts } from "@/lib/lifts";
 import { DAY_NAMES, isDone } from "@/lib/training-week";
@@ -147,14 +148,8 @@ function ExerciseRow({
     <li className="border-b border-border">
       <details className="group" onToggle={(e) => setOpen(e.currentTarget.open)}>
         <summary className="flex cursor-pointer list-none items-center gap-4 py-3 focus-visible:outline-2 focus-visible:outline-foreground [&::-webkit-details-marker]:hidden">
-          {exercise.photo ? (
-            <img
-              src={exercise.photo}
-              alt=""
-              className="h-18 w-24 shrink-0 rounded-2xl bg-black object-cover"
-            />
-          ) : exercise.drawn ? (
-            <MoveFigure name={exercise.name} className="h-18 w-24 shrink-0 rounded-2xl" />
+          {hasPicture(exercise.name) ? (
+            <MoveThumb name={exercise.name} className="h-18 w-24 shrink-0 rounded-2xl" />
           ) : (
             <span className="dp-wide flex h-18 w-24 shrink-0 items-center justify-center rounded-2xl bg-black text-2xl text-gold">
               {number}
@@ -173,12 +168,8 @@ function ExerciseRow({
           />
         </summary>
         <div className="space-y-1 pb-4">
-          {open && !exercise.photo && exercise.drawn && (
-            <MoveFigure
-              name={exercise.name}
-              moving
-              className="mb-3 aspect-[4/3] w-full rounded-3xl"
-            />
+          {open && hasPicture(exercise.name) && (
+            <MovePicture name={exercise.name} className="mb-3 aspect-[6/5] w-full rounded-3xl" />
           )}
           <p>{exercise.tip}</p>
           {exercise.insteadOf && <p className="font-semibold">Instead of {exercise.insteadOf}</p>}

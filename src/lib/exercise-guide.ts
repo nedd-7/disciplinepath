@@ -1,28 +1,9 @@
-/** How each exercise is shown to people: a short name, plain numbers, one tip and a picture. */
-import benchPress from "@/assets/exercises/bench-press-form.jpg";
-import carry from "@/assets/exercises/carry-form.jpg";
-import bike from "@/assets/exercises/conditioning-form.jpg";
-import bike2 from "@/assets/exercises/conditioning-form-female.jpg";
-import plank from "@/assets/exercises/core-form.jpg";
-import hinge from "@/assets/exercises/hinge-form.jpg";
-import lunge from "@/assets/exercises/lunge-form.jpg";
-import lunge2 from "@/assets/exercises/lunge-form-female.jpg";
-import overhead from "@/assets/exercises/overhead-press-form.jpg";
-import overhead2 from "@/assets/exercises/overhead-press-form-female.jpg";
-import pushUp from "@/assets/exercises/push-form.jpg";
-import row from "@/assets/exercises/row-form.jpg";
-import row2 from "@/assets/exercises/row-form-female.jpg";
-import squat from "@/assets/exercises/squat-form.jpg";
-import squat2 from "@/assets/exercises/squat-form-female.jpg";
-import pulldown from "@/assets/exercises/vertical-pull-form.jpg";
+/** How each exercise is shown to people: a short name, plain numbers and one tip. */
 import type { Exercise } from "./dp-workouts";
-import { moveFor } from "./move-figures";
 
 type Guide = {
   match: RegExp;
   tip: string;
-  /** Only pictures that really show this move. None is better than a wrong one. */
-  photos?: string[];
 };
 
 /** First match wins, so the exact names come before the general ones. */
@@ -30,14 +11,11 @@ const GUIDES: Guide[] = [
   {
     match: /split squat|walking lunge/i,
     tip: "Stay tall. Drop your back knee straight down.",
-    photos: [lunge, lunge2],
   },
-  // No photo for these two: the ones we have show a barbell, or no bench. They get a drawing.
   { match: /goblet/i, tip: "Hold the weight at your chest. Sit down between your knees." },
   {
     match: /squat/i,
     tip: "Chest up. Push your knees out over your toes.",
-    photos: [squat, squat2],
   },
   { match: /leg press/i, tip: "Keep your lower back on the pad. Do not lock your knees." },
   { match: /leg extension/i, tip: "Lift until your legs are straight. Lower slowly." },
@@ -46,18 +24,16 @@ const GUIDES: Guide[] = [
   { match: /calf raise/i, tip: "Go all the way up. Hold for one second." },
   { match: /hip thrust/i, tip: "Push through your heels. Squeeze at the top." },
   { match: /back extension/i, tip: "Lift until your body is straight. No higher." },
-  { match: /deadlift/i, tip: "Push your hips back. Keep your back flat.", photos: [hinge] },
+  { match: /deadlift/i, tip: "Push your hips back. Keep your back flat." },
   { match: /kettlebell swing/i, tip: "Snap your hips. Your arms only guide the weight." },
   {
     match: /(bench|incline dumbbell) press/i,
     tip: "Feet flat on the floor. Lower the weight slowly.",
-    photos: [benchPress],
   },
   { match: /fly/i, tip: "Keep a small bend in your elbows. Bring your hands together." },
   {
     match: /push-up/i,
     tip: "Keep your body in one straight line.",
-    photos: [pushUp],
   },
   { match: /landmine press/i, tip: "Press up and forward. Keep your ribs down." },
   { match: /pallof/i, tip: "Press straight out. Do not let the cable turn you." },
@@ -65,12 +41,11 @@ const GUIDES: Guide[] = [
   {
     match: /overhead press|shoulder press/i,
     tip: "Tighten your stomach. Do not lean back.",
-    photos: [overhead, overhead2],
   },
   { match: /lateral raise/i, tip: "Lift to shoulder height. Lower slowly." },
   { match: /pushdown/i, tip: "Elbows by your sides. Push until your arms are straight." },
   { match: /external rotation/i, tip: "Elbow by your side. Turn your hand out slowly." },
-  { match: /pulldown/i, tip: "Chest up. Pull your elbows to your sides.", photos: [pulldown] },
+  { match: /pulldown/i, tip: "Chest up. Pull your elbows to your sides." },
   { match: /pull-up/i, tip: "Start from a full hang. Get your chin over the bar." },
   { match: /face pull/i, tip: "Pull to your eyes. Elbows high." },
   { match: /incline curl|hammer curl/i, tip: "Keep your elbows still. Lower slowly." },
@@ -79,18 +54,17 @@ const GUIDES: Guide[] = [
   {
     match: /\brow\b/i,
     tip: "Back flat. Pull your elbow to your hip.",
-    photos: [row, row2],
   },
   { match: /copenhagen/i, tip: "Top foot on the bench. Keep your hips up." },
-  { match: /plank/i, tip: "Straight line from head to heels. Keep breathing.", photos: [plank] },
+  { match: /plank/i, tip: "Straight line from head to heels. Keep breathing." },
   { match: /dead bug/i, tip: "Keep your lower back on the floor. Move slowly." },
   { match: /knee raise/i, tip: "Lift your knees without swinging." },
   { match: /chop/i, tip: "Turn from your hips. Keep your arms long." },
   { match: /mobility|stretch/i, tip: "Move slowly. Stretch, but it should not hurt." },
-  { match: /carry/i, tip: "Stand tall. Take short, steady steps.", photos: [carry] },
+  { match: /carry/i, tip: "Stand tall. Take short, steady steps." },
   { match: /sled/i, tip: "Lean in. Push the floor away with each step." },
   { match: /tempo run/i, tip: "Hard but steady. You can say a few words, no more." },
-  { match: /bike|zone 2/i, tip: "Keep a steady rhythm.", photos: [bike, bike2] },
+  { match: /bike|zone 2/i, tip: "Keep a steady rhythm." },
   { match: /walk/i, tip: "Walk fast. You should still be able to talk." },
   { match: /sprint/i, tip: "Run as fast as you can. Rest fully after each one." },
   { match: /clean/i, tip: "Jump the bar up. Catch it on your shoulders." },
@@ -211,20 +185,14 @@ export type ShownExercise = {
   /** What this replaces, when their answers ruled out the usual exercise. */
   insteadOf: string | undefined;
   note: string | undefined;
-  photo: string | undefined;
-  /** There is a drawing of this move, for when there is no photo. */
-  drawn: boolean;
 };
 
-/** A workout as people see it. No picture is shown twice in one workout. */
+/** A workout as people see it. */
 export function showExercises(exercises: Exercise[]): ShownExercise[] {
-  const used = new Set<string>();
   return exercises.map((ex) => {
     const [usual = "", swapped] = ex.name.split(" → ");
     const name = shorten(swapped ?? usual);
     const guide = guideFor(name);
-    const photo = guide?.photos?.find((p) => !used.has(p));
-    if (photo) used.add(photo);
     return {
       name,
       amount: amount(ex),
@@ -234,8 +202,6 @@ export function showExercises(exercises: Exercise[]): ShownExercise[] {
       tip: guide?.tip ?? GENERAL_TIP,
       insteadOf: swapped ? shorten(usual) : undefined,
       note: ex.note,
-      photo,
-      drawn: Boolean(moveFor(name)),
     };
   });
 }

@@ -36,6 +36,7 @@ import { Route as WaiverRouteImport } from './routes/waiver'
 import { Route as WorkoutRouteImport } from './routes/workout'
 import { Route as WorkoutsRouteImport } from './routes/workouts'
 import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
+import { Route as ApiV1FoodsRouteImport } from './routes/api/v1/foods'
 import { Route as ApiPublicCronDailyRemindersRouteImport } from './routes/api/public/cron/daily-reminders'
 import { Route as ApiPublicCronDueDeletionsRouteImport } from './routes/api/public/cron/due-deletions'
 import { Route as ApiV1AuthLoginRouteImport } from './routes/api/v1/auth/login'
@@ -192,6 +193,11 @@ const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
   path: '/api/public/health',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1FoodsRoute = ApiV1FoodsRouteImport.update({
+  id: '/api/v1/foods',
+  path: '/api/v1/foods',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicCronDailyRemindersRoute =
   ApiPublicCronDailyRemindersRouteImport.update({
     id: '/api/public/cron/daily-reminders',
@@ -327,6 +333,7 @@ export interface FileRoutesByFullPath {
   '/workout': typeof WorkoutRoute
   '/workouts': typeof WorkoutsRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/api/v1/foods': typeof ApiV1FoodsRoute
   '/api/public/cron/daily-reminders': typeof ApiPublicCronDailyRemindersRoute
   '/api/public/cron/due-deletions': typeof ApiPublicCronDueDeletionsRoute
   '/api/v1/auth/login': typeof ApiV1AuthLoginRoute
@@ -376,6 +383,7 @@ export interface FileRoutesByTo {
   '/workout': typeof WorkoutRoute
   '/workouts': typeof WorkoutsRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/api/v1/foods': typeof ApiV1FoodsRoute
   '/api/public/cron/daily-reminders': typeof ApiPublicCronDailyRemindersRoute
   '/api/public/cron/due-deletions': typeof ApiPublicCronDueDeletionsRoute
   '/api/v1/auth/login': typeof ApiV1AuthLoginRoute
@@ -426,6 +434,7 @@ export interface FileRoutesById {
   '/workout': typeof WorkoutRoute
   '/workouts': typeof WorkoutsRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/api/v1/foods': typeof ApiV1FoodsRoute
   '/api/public/cron/daily-reminders': typeof ApiPublicCronDailyRemindersRoute
   '/api/public/cron/due-deletions': typeof ApiPublicCronDueDeletionsRoute
   '/api/v1/auth/login': typeof ApiV1AuthLoginRoute
@@ -477,6 +486,7 @@ export interface FileRouteTypes {
     | '/workout'
     | '/workouts'
     | '/api/public/health'
+    | '/api/v1/foods'
     | '/api/public/cron/daily-reminders'
     | '/api/public/cron/due-deletions'
     | '/api/v1/auth/login'
@@ -526,6 +536,7 @@ export interface FileRouteTypes {
     | '/workout'
     | '/workouts'
     | '/api/public/health'
+    | '/api/v1/foods'
     | '/api/public/cron/daily-reminders'
     | '/api/public/cron/due-deletions'
     | '/api/v1/auth/login'
@@ -575,6 +586,7 @@ export interface FileRouteTypes {
     | '/workout'
     | '/workouts'
     | '/api/public/health'
+    | '/api/v1/foods'
     | '/api/public/cron/daily-reminders'
     | '/api/public/cron/due-deletions'
     | '/api/v1/auth/login'
@@ -625,6 +637,7 @@ export interface RootRouteChildren {
   WorkoutRoute: typeof WorkoutRoute
   WorkoutsRoute: typeof WorkoutsRoute
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
+  ApiV1FoodsRoute: typeof ApiV1FoodsRoute
   ApiPublicCronDailyRemindersRoute: typeof ApiPublicCronDailyRemindersRoute
   ApiPublicCronDueDeletionsRoute: typeof ApiPublicCronDueDeletionsRoute
   ApiV1AuthLoginRoute: typeof ApiV1AuthLoginRoute
@@ -838,6 +851,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/foods': {
+      id: '/api/v1/foods'
+      path: '/api/v1/foods'
+      fullPath: '/api/v1/foods'
+      preLoaderRoute: typeof ApiV1FoodsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/cron/daily-reminders': {
       id: '/api/public/cron/daily-reminders'
       path: '/api/public/cron/daily-reminders'
@@ -1009,6 +1029,7 @@ const rootRouteChildren: RootRouteChildren = {
   WorkoutRoute: WorkoutRoute,
   WorkoutsRoute: WorkoutsRoute,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
+  ApiV1FoodsRoute: ApiV1FoodsRoute,
   ApiPublicCronDailyRemindersRoute: ApiPublicCronDailyRemindersRoute,
   ApiPublicCronDueDeletionsRoute: ApiPublicCronDueDeletionsRoute,
   ApiV1AuthLoginRoute: ApiV1AuthLoginRoute,
