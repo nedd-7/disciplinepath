@@ -1,7 +1,13 @@
 import * as React from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { MAIN_BUTTON, PlainField, SOFT_BUTTON, SplitScreen } from "@/components/dp/plain";
+import {
+  BackButton,
+  MAIN_BUTTON,
+  PlainField,
+  SOFT_BUTTON,
+  SplitScreen,
+} from "@/components/dp/plain";
 import { ForgotPassword } from "@/components/dp/forgot-password";
 import { SignInHelp } from "@/components/dp/signin-help";
 import { useDP } from "@/lib/dp-store";
@@ -124,6 +130,7 @@ function AuthPage() {
 
   return (
     <SplitScreen brandBar>
+      <BackButton home="/" />
       <div className="flex flex-1 flex-col lg:justify-center">
         <h1 className="dp-wide text-3xl xl:text-4xl">
           {joining ? "Create your account" : "Login"}

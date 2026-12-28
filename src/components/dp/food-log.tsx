@@ -3,22 +3,21 @@ import * as React from "react";
 import { Plus } from "lucide-react";
 import { EditDialog } from "@/components/dp/plan-parts";
 import { PlainField } from "@/components/dp/plain";
-import type { Allergies } from "@/lib/allergies";
-import type { FoodEntry } from "@/lib/dp-types";
-import { QUICK_ADD_GROUPS } from "@/lib/quick-foods";
+import type { FoodEntry, Onboarding } from "@/lib/dp-types";
+import { foodCheck } from "@/lib/meal-plan";
+import { QUICK_FOODS } from "@/lib/quick-foods";
 import { inMyLanguage } from "@/lib/translate-text";
 
 type NewFood = Pick<FoodEntry, "name" | "kcal" | "protein" | "carbs" | "fat">;
 
-const COMMON = QUICK_ADD_GROUPS.flatMap((group) => group.items);
 const digits = (text: string) => text.replace(/[^0-9]/g, "").slice(0, 4);
 
 export function AddFood({
-  allergies,
+  onboarding,
   onAdd,
   onClose,
 }: {
-  allergies: Allergies;
+  onboarding: Onboarding | null;
   onAdd: (food: NewFood) => void;
   onClose: () => void;
 }) {
@@ -26,12 +25,13 @@ export function AddFood({
   const [kcal, setKcal] = React.useState("");
   const [grams, setGrams] = React.useState({ protein: "", carbs: "", fat: "" });
 
+  const { allergies, eats } = React.useMemo(() => foodCheck(onboarding), [onboarding]);
   const search = name.trim().toLowerCase();
-  const found = COMMON.filter(
+  const found = QUICK_FOODS.filter(
     (food) =>
       [food.name, inMyLanguage(food.name)].some((n) => n.toLowerCase().includes(search)) &&
-      !allergies.blocks(food.name),
-  ).slice(0, 6);
+      eats(food.name),
+  ).slice(0, 8);
   const risky = search.length > 2 && allergies.blocks(name);
 
   return (
@@ -39,7 +39,11 @@ export function AddFood({
       title="What did you eat?"
       description="Type it, then pick it from the list or add your own numbers."
       problem={
-        risky ? `Careful: you said you are allergic to ${allergies.names.join(", ")}.` : null
+        risky
+          ? `Careful: you said you are allergic to ${allergies.names.join(", ")}.`
+          : allergies.unclear
+            ? "We can't check foods for your allergies. Read the label first."
+            : null
       }
       canSave={Boolean(name.trim() && Number(kcal) > 0)}
       onClose={onClose}
@@ -61,6 +65,9 @@ export function AddFood({
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
+      {search.length > 1 && found.length === 0 && !risky && (
+        <p className="text-neutral-600">Not in our list. Add the calories from the label.</p>
+      )}
       {found.length > 0 && (
         <ul>
           {found.map((food) => (

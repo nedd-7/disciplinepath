@@ -20,6 +20,7 @@ import { hasAccess } from "@/lib/dp-access";
 import { cn } from "@/lib/utils";
 import { DPMark, MotivationSplash } from "./motivation";
 import { DPErrorBoundary } from "./error-boundary";
+import { BackButton } from "./plain";
 
 const CLIENT_TABS = [
   { to: "/dashboard", label: "Home", icon: Home },
@@ -47,7 +48,14 @@ const COACH_NAV = [
   { to: "/privacy", label: "Privacy & data", icon: ShieldCheck },
 ] as const;
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({
+  back = true,
+  children,
+}: {
+  /** False when the page has its own way back. */
+  back?: boolean;
+  children: React.ReactNode;
+}) {
   const { state, signOut } = useDP();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -56,6 +64,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const funnelComplete = isCoach || hasAccess(state.client.payment);
   const nav = isCoach ? COACH_NAV : funnelComplete ? CLIENT_NAV : [];
   const tabs = isCoach ? COACH_TABS : CLIENT_TABS;
+  const home = isCoach ? "/coach" : "/dashboard";
 
   const links = (onClick?: () => void) =>
     nav.map((n) => (
@@ -100,7 +109,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-40 bg-black text-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <Link to={isCoach ? "/coach" : "/dashboard"} className="flex items-center gap-2">
+          <Link to={home} className="flex items-center gap-2">
             <span className="dp-wide text-2xl uppercase text-gold">Discipline</span>
             {isCoach && <span className="text-sm text-white">Coach</span>}
           </Link>
@@ -154,12 +163,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </header>
 
       <main id="dp-main" className="mx-auto max-w-6xl px-4 py-6 pb-28 lg:pb-6">
+        {back && pathname !== home && <BackButton home={home} />}
         <DPErrorBoundary>{children}</DPErrorBoundary>
       </main>
 
       <footer className="mt-12 border-t border-border py-6 pb-24 lg:pb-6">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 text-xs text-muted-foreground">
-          <p className="dp-kicker">DP · DISC · DISCIP · SD</p>
           <p>DP is coaching guidance, not medical care.</p>
           <p>Copyright ©2026 DP. All rights reserved.</p>
           <p className="flex flex-wrap gap-x-3 gap-y-1">

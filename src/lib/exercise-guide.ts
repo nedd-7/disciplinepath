@@ -16,6 +16,7 @@ import squat from "@/assets/exercises/squat-form.jpg";
 import squat2 from "@/assets/exercises/squat-form-female.jpg";
 import pulldown from "@/assets/exercises/vertical-pull-form.jpg";
 import type { Exercise } from "./dp-workouts";
+import { moveFor } from "./move-figures";
 
 type Guide = {
   match: RegExp;
@@ -31,6 +32,8 @@ const GUIDES: Guide[] = [
     tip: "Stay tall. Drop your back knee straight down.",
     photos: [lunge, lunge2],
   },
+  // No photo for these two: the ones we have show a barbell, or no bench. They get a drawing.
+  { match: /goblet/i, tip: "Hold the weight at your chest. Sit down between your knees." },
   {
     match: /squat/i,
     tip: "Chest up. Push your knees out over your toes.",
@@ -72,6 +75,7 @@ const GUIDES: Guide[] = [
   { match: /face pull/i, tip: "Pull to your eyes. Elbows high." },
   { match: /incline curl|hammer curl/i, tip: "Keep your elbows still. Lower slowly." },
   { match: /rower/i, tip: "Push with your legs first. Then pull with your arms." },
+  { match: /chest-supported/i, tip: "Chest on the bench. Pull your elbows back." },
   {
     match: /\brow\b/i,
     tip: "Back flat. Pull your elbow to your hip.",
@@ -208,6 +212,8 @@ export type ShownExercise = {
   insteadOf: string | undefined;
   note: string | undefined;
   photo: string | undefined;
+  /** There is a drawing of this move, for when there is no photo. */
+  drawn: boolean;
 };
 
 /** A workout as people see it. No picture is shown twice in one workout. */
@@ -229,6 +235,7 @@ export function showExercises(exercises: Exercise[]): ShownExercise[] {
       insteadOf: swapped ? shorten(usual) : undefined,
       note: ex.note,
       photo,
+      drawn: Boolean(moveFor(name)),
     };
   });
 }

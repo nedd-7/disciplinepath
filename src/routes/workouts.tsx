@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check, ChevronDown } from "lucide-react";
 import { AppShell, LoadingScreen, useDPGate } from "@/components/dp/app-shell";
 import { CouldNotLoad, PhotoCard } from "@/components/dp/home-parts";
+import { MoveFigure } from "@/components/dp/move-figure";
 import { Choice, MAIN_BUTTON } from "@/components/dp/plain";
 import { FIRST_PHOTO, photosForWeek } from "@/components/dp/sport-photos";
 import { useDP } from "@/lib/dp-store";
@@ -116,9 +117,10 @@ function WorkoutsPage() {
 }
 
 function ExerciseRow({ number, exercise }: { number: number; exercise: ShownExercise }) {
+  const [open, setOpen] = React.useState(false);
   return (
     <li className="border-b border-border">
-      <details className="group">
+      <details className="group" onToggle={(e) => setOpen(e.currentTarget.open)}>
         <summary className="flex cursor-pointer list-none items-center gap-4 py-3 focus-visible:outline-2 focus-visible:outline-foreground [&::-webkit-details-marker]:hidden">
           {exercise.photo ? (
             <img
@@ -126,6 +128,8 @@ function ExerciseRow({ number, exercise }: { number: number; exercise: ShownExer
               alt=""
               className="h-18 w-24 shrink-0 rounded-2xl bg-black object-cover"
             />
+          ) : exercise.drawn ? (
+            <MoveFigure name={exercise.name} className="h-18 w-24 shrink-0 rounded-2xl" />
           ) : (
             <span className="dp-wide flex h-18 w-24 shrink-0 items-center justify-center rounded-2xl bg-black text-2xl text-gold">
               {number}
@@ -141,6 +145,13 @@ function ExerciseRow({ number, exercise }: { number: number; exercise: ShownExer
           />
         </summary>
         <div className="space-y-1 pb-4">
+          {open && !exercise.photo && exercise.drawn && (
+            <MoveFigure
+              name={exercise.name}
+              moving
+              className="mb-3 aspect-[4/3] w-full rounded-3xl"
+            />
+          )}
           <p>{exercise.tip}</p>
           {exercise.insteadOf && <p className="font-semibold">Instead of {exercise.insteadOf}</p>}
           {exercise.note && <p>{exercise.note}</p>}

@@ -118,8 +118,7 @@ function TermsPage() {
 
       <footer className="border-t border-border py-8">
         <div className="mx-auto max-w-3xl px-4 text-xs text-muted-foreground">
-          <p className="dp-kicker">DP · DISC · DISCIP · SD</p>
-          <p className="mt-2">Copyright ©2026 DP. All rights reserved.</p>
+          <p>Copyright ©2026 DP. All rights reserved.</p>
           <p className="mt-2 flex flex-wrap gap-x-3">
             <Link to="/terms" className="underline underline-offset-2 hover:text-foreground">
               Terms of Service

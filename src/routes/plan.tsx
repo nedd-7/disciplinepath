@@ -53,7 +53,7 @@ function PlanPage() {
   const name = client?.name.split(/[\s@]/)[0] ?? "";
 
   return (
-    <AppShell>
+    <AppShell back={false}>
       <div className="mx-auto max-w-2xl">
         <Link
           to="/clients"

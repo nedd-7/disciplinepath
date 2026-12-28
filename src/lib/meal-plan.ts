@@ -4,9 +4,10 @@
  * source are solved so the meal lands close to its share. Templates rotate
  * by weekday and are filtered by goal for variety.
  */
-import { readAllergies, type Allergies } from "./allergies";
+import { everythingIn, readAllergies, type Allergies } from "./allergies";
 import { dietOf, mealsPerDay } from "./fuel";
 import type { MacroTargets, Onboarding } from "./dp-types";
+import { QUICK_FOODS } from "./quick-foods";
 
 type Food = { name: string; p: number; c: number; f: number; unit?: "g" | "ml" }; // per 100g
 
@@ -379,12 +380,33 @@ const ALL_FOODS = [...new Set(ALL_MEALS.flatMap(foodsIn))];
 export const allergiesOf = (onboarding: Onboarding | null): Allergies =>
   readAllergies(onboarding?.otherConditions, ALL_FOODS);
 
-const MEAT_OR_FISH = /chicken|turkey|beef|salmon|fish|meat|pork|bacon|\bham\b|sausage|steak|lamb|veal|duck|\bcod\b|tuna|trout|sardine|anchov|shrimp|prawn|crab|lobster/i;
-const FROM_ANIMALS = /\beggs?\b|yogurt|whey|casein|cheese|parmesan|milk|honey|\bbutter\b|\bcream\b/i;
+const MEAT_OR_FISH =
+  /chicken|turkey|beef|salmon|fish|meat|poultry|goat|mackerel|tilapia|mussel|squid|pork|bacon|\bham\b|sausage|steak|lamb|veal|duck|\bcod\b|tuna|trout|sardine|anchov|shrimp|prawn|crab|lobster/i;
+const FROM_ANIMALS =
+  /\beggs?\b|\bmayo|protein (bar|oat)|yogurt|whey|casein|cheese|parmesan|milk|honey|\bbutter\b|\bcream\b/i;
 
-const breaksDiet = (diet: string | undefined, food: string) =>
-  ((diet === "Vegetarian" || diet === "Vegan") && MEAT_OR_FISH.test(food)) ||
-  (diet === "Vegan" && FROM_ANIMALS.test(food));
+const NOT_HALAL =
+  /pork|bacon|\bham\b|pepperoni|prosciutto|chorizo|salami|hot dog|\blard\b|gelatin|\bbeer\b|\bwine\b|liquor|whiske?y|vodka|\brum\b/i;
+const FROM_PLANTS = /\b(almond|soy|oat|coconut|rice|peanut|cashew) (milk|butter|yogurt)/gi;
+
+const breaksDiet = (diet: string | undefined, food: string) => {
+  const all = everythingIn(food.replace(FROM_PLANTS, "$1"));
+  return (
+    ((diet === "Vegetarian" || diet === "Vegan") && MEAT_OR_FISH.test(all)) ||
+    (diet === "Vegan" && FROM_ANIMALS.test(all)) ||
+    (diet === "Halal" && NOT_HALAL.test(all))
+  );
+};
+
+/** For logging any food. The common foods count here too, so "kiwi" is a word the app knows. */
+export function foodCheck(onboarding: Onboarding | null) {
+  const allergies = readAllergies(onboarding?.otherConditions, [
+    ...ALL_FOODS,
+    ...QUICK_FOODS.map((food) => food.name),
+  ]);
+  const diet = dietOf(onboarding);
+  return { allergies, eats: (food: string) => !allergies.blocks(food) && !breaksDiet(diet, food) };
+}
 
 /** What is wrong with foods a coach typed. They can be any food, not only the app's. */
 export function foodProblems(onboarding: Onboarding | null, foods: string[]) {

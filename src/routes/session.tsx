@@ -4,6 +4,7 @@ import { Check, X } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { LoadingScreen, useDPGate } from "@/components/dp/app-shell";
+import { MoveFigure } from "@/components/dp/move-figure";
 import { MAIN_BUTTON, SOFT_BUTTON } from "@/components/dp/plain";
 import { usePlanAccess } from "@/lib/coaching";
 import { useDP } from "@/lib/dp-store";
@@ -160,6 +161,8 @@ function Workout({
               alt={`How to do it: ${exercise.name}`}
               className="h-full w-full object-cover"
             />
+          ) : exercise.drawn ? (
+            <MoveFigure key={exercise.name} name={exercise.name} moving className="h-full w-full" />
           ) : (
             <p className="dp-wide p-8 text-center text-2xl text-gold lg:text-4xl">{exercise.tip}</p>
           )}
@@ -178,7 +181,9 @@ function Workout({
             <>
               <h1 className="dp-wide text-3xl lg:text-4xl">{exercise.name}</h1>
               <p className="mt-2 text-xl font-semibold">{exercise.amount}</p>
-              {exercise.photo && <p className="mt-2 text-neutral-600">{exercise.tip}</p>}
+              {(exercise.photo || exercise.drawn) && (
+                <p className="mt-2 text-neutral-600">{exercise.tip}</p>
+              )}
               {exercise.insteadOf && (
                 <p className="mt-2 font-semibold">Instead of {exercise.insteadOf}</p>
               )}

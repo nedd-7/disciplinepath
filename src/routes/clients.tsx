@@ -30,7 +30,7 @@ function ClientsPage() {
   if (!ready || !allowed) return <LoadingScreen label="Opening your clients…" />;
 
   return (
-    <AppShell>
+    <AppShell back={!client}>
       <div className="mx-auto max-w-2xl">
         <CoachClients openClientId={client} />
       </div>

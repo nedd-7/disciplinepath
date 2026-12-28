@@ -1,7 +1,7 @@
 import * as React from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { MAIN_BUTTON, PlainField, SplitScreen } from "@/components/dp/plain";
+import { BackButton, MAIN_BUTTON, PlainField, SplitScreen } from "@/components/dp/plain";
 import { ForgotPassword } from "@/components/dp/forgot-password";
 import { SignInHelp } from "@/components/dp/signin-help";
 import { supabase } from "@/integrations/supabase/client";
@@ -64,6 +64,7 @@ function CoachLogin() {
 
   return (
     <SplitScreen brandBar>
+      <BackButton home="/" />
       <form onSubmit={submit} className="flex flex-1 flex-col lg:justify-center">
         <h1 className="dp-wide text-3xl xl:text-4xl">Coach login</h1>
         <div className="mt-6 space-y-4">

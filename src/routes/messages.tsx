@@ -37,7 +37,7 @@ function MessagesPage() {
 
   const isCoach = hasRole("coach") || hasRole("admin") || state.user?.role === "coach";
   return (
-    <AppShell>
+    <AppShell back={!(isCoach && client)}>
       <div className="mx-auto max-w-2xl">
         {!isAuthenticated ? (
           <>

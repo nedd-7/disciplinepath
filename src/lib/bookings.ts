@@ -134,24 +134,27 @@ const tellTheOther = (id: string) =>
 export function useRequestBooking(userId: string | null | undefined) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (input: { startsAt: Date; location: string }) => {
+    /** All of them or none, so nobody ends up with half of what they asked for. */
+    mutationFn: async (input: { startsAt: Date[]; location: string }) => {
       if (!userId) throw new Error("Sign in to book a session.");
       const { data, error } = await supabase
         .from("session_bookings")
-        .insert({
-          client_id: userId,
-          starts_at: input.startsAt.toISOString(),
-          ends_at: new Date(input.startsAt.getTime() + SESSION_MINUTES * 60_000).toISOString(),
-          location: input.location,
-        })
-        .select("id")
-        .single();
+        .insert(
+          input.startsAt.map((at) => ({
+            client_id: userId,
+            starts_at: at.toISOString(),
+            ends_at: new Date(at.getTime() + SESSION_MINUTES * 60_000).toISOString(),
+            location: input.location,
+          })),
+        )
+        .select("id");
       if (error?.code === ALREADY_ASKED) throw new Error("You already asked for that time.");
       if (error?.code === LIMIT_REACHED) {
         throw new Error(`You have used your ${SESSIONS_PER_MONTH} sessions for that month.`);
       }
       if (error) throw new Error("Your request was not sent. Please try again.");
-      tellTheOther(data.id);
+      // One message to the coach, however many days it is.
+      if (data[0]) tellTheOther(data[0].id);
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["bookings"] }),
   });

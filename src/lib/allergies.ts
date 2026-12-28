@@ -49,7 +49,31 @@ const INSIDE: [RegExp, string][] = [
   [/blueberries|banana|apple|orange|dates/i, "fruit"],
   [/lemon|lime|orange/i, "citrus fruit"],
   [/chicken|turkey/i, "poultry meat"],
-  [/beef|steak/i, "red meat"],
+  [/beef|steak|lamb|veal|goat/i, "red meat"],
+  [/pork|bacon|\bham\b|hot dog/i, "pork meat"],
+  // Dishes. Wide on purpose: recipes differ, and a warning costs nothing.
+  [
+    /pizza|burger|hot dog|gyro|shawarma|kebab|burrito|\btacos?\b|tortilla|naan|pita\b|baguette|croissant|pancake|waffle|muffin|donut|doughnut|cookie|biscuit|\bpie\b|pastry|(?<!rice )cakes?\b|cheesecake|nugget|fried chicken|fish sticks|fish and chips|lasagna|spaghetti|bolognese|mac and cheese|ramen|noodle soup|pad thai|dumpling|bulgur|seitan|falafel|\bbeer\b|sausage|sushi|fried rice|caesar|soup|curry/i,
+    "bread wheat",
+  ],
+  [
+    /pizza|cheeseburger|lasagna|latte|cappuccino|omelet|ice cream|croissant|pancake|waffle|muffin|donut|doughnut|cookie|(?<!rice )cakes?\b|gyro|shawarma|kebab|naan|curry|mashed potato|kefir|feta|cheddar|mozzarella|burrito|\btacos?\b|caesar|bolognese|smoothie|soup|granola|sausage|hot dog/i,
+    "milk",
+  ],
+  [
+    /omelet|hot dog|pancake|waffle|muffin|donut|doughnut|cookie|(?<!rice )cakes?\b|cheesecake|croissant|ramen|pad thai|fried rice|nugget|fried chicken|caesar|noodle|burger|ice cream|lasagna|fish sticks|fish and chips/i,
+    "eggs",
+  ],
+  [/sushi|caesar|pad thai|mackerel|tilapia|fried rice/i, "fish"],
+  [/sushi|pad thai|fried rice|ramen/i, "shellfish soy"],
+  [/burger|nugget|hot dog|sausage|\bmayo|cookie|muffin|donut|doughnut|cereal|caesar|curry/i, "soy"],
+  [/edamame|tempeh|seitan/i, "soya"],
+  [
+    /pad thai|smoothie|curry|ice cream|cookie|muffin|donut|doughnut|cereal|(?<!rice )cakes?\b|couscous/i,
+    "nuts",
+  ],
+  [/falafel|fried rice|hot dog|sushi|gyro|shawarma|kebab|pita\b|ramen|burger|baguette/i, "sesame"],
+  [/burger|gyro|shawarma|kebab|bolognese|lasagna|sausage|hot dog|ramen|nugget/i, "meat"],
   [/chickpea|lentil|kidney bean|green bean/i, "legume legumes beans pulses pea peas"],
   [/chilli|paprika|curry|bell pepper/i, "pepper peppers chili spice spices"],
   [/coriander/i, "cilantro"],
@@ -98,7 +122,8 @@ const inEnglish = (text: string) => {
   return [plain === text.toLowerCase() ? text : `${text} ${plain}`, ...found].join(" ");
 };
 
-const everythingIn = (food: string) =>
+/** The food with what is usually in it. */
+export const everythingIn = (food: string) =>
   [food, ...INSIDE.filter(([name]) => name.test(food)).map(([, inside]) => inside)]
     .join(" ")
     .toLowerCase();
@@ -148,7 +173,8 @@ export function readAllergies(notes: string | undefined, foods: readonly string[
             .join(" "),
         );
     if (groups.length === 0 && !foods.some(named)) return null;
-    return (food) => groups.some((a) => WORDS[a].test(inEnglish(food))) || named(food);
+    return (food) =>
+      groups.some((a) => WORDS[a].test(inEnglish(everythingIn(food)))) || named(food);
   });
   return {
     names,

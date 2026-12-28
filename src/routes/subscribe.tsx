@@ -215,7 +215,7 @@ function SubscribePage() {
   const name = PLANS.find((p) => p.amount === amount)?.name;
   const firstBill = day(Date.now() + TRIAL_DAYS * 86_400_000);
   return (
-    <Page title={data.canTry ? `${TRIAL_DAYS} days free` : (name ?? "")}>
+    <Page title={data.canTry ? `${TRIAL_DAYS}-day free trial` : (name ?? "")}>
       <dl className="mt-6 divide-y divide-neutral-200 text-lg">
         <Row name="Today" value={data.canTry ? "$0" : `$${amount}`} strong />
         {data.canTry && <Row name={firstBill} value={`$${amount}`} strong />}

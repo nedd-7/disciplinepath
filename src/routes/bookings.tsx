@@ -1,5 +1,6 @@
 import * as React from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { Check, Clock, X } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell, LoadingScreen, useDPGate } from "@/components/dp/app-shell";
 import {
@@ -79,7 +80,8 @@ function ClientBookings({ userId }: { userId: string | undefined }) {
   const bookings = useBookings(userId);
 
   return (
-    <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+    <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+      <MySessions query={bookings} />
       {userId && access.isLoading ? (
         <p className="text-muted-foreground">Checking your plan…</p>
       ) : access.isError ? (
@@ -93,21 +95,23 @@ function ClientBookings({ userId }: { userId: string | undefined }) {
           <SampleRows rows={["Saturday, 10 AM", "City Gym", "Confirmed", "Add to calendar"]} />
         </CoachingLocked>
       )}
-      <MySessions query={bookings} />
     </div>
   );
 }
+
+/** The new sessions appear above "Sent", which would push it off a phone screen. */
+const bringIntoView = (element: HTMLElement | null) => element?.scrollIntoView({ block: "center" });
 
 function RequestForm({ userId, bookings }: { userId: string; bookings: Booking[] }) {
   const request = useRequestBooking(userId);
   const fullSessions = useFullSessions(userId);
   const hours = useCoachHours(userId);
   const daysOff = [0, 1, 2, 3, 4, 5, 6].filter((d) => !hours.data?.days.includes(d));
-  const [day, setDay] = React.useState<Date | undefined>();
+  const [days, setDays] = React.useState<Date[]>([]);
   const [time, setTime] = React.useState("");
   const [place, setPlace] = React.useState<(typeof PLACES)[number] | null>(null);
   const [address, setAddress] = React.useState("");
-  const [sent, setSent] = React.useState<{ at: Date; location: string } | null>(null);
+  const [sent, setSent] = React.useState<{ at: Date[]; location: string } | null>(null);
 
   const mine = new Set(bookings.filter(isOpen).map((b) => new Date(b.starts_at).getTime()));
   const isTaken = (at: Date) =>
@@ -115,9 +119,18 @@ function RequestForm({ userId, bookings }: { userId: string; bookings: Booking[]
     mine.has(at.getTime()) ||
     Boolean(fullSessions.data?.includes(at.getTime()));
 
-  const startsAt = day && time ? atTime(day, time) : null;
-  const used = sessionsInMonth(bookings, day ? atTime(day, time || "12:00") : new Date());
-  const full = used >= SESSIONS_PER_MONTH;
+  const startsAt = time
+    ? days.map((day) => atTime(day, time)).sort((a, b) => a.getTime() - b.getTime())
+    : [];
+  // Two months can be picked at once, and each has its own 20.
+  const months = (days.length > 0 ? days : [new Date()]).map((day) => atTime(day, time || "12:00"));
+  const picked = (at: Date) =>
+    days.length === 0
+      ? 0
+      : months.filter((m) => m.toISOString().slice(0, 7) === at.toISOString().slice(0, 7)).length;
+  const full = months.some((at) => sessionsInMonth(bookings, at) + picked(at) > SESSIONS_PER_MONTH);
+  const used = sessionsInMonth(bookings, months[0]!);
+  const takenAt = (option: string) => days.filter((day) => isTaken(atTime(day, option)));
 
   const pickPlace = (next: (typeof PLACES)[number]) => {
     setPlace(next);
@@ -128,8 +141,8 @@ function RequestForm({ userId, bookings }: { userId: string; bookings: Booking[]
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!startsAt || !place) return;
-    if (isTaken(startsAt)) {
+    if (startsAt.length === 0 || !place) return;
+    if (startsAt.some(isTaken)) {
       toast.error("That time is taken. Pick another one.");
       return;
     }
@@ -139,7 +152,7 @@ function RequestForm({ userId, bookings }: { userId: string; bookings: Booking[]
       {
         onSuccess: () => {
           setSent({ at: startsAt, location });
-          setDay(undefined);
+          setDays([]);
           setTime("");
         },
         onError: (error) => toast.error(error.message),
@@ -149,12 +162,15 @@ function RequestForm({ userId, bookings }: { userId: string; bookings: Booking[]
 
   if (sent) {
     return (
-      <div className="flex flex-col gap-4 py-8 text-center" role="status">
+      <div ref={bringIntoView} className="flex flex-col gap-4 py-8 text-center" role="status">
         <BigCheck />
         <h2 className="dp-wide mt-2 text-3xl">Sent</h2>
         <p className="text-lg text-muted-foreground">
-          {formatDay(sent.at)}, {formatTime(sent.at)}
-          <br />
+          {sent.at.map((at) => (
+            <span key={at.getTime()} className="block">
+              {formatDay(at)}, {formatTime(at)}
+            </span>
+          ))}
           {sent.location}
         </p>
         <p>Your coach answers next.</p>
@@ -168,11 +184,11 @@ function RequestForm({ userId, bookings }: { userId: string; bookings: Booking[]
   return (
     <form onSubmit={submit} className="space-y-6">
       <Calendar
-        mode="single"
-        selected={day}
-        onSelect={(next) => {
-          setDay(next);
-          if (next && time && isTaken(atTime(next, time))) setTime("");
+        mode="multiple"
+        selected={days}
+        onSelect={(next = []) => {
+          setDays(next);
+          if (time && next.some((day) => isTaken(atTime(day, time)))) setTime("");
         }}
         disabled={[{ before: new Date() }, { dayOfWeek: daysOff }]}
         showOutsideDays={false}
@@ -182,7 +198,7 @@ function RequestForm({ userId, bookings }: { userId: string; bookings: Booking[]
 
       <div role="group" aria-label="Time" className="grid grid-cols-3 gap-2">
         {(hours.data?.times ?? []).map((option) => {
-          const taken = Boolean(day && isTaken(atTime(day, option)));
+          const taken = takenAt(option).length > 0;
           return (
             <Choice
               key={option}
@@ -219,13 +235,17 @@ function RequestForm({ userId, bookings }: { userId: string; bookings: Booking[]
         <button
           type="submit"
           className={MAIN_BUTTON}
-          disabled={!startsAt || !place || !address.trim() || full || request.isPending}
+          disabled={startsAt.length === 0 || !place || !address.trim() || full || request.isPending}
         >
-          {request.isPending ? "Sending…" : "Book"}
+          {request.isPending
+            ? "Sending…"
+            : startsAt.length > 1
+              ? `Book ${startsAt.length} sessions`
+              : "Book"}
         </button>
         <p className="mt-3 text-center text-sm text-muted-foreground" aria-live="polite">
           {full
-            ? "You have used all your sessions for that month."
+            ? `That is more than your ${SESSIONS_PER_MONTH} sessions for the month.`
             : `${used} of ${SESSIONS_PER_MONTH} sessions used`}
         </p>
       </div>
@@ -233,13 +253,37 @@ function RequestForm({ userId, bookings }: { userId: string; bookings: Booking[]
   );
 }
 
+/** The answer of the coach, easy to see from far away. */
+function Answer({ status }: { status: string }) {
+  const yes = status === "confirmed";
+  const Icon = yes ? Check : status === "requested" ? Clock : X;
+  return (
+    <p
+      className={cn(
+        "flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 font-semibold",
+        yes ? "bg-black text-gold" : "bg-neutral-100 text-black",
+      )}
+    >
+      <Icon className="size-4" aria-hidden />
+      {STATUS_LABEL[status] ?? status}
+    </p>
+  );
+}
+
+const SHOWN_AT_FIRST = 3;
+
+/** First on the page, so people see at once if their coach said yes. */
 function MySessions({ query }: { query: ReturnType<typeof useBookings> }) {
   const cancel = useCancelBooking();
+  const [all, setAll] = React.useState(false);
   const now = Date.now();
   const upcoming = (query.data ?? []).filter((b) => new Date(b.ends_at).getTime() > now);
+  const shown = all ? upcoming : upcoming.slice(0, SHOWN_AT_FIRST);
 
   return (
-    <section>
+    <section
+      className={cn("lg:order-last", !query.isError && upcoming.length === 0 && "max-lg:hidden")}
+    >
       <h2 className="dp-wide text-xl">Your sessions</h2>
       {query.isError ? (
         <p className="mt-3 text-muted-foreground">
@@ -249,13 +293,13 @@ function MySessions({ query }: { query: ReturnType<typeof useBookings> }) {
         <p className="mt-3 text-muted-foreground">{query.isLoading ? "Loading…" : "None yet."}</p>
       ) : (
         <ul className="mt-2 divide-y divide-border">
-          {upcoming.map((booking) => (
-            <li key={booking.id} className={cn("py-5", !isOpen(booking) && "opacity-60")}>
-              <div className="flex items-baseline justify-between gap-3">
+          {shown.map((booking) => (
+            <li key={booking.id} className="py-5">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                 <p className="text-lg font-semibold">
                   {formatDay(booking.starts_at)}, {formatTime(booking.starts_at)}
                 </p>
-                <p className="text-sm">{STATUS_LABEL[booking.status] ?? booking.status}</p>
+                <Answer status={booking.status} />
               </div>
               <Place location={booking.location} />
               {booking.coach_reply && (
@@ -293,6 +337,15 @@ function MySessions({ query }: { query: ReturnType<typeof useBookings> }) {
             </li>
           ))}
         </ul>
+      )}
+      {upcoming.length > SHOWN_AT_FIRST && (
+        <button
+          type="button"
+          className="mt-1 min-h-12 w-full font-semibold underline underline-offset-4"
+          onClick={() => setAll(!all)}
+        >
+          {all ? "Show less" : `Show all ${upcoming.length}`}
+        </button>
       )}
     </section>
   );

@@ -127,12 +127,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 /** In French or Spanish, waits for the words so the page never shows in English first. */
 const HIDE_WHILE_TRANSLATING = `try{var l=JSON.parse(localStorage.getItem("dp_settings_v1")||"{}").language;if(l==="FR"||l==="ES"){var c=document.documentElement.classList;c.add("dp-translating");setTimeout(function(){c.remove("dp-translating")},3000)}}catch(e){}`;
 
+/**
+ * Netlify adds a comment with empty lines to the head of every page. React then finds text it did
+ * not write, throws the page away and builds it again, while someone may already be typing.
+ */
+const REMOVE_ADDED_LINES = `Array.prototype.slice.call(document.head.childNodes).forEach(function(n){if(n.nodeType===3)n.remove()})`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="light" suppressHydrationWarning>
       <head>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: HIDE_WHILE_TRANSLATING }} />
+        <script dangerouslySetInnerHTML={{ __html: REMOVE_ADDED_LINES }} />
       </head>
       <body>
         {children}

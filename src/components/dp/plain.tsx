@@ -1,7 +1,7 @@
 /** Building blocks for the simple white, black and gold screens. */
 import * as React from "react";
-import { Link } from "@tanstack/react-router";
-import { Check, ChevronLeft, Minus, Plus } from "lucide-react";
+import { Link, useCanGoBack, useRouter } from "@tanstack/react-router";
+import { Check, ChevronLeft, Eye, EyeOff, Minus, Plus } from "lucide-react";
 import { SportsWall } from "@/components/dp/sports-wall";
 import { cn } from "@/lib/utils";
 
@@ -45,22 +45,66 @@ export function Choice({
   );
 }
 
+/** A field with its name above it. A password gets an eye to show what was typed. */
 export function PlainField({
   label,
   id,
+  type,
   ...props
 }: { label: string; id: string } & React.ComponentProps<"input">) {
+  const [shown, setShown] = React.useState(false);
+  const secret = type === "password";
+  const Icon = shown ? EyeOff : Eye;
   return (
     <div>
       <label htmlFor={id} className="mb-1.5 block text-sm font-semibold">
         {label}
       </label>
-      <input
-        id={id}
-        className="h-14 w-full rounded-2xl bg-neutral-100 px-4 text-base text-black placeholder:text-neutral-500 focus-visible:outline-2 focus-visible:outline-black"
-        {...props}
-      />
+      <div className="relative">
+        <input
+          id={id}
+          type={secret && shown ? "text" : type}
+          className={cn(
+            "h-14 w-full rounded-2xl bg-neutral-100 px-4 text-base text-black placeholder:text-neutral-500 focus-visible:outline-2 focus-visible:outline-black",
+            secret && "pr-14",
+          )}
+          {...(secret && { autoCapitalize: "none", autoCorrect: "off", spellCheck: false })}
+          {...props}
+        />
+        {secret && (
+          <button
+            type="button"
+            aria-label={shown ? "Hide password" : "Show password"}
+            aria-controls={id}
+            onClick={() => setShown(!shown)}
+            className={cn(
+              "absolute inset-y-0 right-0 flex w-14 items-center justify-center rounded-2xl text-neutral-600 hover:text-black",
+              FOCUS,
+            )}
+          >
+            <Icon className="size-5" aria-hidden />
+          </button>
+        )}
+      </div>
     </div>
+  );
+}
+
+/** Goes to the page before this one, or to `home` when there is none. */
+export function BackButton({ home }: { home: "/" | "/dashboard" | "/coach" }) {
+  const router = useRouter();
+  const canGoBack = useCanGoBack();
+  return (
+    <button
+      type="button"
+      onClick={() => (canGoBack ? router.history.back() : void router.navigate({ to: home }))}
+      className={cn(
+        "-ml-2 mb-3 flex min-h-11 items-center gap-1 self-start rounded-full pr-4 text-lg font-semibold",
+        FOCUS,
+      )}
+    >
+      <ChevronLeft className="size-6" aria-hidden /> Back
+    </button>
   );
 }
 

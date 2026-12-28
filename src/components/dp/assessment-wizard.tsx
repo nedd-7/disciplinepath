@@ -357,19 +357,19 @@ export function AssessmentWizard({
       ),
     },
     {
-      title: "Where and how long?",
+      title: "Where do you train?",
       done: !!a.location && !!a.sessionLength,
       node: (
         <>
           <ChoiceRow
-            label="Where"
+            label="Place"
             columns={2}
             options={LOCATION}
             value={a.location}
             onPick={pick("location")}
           />
           <ChoiceRow
-            label="Minutes"
+            label="Minutes each workout"
             columns={4}
             options={SESSION_LENGTH}
             value={a.sessionLength}

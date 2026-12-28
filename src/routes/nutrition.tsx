@@ -274,7 +274,7 @@ function Meals({
       )}
       {adding && (
         <AddFood
-          allergies={allergies}
+          onboarding={onboarding}
           onClose={() => setAdding(false)}
           onAdd={(entry) => {
             log({ meal: "Other", ...entry });

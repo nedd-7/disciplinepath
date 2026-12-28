@@ -1,30 +1,21 @@
 /** Supplements the client takes, with one tap a day. */
 import * as React from "react";
-import { Check, Trash2 } from "lucide-react";
-import { toast } from "sonner";
+import { Check, Plus, Trash2 } from "lucide-react";
 import { EditDialog } from "@/components/dp/plan-parts";
 import { PlainField, SOFT_BUTTON } from "@/components/dp/plain";
 import { DEFAULT_SUPPLEMENTS } from "@/lib/dp-demo";
 import { todayKey, uid, useDP } from "@/lib/dp-store";
-import { allergiesOf } from "@/lib/meal-plan";
+import type { Onboarding } from "@/lib/dp-types";
+import { foodCheck } from "@/lib/meal-plan";
+import { inMyLanguage } from "@/lib/translate-text";
 import { cn } from "@/lib/utils";
 
 export function FoodSupplements() {
-  const { state, toggleSupplement, addSupplement, removeSupplement, update } = useDP();
+  const { state, toggleSupplement, addSupplement, removeSupplement } = useDP();
   const [adding, setAdding] = React.useState(false);
   const { supplements, onboarding } = state.client;
   const today = todayKey();
   const takesMedication = !/^\s*(no(ne)?)?\s*$/i.test(onboarding?.medication ?? "");
-
-  const loadCommon = () => {
-    const allergies = allergiesOf(onboarding);
-    const safe = DEFAULT_SUPPLEMENTS.filter((s) => !allergies.unclear && !allergies.blocks(s.name));
-    if (safe.length === 0) {
-      toast.error("We can't check these for your allergies. Ask your doctor first.");
-      return;
-    }
-    update((c) => ({ ...c, supplements: safe.map((s) => ({ ...s })) }));
-  };
 
   return (
     <div>
@@ -77,19 +68,15 @@ export function FoodSupplements() {
         })}
       </ul>
 
-      <div className="mt-5 grid gap-2 sm:grid-cols-2">
-        <button type="button" className={SOFT_BUTTON} onClick={() => setAdding(true)}>
-          Add one
-        </button>
-        {supplements.length === 0 && (
-          <button type="button" className={SOFT_BUTTON} onClick={loadCommon}>
-            Show common ones
-          </button>
-        )}
-      </div>
+      <button type="button" className={cn(SOFT_BUTTON, "mt-5")} onClick={() => setAdding(true)}>
+        Add one
+      </button>
 
       {adding && (
         <AddSupplement
+          onboarding={onboarding}
+          takesMedication={takesMedication}
+          has={supplements.map((s) => s.name)}
           onClose={() => setAdding(false)}
           onAdd={(s) => {
             addSupplement({ id: uid(), custom: true, ...s });
@@ -101,53 +88,130 @@ export function FoodSupplements() {
   );
 }
 
+type NewSupplement = { name: string; dose: string; time: string; note: string };
+
+const ON_THE_LABEL = "As on the label";
+const COMMON: NewSupplement[] = [
+  ...DEFAULT_SUPPLEMENTS.map(({ name, dose, time }) => ({ name, dose, time, note: "" })),
+  ...[
+    ["Casein protein", "Before sleep"],
+    ["Plant protein (pea, rice or soy)", "After training"],
+    ["Electrolytes", "While you train"],
+    ["Multivitamin", "With food"],
+    ["Vitamin B12", "Morning"],
+    ["Zinc", "With food"],
+    ["Iron", "Only if a blood test says so"],
+    ["Calcium", "With food"],
+    ["Fiber (psyllium)", "With a big glass of water"],
+    ["Probiotic (can contain milk)", "Morning"],
+    ["Collagen (from beef or fish)", "Any time"],
+    ["Beta-alanine", "Any time"],
+    ["Caffeine", "Before training, not at night"],
+  ].map(([name = "", time = ""]) => ({ name, dose: ON_THE_LABEL, time, note: "" })),
+];
+
+/** The common ones to pick from. Anything else can be typed. */
 function AddSupplement({
+  onboarding,
+  takesMedication,
+  has,
   onAdd,
   onClose,
 }: {
-  onAdd: (s: { name: string; dose: string; time: string; note: string }) => void;
+  onboarding: Onboarding | null;
+  takesMedication: boolean;
+  /** What is on the list already. */
+  has: string[];
+  onAdd: (s: NewSupplement) => void;
   onClose: () => void;
 }) {
   const [name, setName] = React.useState("");
   const [dose, setDose] = React.useState("");
   const [time, setTime] = React.useState("");
+  const { allergies, eats } = React.useMemo(() => foodCheck(onboarding), [onboarding]);
+
+  const search = name.trim().toLowerCase();
+  const found = COMMON.filter(
+    (s) =>
+      !has.includes(s.name) &&
+      eats(s.name) &&
+      [s.name, inMyLanguage(s.name)].some((n) => n.toLowerCase().includes(search)),
+  );
+  const allergic = allergies.names.join(", ");
+  const warning = [
+    takesMedication && "You take medication.",
+    allergies.unclear
+      ? "We can't check these for your allergies."
+      : search.length > 2 && allergies.blocks(name)
+        ? `Careful: you said you are allergic to ${allergic}.`
+        : allergic && `Read the label: you are allergic to ${allergic}.`,
+    "Ask your doctor before you start one.",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <EditDialog
       title="Add a supplement"
-      description="Take what the label or your doctor says, not more."
+      description="Tap one, or type your own."
       canSave={Boolean(name.trim())}
       onClose={onClose}
       onSave={() =>
         onAdd({
           name: name.trim(),
-          dose: dose.trim() || "As on the label",
+          dose: dose.trim() || ON_THE_LABEL,
           time: time.trim() || "Any time",
           note: "",
         })
       }
     >
+      <p className="rounded-2xl bg-black p-4 font-semibold text-gold">{warning}</p>
       <PlainField
         id="supplement-name"
         label="Name"
+        autoComplete="off"
         maxLength={80}
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
-      <PlainField
-        id="supplement-dose"
-        label="How much (optional)"
-        maxLength={40}
-        value={dose}
-        onChange={(e) => setDose(e.target.value)}
-      />
-      <PlainField
-        id="supplement-time"
-        label="When (optional)"
-        placeholder="Morning"
-        maxLength={40}
-        value={time}
-        onChange={(e) => setTime(e.target.value)}
-      />
+      {found.length > 0 && (
+        <ul className="max-h-80 overflow-y-auto" aria-label="Common supplements">
+          {found.map((s) => (
+            <li key={s.name}>
+              <button
+                type="button"
+                onClick={() => onAdd(s)}
+                className="flex min-h-14 w-full items-center gap-3 border-b border-neutral-200 py-2 text-left hover:bg-neutral-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold">{s.name}</span>
+                  <span className="block text-sm text-neutral-600">{s.dose}</span>
+                </span>
+                <Plus className="size-5 shrink-0" aria-hidden />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {search && (
+        <>
+          <PlainField
+            id="supplement-dose"
+            label="How much (optional)"
+            maxLength={40}
+            value={dose}
+            onChange={(e) => setDose(e.target.value)}
+          />
+          <PlainField
+            id="supplement-time"
+            label="When (optional)"
+            placeholder="Morning"
+            maxLength={40}
+            value={time}
+            onChange={(e) => setTime(e.target.value)}
+          />
+        </>
+      )}
     </EditDialog>
   );
 }
