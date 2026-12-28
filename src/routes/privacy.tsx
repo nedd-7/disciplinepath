@@ -107,6 +107,10 @@ function PrivacyPage() {
                 or delete your account. Your food log and supplement ticks stay in this browser, so
                 clearing site data removes those.
               </p>
+              <p className="mt-2 text-muted-foreground">
+                If you say what you ate instead of typing it, your phone or browser company turns
+                your voice into text. DP never gets the recording.
+              </p>
             </div>
           </div>
         </section>

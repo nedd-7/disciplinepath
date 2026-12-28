@@ -68,6 +68,9 @@ export const QUICK_ADD_GROUPS: { label: string; items: QuickAddItem[] }[] = [
       { name: "Edamame, 1 cup", kcal: 188, protein: 18, carbs: 14, fat: 8 },
       { name: "Tempeh 100g", kcal: 192, protein: 20, carbs: 8, fat: 11 },
       { name: "Seitan 100g", kcal: 150, protein: 25, carbs: 8, fat: 2 },
+      { name: "Fried egg", kcal: 90, protein: 6, carbs: 0, fat: 7 },
+      { name: "Scrambled eggs, 2 eggs", kcal: 200, protein: 14, carbs: 2, fat: 15 },
+      { name: "American cheese, 1 slice", kcal: 66, protein: 4, carbs: 1, fat: 5 },
     ],
   },
   {
@@ -100,6 +103,7 @@ export const QUICK_ADD_GROUPS: { label: string; items: QuickAddItem[] }[] = [
       { name: "Croissant", kcal: 230, protein: 5, carbs: 26, fat: 12 },
       { name: "Corn on the cob", kcal: 90, protein: 3, carbs: 19, fat: 1 },
       { name: "Fried plantain 100g", kcal: 236, protein: 1, carbs: 41, fat: 8 },
+      { name: "Toast, 1 slice", kcal: 77, protein: 3, carbs: 14, fat: 1 },
     ],
   },
   {
@@ -192,6 +196,8 @@ export const QUICK_ADD_GROUPS: { label: string; items: QuickAddItem[] }[] = [
       { name: "Fish and chips", kcal: 840, protein: 33, carbs: 83, fat: 42 },
       { name: "Chicken noodle soup, 1 bowl", kcal: 150, protein: 11, carbs: 17, fat: 4 },
       { name: "Lentil soup, 1 bowl", kcal: 230, protein: 14, carbs: 36, fat: 4 },
+      { name: "Egg and cheese sandwich", kcal: 400, protein: 20, carbs: 32, fat: 21 },
+      { name: "Bacon, egg and cheese sandwich", kcal: 515, protein: 25, carbs: 34, fat: 31 },
     ],
   },
   {
@@ -216,6 +222,14 @@ export const QUICK_ADD_GROUPS: { label: string; items: QuickAddItem[] }[] = [
       { name: "Oat milk, 1 cup", kcal: 120, protein: 3, carbs: 16, fat: 5 },
       { name: "Beer, 1 can", kcal: 153, protein: 2, carbs: 13, fat: 0 },
       { name: "Wine, 1 glass", kcal: 125, protein: 0, carbs: 4, fat: 0 },
+      { name: "Black coffee, 1 cup", kcal: 2, protein: 0, carbs: 0, fat: 0 },
+      { name: "Coffee with milk, 1 cup", kcal: 20, protein: 1, carbs: 2, fat: 1 },
+      { name: "Coffee with milk and sugar, 1 cup", kcal: 52, protein: 1, carbs: 10, fat: 1 },
+      { name: "Coffee with caramel and milk, 1 cup", kcal: 120, protein: 1, carbs: 26, fat: 1 },
+      { name: "Cappuccino, 1 cup", kcal: 110, protein: 7, carbs: 11, fat: 4 },
+      { name: "Tea, 1 cup", kcal: 2, protein: 0, carbs: 0, fat: 0 },
+      { name: "Caramel sauce, 1 tbsp", kcal: 50, protein: 0, carbs: 13, fat: 0 },
+      { name: "Sugar, 1 tsp", kcal: 16, protein: 0, carbs: 4, fat: 0 },
     ],
   },
 ];

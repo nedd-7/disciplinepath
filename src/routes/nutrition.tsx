@@ -276,8 +276,9 @@ function Meals({
         <AddFood
           onboarding={onboarding}
           onClose={() => setAdding(false)}
-          onAdd={(entry) => {
-            log({ meal: "Other", ...entry });
+          eaten={state.client.food}
+          onAdd={(entries) => {
+            for (const entry of entries) log({ meal: "Other", ...entry });
             setAdding(false);
           }}
         />

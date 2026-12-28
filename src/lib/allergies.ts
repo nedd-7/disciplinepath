@@ -57,7 +57,7 @@ const INSIDE: [RegExp, string][] = [
     "bread wheat",
   ],
   [
-    /pizza|cheeseburger|lasagna|latte|cappuccino|omelet|ice cream|croissant|pancake|waffle|muffin|donut|doughnut|cookie|(?<!rice )cakes?\b|gyro|shawarma|kebab|naan|curry|mashed potato|kefir|feta|cheddar|mozzarella|burrito|\btacos?\b|caesar|bolognese|smoothie|soup|granola|sausage|hot dog/i,
+    /pizza|cheeseburger|lasagna|caramel|latte|cappuccino|omelet|ice cream|croissant|pancake|waffle|muffin|donut|doughnut|cookie|(?<!rice )cakes?\b|gyro|shawarma|kebab|naan|curry|mashed potato|kefir|feta|cheddar|mozzarella|burrito|\btacos?\b|caesar|bolognese|smoothie|soup|granola|sausage|hot dog/i,
     "milk",
   ],
   [

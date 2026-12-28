@@ -98,6 +98,7 @@ export function EditDialog({
   description,
   problem,
   canSave,
+  hideSave = false,
   onSave,
   onClose,
   children,
@@ -106,6 +107,8 @@ export function EditDialog({
   description: string;
   problem?: string | null | undefined;
   canSave: boolean;
+  /** While there is nothing to save, because a tap in the list does it. */
+  hideSave?: boolean;
   onSave: () => void;
   onClose: () => void;
   children: React.ReactNode;
@@ -132,9 +135,11 @@ export function EditDialog({
               {problem}
             </p>
           )}
-          <button type="submit" className={MAIN_BUTTON} disabled={!canSave}>
-            Done
-          </button>
+          {!hideSave && (
+            <button type="submit" className={MAIN_BUTTON} disabled={!canSave}>
+              Done
+            </button>
+          )}
         </form>
       </DialogContent>
     </Dialog>
