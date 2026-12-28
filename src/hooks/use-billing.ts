@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useAuth } from "@/lib/auth-context";
 import { TRIAL_DAYS, TRIAL_PROMO } from "@/lib/dp-access";
 import { useDP } from "@/lib/dp-store";
+import { TRIAL_MAX } from "@/lib/plans";
 import { getBilling } from "@/lib/stripe.functions";
 
 const DAY_MS = 86_400_000;
@@ -37,7 +38,8 @@ export function BillingSync() {
       if (payment && billing.status !== "unknown") clearPayment();
       return;
     }
-    const trial = billing.status === "trialing";
+    // More access than the free week gives: their coach already opened the plan.
+    const trial = billing.status === "trialing" && billing.access <= TRIAL_MAX;
     const next = {
       status: "paid" as const,
       amount: billing.amount || billing.access,
