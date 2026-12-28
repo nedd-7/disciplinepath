@@ -741,6 +741,7 @@ export const words: Record<string, string> = {
   "Lasagna, 1 piece": "Lasaña, 1 porción",
   "Last here": "Última visita",
   "Last one {0}, {1}": "Última el {0}, {1}",
+  "Last time: {0} lb": "La última vez: {0} lb",
   "Lat pulldown": "Jalón al pecho",
   Latte: "Café con leche",
   "Layer quinoa, turkey, tomatoes and cucumber.":
@@ -880,6 +881,7 @@ export const words: Record<string, string> = {
   Never: "Nunca",
   New: "Nuevo",
   "New badge: {0}": "Nueva insignia: {0}",
+  "New best": "Nuevo récord",
   "New booking requests": "Nuevas solicitudes de sesión",
   "New clients show up here by themselves.": "Los clientes nuevos aparecen aquí solos.",
   "New here?": "¿Eres nuevo?",
@@ -1176,6 +1178,7 @@ export const words: Record<string, string> = {
     "Sazona el pescado con ajo, sal y ralladura de lima; hornea a 400°F (200°C) 12 min.",
   "Seated dumbbell shoulder press": "Press de hombros sentado",
   "Seated leg curl": "Curl femoral sentado",
+  "See how strong you are getting": "Mira cómo te haces más fuerte",
   "See plans": "Ver los planes",
   Seen: "Visto",
   "Seitan 100g": "Seitán 100g",
@@ -1305,6 +1308,7 @@ export const words: Record<string, string> = {
   "Start from a full hang. Get your chin over the bar.":
     "Empieza colgado del todo. Pasa la barbilla por encima de la barra.",
   "Start times": "Horas de inicio",
+  "Started at {0} lb": "Empezó con {0} lb",
   "Stay tall. Drop your back knee straight down.":
     "Mantente erguido. Baja la rodilla de atrás en línea recta.",
   "Steady run or bike": "Carrera o bici a ritmo constante",
@@ -1570,6 +1574,7 @@ export const words: Record<string, string> = {
   "Weekly check-ins": "Revisiones semanales",
   Weight: "Peso",
   "Weight (lb)": "Peso (lb)",
+  "Weight in each hand": "Peso en cada mano",
   "Weight trend": "Evolución del peso",
   "Weighted pull-up": "Dominada con peso",
   "Welcome back": "Hola de nuevo",
@@ -1581,6 +1586,7 @@ export const words: Record<string, string> = {
   "What do you take?": "¿Qué tomas?",
   "What is it about?": "¿De qué se trata?",
   "What is it?": "¿Qué es?",
+  "What they lift": "Lo que levanta",
   "What you agree to": "Lo que aceptas",
   Wheat: "Trigo",
   When: "Cuándo",
@@ -1737,6 +1743,7 @@ export const words: Record<string, string> = {
     "Tu formulario firmado y tus pagos se guardan como prueba.",
   "Your training": "Tu entrenamiento",
   "Your training plan": "Tu plan de entreno",
+  "Your weights": "Tus pesos",
   "Your workout is saved.": "Tu entreno está guardado.",
   "Your workout, on training days": "Tu entreno, los días que toca",
   "Your workouts, meals, check-ins, photos and messages are deleted.":

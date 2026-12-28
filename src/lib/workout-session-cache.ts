@@ -14,6 +14,8 @@ export type WorkoutProgress = {
   totalSets: number;
   /** When the rest ends, in milliseconds. */
   restUntil: number | null;
+  /** What they lifted so far, in pounds, by exercise. */
+  weights?: Record<string, number>;
 };
 
 export function loadProgress(userId: string, date: string): WorkoutProgress | null {

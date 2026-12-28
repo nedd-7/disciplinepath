@@ -1,6 +1,6 @@
 /** Building blocks for the simple white, black and gold screens. */
 import * as React from "react";
-import { Link, useCanGoBack, useRouter } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { Check, ChevronLeft, Eye, EyeOff, Minus, Plus } from "lucide-react";
 import { SportsWall } from "@/components/dp/sports-wall";
 import { cn } from "@/lib/utils";
@@ -90,21 +90,21 @@ export function PlainField({
   );
 }
 
-/** Goes to the page before this one, or to `home` when there is none. */
+/**
+ * Always one step up, never "the page before". That one can hold a link back to here, and then
+ * people go round and round between the two.
+ */
 export function BackButton({ home }: { home: "/" | "/dashboard" | "/coach" }) {
-  const router = useRouter();
-  const canGoBack = useCanGoBack();
   return (
-    <button
-      type="button"
-      onClick={() => (canGoBack ? router.history.back() : void router.navigate({ to: home }))}
+    <Link
+      to={home}
       className={cn(
-        "-ml-2 mb-3 flex min-h-11 items-center gap-1 self-start rounded-full pr-4 text-lg font-semibold",
+        "-ml-2 mb-3 inline-flex min-h-11 items-center gap-1 self-start rounded-full pr-4 text-lg font-semibold",
         FOCUS,
       )}
     >
       <ChevronLeft className="size-6" aria-hidden /> Back
-    </button>
+    </Link>
   );
 }
 

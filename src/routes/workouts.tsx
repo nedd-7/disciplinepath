@@ -1,13 +1,16 @@
 import * as React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown, Dumbbell } from "lucide-react";
 import { AppShell, LoadingScreen, useDPGate } from "@/components/dp/app-shell";
+import { Folder } from "@/components/dp/folder";
 import { CouldNotLoad, PhotoCard } from "@/components/dp/home-parts";
+import { LiftList } from "@/components/dp/lift-list";
 import { MoveFigure } from "@/components/dp/move-figure";
 import { Choice, MAIN_BUTTON } from "@/components/dp/plain";
 import { FIRST_PHOTO, photosForWeek } from "@/components/dp/sport-photos";
 import { useDP } from "@/lib/dp-store";
 import { showExercises, type ShownExercise } from "@/lib/exercise-guide";
+import { useLifts } from "@/lib/lifts";
 import { DAY_NAMES, isDone } from "@/lib/training-week";
 import { useMyWorkouts } from "@/lib/use-coach-plan";
 
@@ -28,6 +31,7 @@ function WorkoutsPage() {
   const { ready, allowed } = useDPGate({ requireRole: "client" });
   const { state } = useDP();
   const workouts = useMyWorkouts();
+  const lifts = useLifts(state.user?.id).data ?? [];
   const [picked, setPicked] = React.useState<string | null>(null);
 
   if (!ready || !allowed) return <LoadingScreen />;
@@ -97,7 +101,12 @@ function WorkoutsPage() {
         <div>
           <ul>
             {exercises.map((ex, i) => (
-              <ExerciseRow key={`${session.day}-${i}`} number={i + 1} exercise={ex} />
+              <ExerciseRow
+                key={`${session.day}-${i}`}
+                number={i + 1}
+                exercise={ex}
+                last={lifts.find((l) => l.exercise === ex.name)?.last}
+              />
             ))}
           </ul>
           <p className="mt-4 text-muted-foreground">
@@ -110,13 +119,29 @@ function WorkoutsPage() {
           >
             {done ? "Do it again" : "Start"}
           </Link>
+          {lifts.length > 0 && (
+            <div className="mt-6">
+              <Folder icon={Dumbbell} name="Your weights" detail="See how strong you are getting">
+                <LiftList lifts={lifts} />
+              </Folder>
+            </div>
+          )}
         </div>
       </div>
     </AppShell>
   );
 }
 
-function ExerciseRow({ number, exercise }: { number: number; exercise: ShownExercise }) {
+function ExerciseRow({
+  number,
+  exercise,
+  last,
+}: {
+  number: number;
+  exercise: ShownExercise;
+  /** The weight of the last time, in pounds. */
+  last: number | undefined;
+}) {
   const [open, setOpen] = React.useState(false);
   return (
     <li className="border-b border-border">
@@ -138,6 +163,9 @@ function ExerciseRow({ number, exercise }: { number: number; exercise: ShownExer
           <span className="min-w-0 flex-1">
             <span className="block text-lg font-bold leading-tight">{exercise.name}</span>
             <span className="mt-0.5 block text-muted-foreground">{exercise.amount}</span>
+            {last !== undefined && (
+              <span className="block font-semibold">Last time: {last} lb</span>
+            )}
           </span>
           <ChevronDown
             className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"

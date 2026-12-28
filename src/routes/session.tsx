@@ -5,11 +5,12 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { LoadingScreen, useDPGate } from "@/components/dp/app-shell";
 import { MoveFigure } from "@/components/dp/move-figure";
-import { MAIN_BUTTON, SOFT_BUTTON } from "@/components/dp/plain";
+import { MAIN_BUTTON, SOFT_BUTTON, Stepper } from "@/components/dp/plain";
 import { usePlanAccess } from "@/lib/coaching";
 import { useDP } from "@/lib/dp-store";
 import { showExercises, type ShownExercise } from "@/lib/exercise-guide";
 import { badgeById } from "@/lib/gamification";
+import { isPerHand, useLifts, useSaveLifts, usesWeight, type Lift } from "@/lib/lifts";
 import { COACHING_MIN } from "@/lib/plans";
 import { dateInWeek } from "@/lib/training-week";
 import { useMyWorkouts } from "@/lib/use-coach-plan";
@@ -75,6 +76,12 @@ function Workout({
   const navigate = useNavigate();
   const [finished, setFinished] = React.useState(false);
   const { finish, isSaving } = useFinishWorkout();
+  const lifts = useLifts(userId).data;
+  const saveLifts = useSaveLifts(userId);
+  // What they lifted before today's workout, to see what is a new best.
+  const [before, setBefore] = React.useState<Lift[]>();
+  if (lifts && !before) setBefore(lifts);
+  const [typed, setTyped] = React.useState<{ exercise: string; value: string } | null>(null);
 
   const go = (next: Partial<WorkoutProgress>) => {
     const all = { ...progress, ...next };
@@ -85,6 +92,14 @@ function Workout({
   const { exercise: index, setsDone, totalSets, restUntil } = progress;
   const exercise = exercises[index]!;
   const isLast = index === exercises.length - 1;
+  const weights = progress.weights ?? {};
+  const last = before?.find((lift) => lift.exercise === exercise.name)?.last;
+  // Filled in with the last set, or the last time, so most people only tap "done".
+  const weight =
+    typed?.exercise === exercise.name ? typed.value : String(weights[exercise.name] ?? last ?? "");
+  const lb = Math.min(2000, Math.round(Number(weight) * 10) / 10);
+  const newWeights =
+    usesWeight(exercise.name) && lb > 0 ? { ...weights, [exercise.name]: lb } : weights;
 
   const end = async (sets: number) => {
     // Skipped everything: that is not a workout.
@@ -94,6 +109,7 @@ function Workout({
       return;
     }
     try {
+      await saveLifts(sets > totalSets ? newWeights : weights);
       const result = await finish(day);
       const badge = result?.unlockedNow[0];
       if (badge) toast.success(`New badge: ${badgeById(badge)?.title ?? badge}`);
@@ -101,7 +117,7 @@ function Workout({
       setFinished(true);
     } catch {
       // Keeps the last set, so the button can be pressed again.
-      go({ totalSets: sets });
+      go({ totalSets: sets, weights: newWeights });
       toast.error("It was not saved. Please try again.");
     }
   };
@@ -110,8 +126,15 @@ function Workout({
     const sets = totalSets + 1;
     const rest = exercise.rest > 0 ? Date.now() + exercise.rest * 1000 : null;
     if (setsDone + 1 < exercise.sets)
-      go({ setsDone: setsDone + 1, totalSets: sets, restUntil: rest });
-    else if (!isLast) go({ exercise: index + 1, setsDone: 0, totalSets: sets, restUntil: rest });
+      go({ setsDone: setsDone + 1, totalSets: sets, restUntil: rest, weights: newWeights });
+    else if (!isLast)
+      go({
+        exercise: index + 1,
+        setsDone: 0,
+        totalSets: sets,
+        restUntil: rest,
+        weights: newWeights,
+      });
     else void end(sets);
   };
 
@@ -120,10 +143,16 @@ function Workout({
     else void end(totalSets);
   };
 
-  if (finished) return <Finished />;
+  if (finished) {
+    const best = Object.entries(newWeights).filter(([name, now]) => {
+      const old = before?.find((lift) => lift.exercise === name);
+      return old && now > old.best;
+    });
+    return <Finished best={best} />;
+  }
 
   const allSets = exercises.reduce((sum, e) => sum + e.sets, 0);
-  const before = exercises.slice(0, index).reduce((sum, e) => sum + e.sets, 0) + setsDone;
+  const setsBefore = exercises.slice(0, index).reduce((sum, e) => sum + e.sets, 0) + setsDone;
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col bg-white px-4 py-4 text-black lg:px-8">
@@ -140,12 +169,12 @@ function Workout({
           aria-label="Workout"
           aria-valuemin={0}
           aria-valuemax={allSets}
-          aria-valuenow={before}
+          aria-valuenow={setsBefore}
           className="h-2 flex-1 overflow-hidden rounded-full bg-neutral-200"
         >
           <div
             className="h-full rounded-full bg-black transition-[width]"
-            style={{ width: `${(before / allSets) * 100}%` }}
+            style={{ width: `${(setsBefore / allSets) * 100}%` }}
           />
         </div>
         <p className="font-semibold tabular-nums">
@@ -201,6 +230,23 @@ function Workout({
                       {i < setsDone ? <Check className="size-5" /> : i + 1}
                     </span>
                   ))}
+                </div>
+              )}
+              {usesWeight(exercise.name) && (
+                <div className="mt-5 max-w-sm">
+                  <Stepper
+                    key={exercise.name}
+                    id="lift-weight"
+                    label={isPerHand(exercise.name) ? "Weight in each hand" : "Weight"}
+                    unit="lb"
+                    value={weight}
+                    onChange={(value) => setTyped({ exercise: exercise.name, value })}
+                    start={10}
+                    step={5}
+                  />
+                  {last !== undefined && (
+                    <p className="mt-2 text-center text-neutral-600">Last time: {last} lb</p>
+                  )}
                 </div>
               )}
               <div className="mt-auto pt-6">
@@ -268,7 +314,7 @@ function Rest({
   );
 }
 
-function Finished() {
+function Finished({ best }: { best: [string, number][] }) {
   const coaching = usePlanAccess(COACHING_MIN).data;
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center bg-white px-5 py-8 text-center text-black">
@@ -277,6 +323,20 @@ function Finished() {
       </span>
       <h1 className="dp-wide mt-6 text-4xl">Well done</h1>
       <p className="mt-2 text-lg text-neutral-600">Your workout is saved.</p>
+      {best.length > 0 && (
+        <div className="mt-6 rounded-3xl bg-black p-5 text-white">
+          <h2 className="dp-wide text-xl text-gold">New best</h2>
+          {best.map(([exercise, lb]) => (
+            <p
+              key={exercise}
+              className="mt-3 flex justify-between gap-4 text-left text-lg font-semibold"
+            >
+              <span>{exercise}</span>
+              <span className="shrink-0">{lb} lb</span>
+            </p>
+          ))}
+        </div>
+      )}
       <div className="mt-10 space-y-2">
         <Link to="/dashboard" className={MAIN_BUTTON}>
           Home

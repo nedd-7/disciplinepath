@@ -12,9 +12,11 @@ import {
   YAxis,
 } from "recharts";
 import { Folder } from "@/components/dp/folder";
+import { LiftList } from "@/components/dp/lift-list";
 import { Choice } from "@/components/dp/plain";
 import { TrendingUp } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { useLifts } from "@/lib/lifts";
 import { kgToLb } from "@/lib/units";
 
 const RANGES = [7, 30, 90] as const;
@@ -38,7 +40,19 @@ export function ClientProgress({ clientId, workouts }: { clientId: string; worko
       detail={`${workouts} ${workouts === 1 ? "workout" : "workouts"} done`}
     >
       <Charts clientId={clientId} />
+      <Weights clientId={clientId} />
     </Folder>
+  );
+}
+
+function Weights({ clientId }: { clientId: string }) {
+  const lifts = useLifts(clientId).data ?? [];
+  if (lifts.length === 0) return null;
+  return (
+    <div className="mt-4 rounded-2xl bg-background px-4 pt-4 pb-1">
+      <p className="font-semibold">What they lift</p>
+      <LiftList lifts={lifts} />
+    </div>
   );
 }
 

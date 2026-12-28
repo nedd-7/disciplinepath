@@ -385,6 +385,30 @@ export type Database = {
         };
         Relationships: [];
       };
+      lift_weights: {
+        Row: {
+          created_at: string;
+          day: string;
+          exercise: string;
+          user_id: string;
+          weight: number;
+        };
+        Insert: {
+          created_at?: string;
+          day: string;
+          exercise: string;
+          user_id: string;
+          weight: number;
+        };
+        Update: {
+          created_at?: string;
+          day?: string;
+          exercise?: string;
+          user_id?: string;
+          weight?: number;
+        };
+        Relationships: [];
+      };
       member_plans: {
         Row: {
           created_at: string;
@@ -764,7 +788,17 @@ export type Database = {
       };
     };
     Views: {
-      [_ in never]: never;
+      lift_progress: {
+        Row: {
+          best_weight: number;
+          exercise: string;
+          first_weight: number;
+          last_day: string;
+          last_weight: number;
+          user_id: string;
+        };
+        Relationships: [];
+      };
     };
     Functions: {
       has_active_subscription: {
