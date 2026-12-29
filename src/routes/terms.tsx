@@ -116,14 +116,17 @@ function TermsPage() {
         </div>
       </main>
 
-      <footer className="border-t border-border py-8">
-        <div className="mx-auto max-w-3xl px-4 text-xs text-muted-foreground">
+      <footer className="bg-black py-8 text-neutral-300">
+        <div className="mx-auto max-w-3xl px-4 text-xs">
+          <p className="dp-wide mb-4 text-[2.5rem] uppercase leading-none text-gold lg:text-6xl">
+            Discipline
+          </p>
           <p>Copyright ©2026 DP. All rights reserved.</p>
           <p className="mt-2 flex flex-wrap gap-x-3">
-            <Link to="/terms" className="underline underline-offset-2 hover:text-foreground">
+            <Link to="/terms" className="underline underline-offset-2 hover:text-white">
               Terms of Service
             </Link>
-            <Link to="/privacy" className="underline underline-offset-2 hover:text-foreground">
+            <Link to="/privacy" className="underline underline-offset-2 hover:text-white">
               Privacy Policy
             </Link>
           </p>

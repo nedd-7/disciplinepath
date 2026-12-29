@@ -167,8 +167,11 @@ export function AppShell({
         <DPErrorBoundary>{children}</DPErrorBoundary>
       </main>
 
-      <footer className="mt-12 border-t border-border py-6 pb-24 lg:pb-6">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 text-xs text-muted-foreground">
+      <footer className="mt-12 bg-black py-8 pb-24 text-neutral-300 lg:pb-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 text-xs">
+          <p className="dp-wide mb-2 text-[2.5rem] uppercase leading-none text-gold lg:text-6xl">
+            Discipline
+          </p>
           <p>DP is coaching guidance, not medical care.</p>
           <p>Copyright ©2026 DP. All rights reserved.</p>
           <p>
@@ -176,17 +179,17 @@ export function AppShell({
               href="https://repdb.co"
               target="_blank"
               rel="noopener nofollow"
-              className="underline underline-offset-2 hover:text-foreground"
+              className="underline underline-offset-2 hover:text-white"
             >
               Exercise data by RepDB (repdb.co)
             </a>
           </p>
           <p>Food data by USDA FoodData Central</p>
           <p className="flex flex-wrap gap-x-3 gap-y-1">
-            <Link to="/terms" className="underline underline-offset-2 hover:text-foreground">
+            <Link to="/terms" className="underline underline-offset-2 hover:text-white">
               Terms of Service
             </Link>
-            <Link to="/privacy" className="underline underline-offset-2 hover:text-foreground">
+            <Link to="/privacy" className="underline underline-offset-2 hover:text-white">
               Privacy Policy
             </Link>
           </p>
