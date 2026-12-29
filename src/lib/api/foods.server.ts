@@ -92,8 +92,9 @@ function toFood(food: RawFood): FoundFood | null {
   };
 }
 
-async function search(query: string, dataType: string[]): Promise<FoundFood[]> {
-  const response = await fetch(URL, {
+/** One request. Null when there was no reply at all. */
+function ask(query: string, dataType: string[]) {
+  return fetch(URL, {
     method: "POST",
     headers: {
       "content-type": "application/json",
@@ -101,8 +102,14 @@ async function search(query: string, dataType: string[]): Promise<FoundFood[]> {
       "x-api-key": process.env["USDA_API_KEY"] || "DEMO_KEY",
     },
     body: JSON.stringify({ query, dataType, pageSize: PER_LIST, requireAllWords: true }),
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(5000),
   }).catch(() => null);
+}
+
+async function search(query: string, dataType: string[]): Promise<FoundFood[]> {
+  let response = await ask(query, dataType);
+  // Their server is sometimes busy for a moment. The second time it nearly always answers.
+  if (!response || response.status >= 500) response = await ask(query, dataType);
   if (!response?.ok) {
     // Never the answer itself: it can repeat the key.
     throw AppError.internal(`The food list did not answer (${response?.status ?? "no reply"})`);
@@ -128,8 +135,12 @@ export async function findFoods(words: string): Promise<FoundFood[]> {
   const known = remembered.get(query);
   if (known) return known;
   // Plain food first: "banana" should not start with a banana flavored drink.
-  const lists = await Promise.all([search(query, PLAIN), search(query, BRANDED)]);
-  const foods = lists.flat();
+  const lists = await Promise.allSettled([search(query, PLAIN), search(query, BRANDED)]);
+  const foods = lists.flatMap((list) => (list.status === "fulfilled" ? list.value : []));
+  const failed = lists.find((list) => list.status === "rejected");
+  // Half of the list is better than none, but it is not worth remembering.
+  if (failed && foods.length === 0) throw failed.reason;
+  if (failed) return foods;
   if (remembered.size >= REMEMBER) remembered.delete(remembered.keys().next().value!);
   remembered.set(query, foods);
   return foods;
