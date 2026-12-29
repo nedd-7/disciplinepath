@@ -192,6 +192,12 @@ const USUAL: Record<string, string> = {
   cookie: "Chocolate chip cookies ×2",
   cooky: "Chocolate chip cookies ×2",
   bean: "Black beans, 1 cup cooked",
+  whey: "Whey protein powder, 1 scoop",
+  "whey protein": "Whey protein powder, 1 scoop",
+  "whey shake": "Whey protein powder, 1 scoop",
+  "protein powder": "Whey protein powder, 1 scoop",
+  "protein shake": "Whey protein powder, 1 scoop",
+  casein: "Casein protein powder, 1 scoop",
   tuna: "Tuna in water, 1 can",
 };
 
@@ -201,7 +207,7 @@ export function closestFood(
   eats: (food: string) => boolean,
 ): QuickFood | null {
   const wanted = wordsOf(words);
-  const usual = wanted.length === 1 ? USUAL[wanted[0]!] : undefined;
+  const usual = USUAL[wanted.join(" ")];
   if (usual && eats(usual) && (!grams || gramsIn(usual)))
     return QUICK_FOODS.find(({ name }) => name === usual) ?? null;
   if (wanted.length === 0) return null;
@@ -334,3 +340,12 @@ export const COMMON = [
   "Apple",
   "Mixed greens salad",
 ];
+
+/** For the list while typing: every word counts, in any order, also half a word. */
+export const matches = (name: string, words: string) => {
+  const names = `${name} ${inMyLanguage(name)}`.toLowerCase();
+  return words
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .every((word) => names.includes(word) || names.includes(single(word)));
+};

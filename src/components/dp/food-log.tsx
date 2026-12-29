@@ -12,13 +12,13 @@ import {
   closestFood,
   COMMON,
   isTreat,
+  matches,
   pictureOf,
   readFoods,
   type Said,
 } from "@/lib/food-words";
 import { foodCheck } from "@/lib/meal-plan";
 import { QUICK_FOODS } from "@/lib/quick-foods";
-import { inMyLanguage } from "@/lib/translate-text";
 import { useSpeech } from "@/lib/use-speech";
 import { cn } from "@/lib/utils";
 
@@ -107,11 +107,7 @@ export function AddFood({
       title="What did you eat?"
       description="Say it, tap it or type it."
       problem={
-        risky
-          ? `Careful: you said you are allergic to ${allergic}.`
-          : allergies.unclear
-            ? "We can't check foods for your allergies. Read the label first."
-            : null
+        allergies.unclear ? "We can't check foods for your allergies. Read the label first." : null
       }
       canSave={byHand && Boolean(name.trim() && Number(kcal) > 0)}
       hideSave={!byHand}
@@ -151,6 +147,12 @@ export function AddFood({
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
+      {risky && (
+        <p role="alert" className="rounded-2xl bg-black p-4 font-semibold text-gold">
+          Careful: you said you are allergic to {allergic}. So we hide foods with it. If you did eat
+          it, type the calories yourself.
+        </p>
+      )}
       {!name.trim() && (
         <>
           <p className="text-neutral-600">
@@ -276,11 +278,7 @@ function FoodList({
   onOpen: (food: FoundFood) => void;
 }) {
   const found = treatsLast(
-    QUICK_FOODS.filter(
-      (food) =>
-        [food.name, inMyLanguage(food.name)].some((n) => n.toLowerCase().includes(words)) &&
-        eats(food.name),
-    ),
+    QUICK_FOODS.filter((food) => matches(food.name, words) && eats(food.name)),
   ).slice(0, 8);
   const { foods, waiting, failed } = useFoodSearch(words);
   const more = treatsLast(foods.filter((food) => eats(everythingAbout(food))));

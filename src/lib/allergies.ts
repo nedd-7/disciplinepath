@@ -146,15 +146,23 @@ const NONE: Allergies = { names: [], unclear: false, blocks: () => false };
  * `foods` is every food the app can suggest. A typed word that matches none of
  * them and no known allergen is unclear, and then no meal should be suggested.
  */
+/** What people type when they have none, like "N/A". Only when it is all they typed. */
+const NO_ALLERGY =
+  /^(?:n\.?\s?\/?\s?a\.?|none|no|nope|nah|nothing|nil|null|not any|no(?: known| other| food)* allerg(?:y|ies)|aucune?|rien|non|nada|ninguna?|sin alergias|[-–—.0]+)$/i;
+export const saysNone = (text: string) => NO_ALLERGY.test(text.trim());
+
 export function readAllergies(notes: string | undefined, foods: readonly string[]): Allergies {
   const line = /^Allergies: (.+)$/m.exec(notes ?? "")?.[1];
   // Older answers only said "Allergies", without naming one.
   if (!line) return /Diet style: Allergies/.test(notes ?? "") ? { ...NONE, unclear: true } : NONE;
 
   const names = line
+    // Before "/" splits it in two.
+    .replace(/\bn\s?\/\s?a\b/gi, "none")
     .split(/,|;|\/|&|\+|\band\b/i)
     .map((name) => name.trim())
-    .filter(Boolean);
+    .filter((name) => name && !saysNone(name));
+  if (names.length === 0) return NONE;
   const checks = names.map((name): ((food: string) => boolean) | null => {
     const tapped = ALLERGENS.find((a) => a.toLowerCase() === name.toLowerCase());
     const groups = tapped ? [tapped] : ALLERGENS.filter((a) => WORDS[a].test(inEnglish(name)));

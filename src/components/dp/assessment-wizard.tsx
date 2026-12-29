@@ -9,7 +9,7 @@ import {
   StepTop,
   Tick,
 } from "@/components/dp/plain";
-import { ALLERGENS } from "@/lib/allergies";
+import { ALLERGENS, saysNone } from "@/lib/allergies";
 import type { Onboarding } from "@/lib/dp-types";
 import { firstIssue, onboardingInputSchema } from "@/lib/dp-validation";
 import { GOALS, goalFrom, SPORTS, TRAINING_DAYS } from "@/lib/join-choice";
@@ -565,7 +565,7 @@ export function AssessmentWizard({
     const condition = (key: ConditionKey) =>
       key in a.conditions ? a.conditions[key]?.trim() || "Yes" : "";
     const allergies = [...a.allergies, a.otherAllergies.replace(/\s+/g, " ").trim()].filter(
-      Boolean,
+      (allergy) => allergy && !saysNone(allergy),
     );
     // The workout builder reads this line, so the wording has to stay the same.
     const profileNotes = [

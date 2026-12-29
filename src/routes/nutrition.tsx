@@ -109,7 +109,7 @@ function NutritionPage() {
           ) : !saved ? (
             <CouldNotLoad onRetry={coachPlan.retry} />
           ) : tab === "Shopping" ? (
-            <Shopping mealsOn={mealsOn} />
+            <Shopping mealsOn={mealsOn} allergies={allergiesOf(onboarding)} />
           ) : (
             <Meals
               mealsOn={mealsOn}
@@ -468,7 +468,7 @@ function AllergyNote({ allergies, hasMeals }: { allergies: Allergies; hasMeals: 
             ? "We can't check every food for that, so we don't suggest meals. Pick your own and read every label."
             : "Labels change. Always read them before you eat."}
       </p>
-      {allergies.unclear && allergies.names.length === 0 && (
+      {allergies.unclear && (
         <Link to="/onboarding" className="mt-2 inline-flex min-h-11 items-center underline">
           Change my answers
         </Link>
@@ -477,7 +477,14 @@ function AllergyNote({ allergies, hasMeals }: { allergies: Allergies; hasMeals: 
   );
 }
 
-function Shopping({ mealsOn }: { mealsOn: (dayIndex: number) => PlannedMeal[] }) {
+/** Made from the meals: when someone swaps one, or their coach changes it, the list follows. */
+function Shopping({
+  mealsOn,
+  allergies,
+}: {
+  mealsOn: (dayIndex: number) => PlannedMeal[];
+  allergies: Allergies;
+}) {
   const [week, setWeek] = React.useState(true);
   const [bought, setBought] = React.useState<string[]>([]);
   const list = buildGroceryList(mealsOn, week ? undefined : [new Date().getDay()]);
@@ -508,7 +515,14 @@ function Shopping({ mealsOn }: { mealsOn: (dayIndex: number) => PlannedMeal[] })
           Today
         </Choice>
       </div>
-      {list.length === 0 && <p className="mt-5 text-lg">There are no meals to shop for.</p>}
+      {list.length > 0 ? (
+        <p className="mt-4 text-muted-foreground">Everything for the meals in your plan.</p>
+      ) : (
+        <>
+          <p className="mt-5 text-lg">There are no meals to shop for.</p>
+          <AllergyNote allergies={allergies} hasMeals={false} />
+        </>
+      )}
       <ul className="mt-3">
         {list.map((item) => {
           const key = `${item.name}|${item.unit}`;
