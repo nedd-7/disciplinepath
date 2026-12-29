@@ -156,6 +156,8 @@ export function demoClientState(): ClientState {
     payment: { status: "paid", amount: 45, promo: null, method: "Card (demo)", at: daysAgo(21) },
     macros: { kcal: 2340, protein: 180, carbs: 220, fat: 65, overriddenByCoach: false },
     food: demoFood,
+    foodOwner: null,
+    foodToDelete: [],
     supplements: DEFAULT_SUPPLEMENTS.map((s) => ({ ...s, takenDates: [daysAgo(1)] })),
     checkins: demoCheckIns,
     messages: [

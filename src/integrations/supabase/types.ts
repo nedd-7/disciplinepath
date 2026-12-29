@@ -385,6 +385,45 @@ export type Database = {
         };
         Relationships: [];
       };
+      food_log: {
+        Row: {
+          carbs: number;
+          created_at: string;
+          day: string;
+          fat: number;
+          id: string;
+          kcal: number;
+          meal: string;
+          name: string;
+          protein: number;
+          user_id: string;
+        };
+        Insert: {
+          carbs: number;
+          created_at?: string;
+          day: string;
+          fat: number;
+          id: string;
+          kcal: number;
+          meal: string;
+          name: string;
+          protein: number;
+          user_id: string;
+        };
+        Update: {
+          carbs?: number;
+          created_at?: string;
+          day?: string;
+          fat?: number;
+          id?: string;
+          kcal?: number;
+          meal?: string;
+          name?: string;
+          protein?: number;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       lift_weights: {
         Row: {
           created_at: string;

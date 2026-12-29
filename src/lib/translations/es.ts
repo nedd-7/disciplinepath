@@ -10,6 +10,7 @@ export const words: Record<string, string> = {
   ", rest {0} sec": ", descanso {0} s",
   ", seen": ", visto",
   ", set {0}": ", serie {0}",
+  ", {#0} g protein": ", {0} g de proteína",
   ", {0} {1} in a row": ", {0} {1} seguidos",
   ". Open it on this device, then log in.": ". Ábrelo en este dispositivo y luego entra.",
   "0 to 4": "De 0 a 4",
@@ -282,6 +283,7 @@ export const words: Record<string, string> = {
   "Change plan": "Cambiar de plan",
   "Change the exercise": "Cambiar el ejercicio",
   "Change the meal": "Cambiar la comida",
+  "Change their meals": "Cambiar sus comidas",
   "Change to ${0} a month": "Cambiar a ${0} al mes",
   "Change your plan": "Cambia tu plan",
   "Change {0}": "Cambiar {0}",
@@ -362,6 +364,7 @@ export const words: Record<string, string> = {
   "Coaching and in-person sessions open after the free week.":
     "El entrenador y las sesiones en persona se abren después de la semana gratis.",
   "Coaching opens after the free week.": "El entrenador se abre después de la semana gratis.",
+  "Coaching, not medical care.": "Entrenamiento, no atención médica.",
   "Coconut milk, half cup": "Leche de coco, media taza",
   "Coffee with caramel and milk, 1 cup": "Café con caramelo y leche, 1 taza",
   "Coffee with milk and sugar, 1 cup": "Café con leche y azúcar, 1 taza",
@@ -553,6 +556,7 @@ export const words: Record<string, string> = {
   Food: "Comida",
   "Food allergies": "Alergias a alimentos",
   "Food data by USDA FoodData Central": "Alimentos: USDA FoodData Central",
+  "Food data from USDA": "Datos de alimentos del USDA",
   "Food for one day": "Comida para un día",
   "Food question": "Pregunta sobre comida",
   "Food {0}": "Alimento {0}",
@@ -953,6 +957,7 @@ export const words: Record<string, string> = {
   "Not granted (current version {0})": "No dado (versión actual {0})",
   "Not in our list. Add the calories from the label.":
     "No está en la lista. Pon las calorías de la etiqueta.",
+  "Not in the plan": "Fuera del plan",
   "Not said": "Sin decir",
   "Not saved yet.": "Sin guardar todavía.",
   "Not shared with you": "No compartido contigo",
@@ -976,6 +981,7 @@ export const words: Record<string, string> = {
   "Nothing today. ${0} a month from {1}.": "Hoy nada. ${0} al mes desde el {1}.",
   "Nothing was lost. Check your connection and try again.":
     "No se perdió nada. Revisa tu conexión e inténtalo otra vez.",
+  "Nothing yet today": "Nada todavía hoy",
   Notifications: "Notificaciones",
   "Notifications are off.": "Las notificaciones están desactivadas.",
   "Notifications are on.": "Las notificaciones están activadas.",
@@ -1060,8 +1066,8 @@ export const words: Record<string, string> = {
   Pear: "Pera",
   "Per month, after {0} free days": "Al mes, después de {0} días gratis",
   "Per month. Cancel any time.": "Al mes. Cancela cuando quieras.",
-  "Permanently deletes your health answers, check-ins, progress photos, notes and bookings, and clears DP from this device. Your account, messages and progress summary are kept. This cannot be undone.":
-    "Borra para siempre tus respuestas de salud, revisiones, fotos, notas y reservas, y limpia DP de este dispositivo. Tu cuenta, tus mensajes y el resumen de progreso se conservan. No se puede deshacer.",
+  "Permanently deletes your health answers, food, check-ins, progress photos, notes and bookings, and clears DP from this device. Your account, messages and progress summary are kept. This cannot be undone.":
+    "Borra para siempre tus respuestas de salud, comida, revisiones, fotos, notas y reservas, y limpia DP de este dispositivo. Tu cuenta, tus mensajes y el resumen de progreso se conservan. No se puede deshacer.",
   Phone: "Teléfono",
   Photo: "Foto",
   "Photo too large": "Foto demasiado grande",
@@ -1436,6 +1442,8 @@ export const words: Record<string, string> = {
   "The page you're looking for doesn't exist or has been moved.":
     "La página que buscas no existe o se ha movido.",
   "The scale is data, not a verdict.": "La báscula da un dato, no un veredicto.",
+  "The week after": "La semana siguiente",
+  "The week before": "La semana anterior",
   "Then ${0} a month from {1}. Cancel before then and you pay nothing.":
     "Después ${0} al mes desde el {1}. Cancela antes y no pagas nada.",
   "Then come back here and log in with your email and password.":
@@ -1498,6 +1506,7 @@ export const words: Record<string, string> = {
   "Toast the bread.": "Tuesta el pan.",
   "Toast, 1 slice": "Tostada, 1 rebanada",
   Today: "Hoy",
+  "Today: {#0} calories": "Hoy: {0} calorías",
   "Tofu & broccoli": "Tofu con brócoli",
   "Tofu & sweet potato bites": "Bocaditos de tofu y boniato",
   "Tofu scramble": "Revuelto de tofu",
@@ -1636,6 +1645,7 @@ export const words: Record<string, string> = {
   "What do you take?": "¿Qué tomas?",
   "What is it about?": "¿De qué se trata?",
   "What is it?": "¿Qué es?",
+  "What they eat": "Lo que come",
   "What they lift": "Lo que levanta",
   "What you agree to": "Lo que aceptas",
   "What you said": "Lo que dijiste",
@@ -1728,8 +1738,8 @@ export const words: Record<string, string> = {
   "Your account stays.": "Tu cuenta se queda.",
   "Your account was deleted.": "Tu cuenta se eliminó.",
   "Your account was not deleted. Please try again.": "Tu cuenta no se eliminó. Inténtalo otra vez.",
-  "Your account, health answers, progress, check-ins, check-in photos, notes, bookings and messages are stored in DP's database. If your plan includes coaching, your DP coach can read them, and your health answers once you have agreed to share them. Your signed form is saved too, and it is kept as proof even if you erase your data or delete your account. Your food log and supplement ticks stay in this browser, so clearing site data removes those.":
-    "Tu cuenta, tus respuestas de salud, tu progreso, tus revisiones, sus fotos, tus notas, reservas y mensajes están en la base de datos de DP. Si tu plan incluye entrenador, tu entrenador de DP puede leerlos, y también tus respuestas de salud cuando aceptes compartirlas. Tu formulario firmado también se guarda, como prueba, aunque borres tus datos o elimines tu cuenta. Tu registro de comida y tus suplementos se quedan en este navegador: si borras los datos del sitio, desaparecen.",
+  "Your account, health answers, food, progress, check-ins, check-in photos, notes, bookings and messages are stored in DP's database. If your plan includes coaching, your DP coach can read them, and your health answers once you have agreed to share them. Your signed form is saved too, and it is kept as proof even if you erase your data or delete your account. Your supplement ticks stay in this browser, so clearing site data removes those.":
+    "Tu cuenta, tus respuestas de salud, tu comida, tu progreso, tus revisiones, sus fotos, tus notas, reservas y mensajes están en la base de datos de DP. Si tu plan incluye entrenador, tu entrenador de DP puede leerlos, y también tus respuestas de salud cuando aceptes compartirlas. Tu formulario firmado también se guarda, como prueba, aunque borres tus datos o elimines tu cuenta. Tus suplementos marcados se quedan en este navegador: si borras los datos del sitio, desaparecen.",
   "Your account, your hours and your chats with clients are deleted.":
     "Se borran tu cuenta, tus horarios y tus chats con clientes.",
   "Your address": "Tu dirección",
@@ -1750,6 +1760,7 @@ export const words: Record<string, string> = {
     "Tus clientes no se pudieron cargar. Revisa tu internet y actualiza.",
   "Your coach": "Tu entrenador",
   "Your coach answers next.": "Ahora responde tu entrenador.",
+  "Your coach can see what you eat.": "Tu entrenador ve lo que comes.",
   "Your coach cannot see your health answers yet. Share them so training can work around injuries, conditions and medication.":
     "Tu entrenador todavía no ve tus respuestas de salud. Compártelas para que el entreno tenga en cuenta lesiones, problemas y medicación.",
   "Your coach gave you this week off.": "Tu entrenador te dio esta semana libre.",
@@ -1915,6 +1926,7 @@ export const words: Record<string, string> = {
   "{0} tsp": "{0} cdta",
   "{0} up": "{0} más",
   "{0} workouts done": "{0} entrenos hechos",
+  "{0} wrote nothing down this day.": "{0} no anotó nada este día.",
   "{0} {1} done": "{0} {1} hechos",
   "{0} {1} in a row": "{0} {1} seguidos",
   "{0} {1} you": "{0} {1}",

@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Apple, ChevronLeft, ChevronRight, CreditCard, Dumbbell } from "lucide-react";
 import { toast } from "sonner";
+import { ClientFood } from "@/components/dp/client-food";
 import { ClientProgress } from "@/components/dp/client-progress-charts";
 import { ClientNotes, ClientReminders } from "@/components/dp/coach-client-notes";
 import {
@@ -29,7 +30,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { apiClient } from "@/lib/api/client";
 import { useAuth } from "@/lib/auth-context";
-import { PLAN_AMOUNTS } from "@/lib/plans";
+import { COACHING_MIN, PLAN_AMOUNTS } from "@/lib/plans";
 import { formatHeight, formatWeight } from "@/lib/units";
 
 export type CoachClient = {
@@ -198,6 +199,9 @@ const BackToClients = () => (
 
 function ClientPage({ client }: { client: CoachClient }) {
   const days = client.currentStreak;
+  const { planValidUntil: until } = client;
+  const coached =
+    client.monthlyAmount >= COACHING_MIN && (!until || new Date(until).getTime() > Date.now());
   return (
     <div>
       <BackToClients />
@@ -219,6 +223,7 @@ function ClientPage({ client }: { client: CoachClient }) {
 
       <div className="mt-6 space-y-3">
         <ClientHealth clientId={client.id} />
+        {coached && <ClientFood clientId={client.id} name={client.name} />}
         <ClientCheckIns clientId={client.id} waiting={client.checkInsToReview} />
         <ClientNotes client={client} />
         <ClientProgress clientId={client.id} workouts={client.totalWorkouts} />

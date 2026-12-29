@@ -202,6 +202,7 @@ export async function eraseSharedData(): Promise<void> {
   }
   const results = await Promise.all([
     supabase.from("check_ins").delete().eq("user_id", userId),
+    supabase.from("food_log").delete().eq("user_id", userId),
     supabase.from("client_log_notes").delete().eq("user_id", userId),
     supabase.from("session_bookings").delete().eq("client_id", userId),
   ]);

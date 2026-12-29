@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dialog";
 import type { Allergies } from "@/lib/allergies";
 import { mealsOnDay } from "@/lib/coach-plan";
-import { usePlanAccess } from "@/lib/coaching";
+import { useCoachingAccess, usePlanAccess } from "@/lib/coaching";
 import { todayKey, uid, useDP } from "@/lib/dp-store";
 import type { FoodEntry, MacroTargets } from "@/lib/dp-types";
 import { dayTargets, dietOf } from "@/lib/fuel";
@@ -140,6 +140,8 @@ function Meals({
   const [picked, setPicked] = React.useState<number | null>(null);
   const [adding, setAdding] = React.useState(false);
 
+  const coached = useCoachingAccess();
+
   const { onboarding, food } = state.client;
   const todayIndex = new Date().getDay();
   const day = picked ?? todayIndex;
@@ -257,6 +259,11 @@ function Meals({
           <button type="button" className={cn(SOFT_BUTTON, "mt-5")} onClick={() => setAdding(true)}>
             I ate something else
           </button>
+          {coached.data && (
+            <p className="mt-3 text-center text-sm text-muted-foreground">
+              Your coach can see what you eat.
+            </p>
+          )}
         </>
       )}
       {swapping?.place !== undefined && (

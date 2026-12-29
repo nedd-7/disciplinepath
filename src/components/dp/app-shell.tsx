@@ -172,9 +172,17 @@ export function AppShell({
           <p className="dp-wide mb-2 text-[2.5rem] uppercase leading-none text-gold lg:text-6xl">
             Discipline
           </p>
-          <p>DP is coaching guidance, not medical care.</p>
-          <p>Copyright ©2026 DP. All rights reserved.</p>
-          <p>
+          <p className="w-fit rounded-full border border-gold px-3 py-1.5 font-semibold text-gold">
+            Food data from USDA
+          </p>
+          <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
+            <span>©2026 DP</span>
+            <Link to="/terms" className="underline underline-offset-2 hover:text-white">
+              Terms
+            </Link>
+            <Link to="/privacy" className="underline underline-offset-2 hover:text-white">
+              Privacy
+            </Link>
             <a
               href="https://repdb.co"
               target="_blank"
@@ -184,15 +192,7 @@ export function AppShell({
               Exercise data by RepDB (repdb.co)
             </a>
           </p>
-          <p>Food data by USDA FoodData Central</p>
-          <p className="flex flex-wrap gap-x-3 gap-y-1">
-            <Link to="/terms" className="underline underline-offset-2 hover:text-white">
-              Terms of Service
-            </Link>
-            <Link to="/privacy" className="underline underline-offset-2 hover:text-white">
-              Privacy Policy
-            </Link>
-          </p>
+          <p>Coaching, not medical care.</p>
         </div>
       </footer>
 

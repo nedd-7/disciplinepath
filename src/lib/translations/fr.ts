@@ -11,6 +11,7 @@ export const words: Record<string, string> = {
   ", rest {0} sec": ", repos {0} s",
   ", seen": ", vu",
   ", set {0}": ", série {0}",
+  ", {#0} g protein": ", {0} g de protéines",
   ", {0} {1} in a row": ", {0} {1} d'affilée",
   ". Open it on this device, then log in.": ". Ouvre-le sur cet appareil, puis connecte-toi.",
   "0 to 4": "0 à 4",
@@ -285,6 +286,7 @@ export const words: Record<string, string> = {
   "Change plan": "Changer de formule",
   "Change the exercise": "Changer l'exercice",
   "Change the meal": "Changer le repas",
+  "Change their meals": "Changer ses repas",
   "Change to ${0} a month": "Passer à {0} $ par mois",
   "Change your plan": "Changer ta formule",
   "Change {0}": "Changer {0}",
@@ -366,6 +368,7 @@ export const words: Record<string, string> = {
   "Coaching and in-person sessions open after the free week.":
     "Le coaching et les séances en personne s'ouvrent après la semaine gratuite.",
   "Coaching opens after the free week.": "Le coaching s'ouvre après la semaine gratuite.",
+  "Coaching, not medical care.": "Du coaching, pas des soins médicaux.",
   "Coconut milk, half cup": "Lait de coco, une demi-tasse",
   "Coffee with caramel and milk, 1 cup": "Café au caramel et lait, 1 tasse",
   "Coffee with milk and sugar, 1 cup": "Café au lait sucré, 1 tasse",
@@ -561,6 +564,7 @@ export const words: Record<string, string> = {
   Food: "Repas",
   "Food allergies": "Allergies alimentaires",
   "Food data by USDA FoodData Central": "Aliments : USDA FoodData Central",
+  "Food data from USDA": "Données alimentaires de l'USDA",
   "Food for one day": "Alimentation pour un jour",
   "Food question": "Question sur les repas",
   "Food {0}": "Aliment {0}",
@@ -961,6 +965,7 @@ export const words: Record<string, string> = {
   "Not granted (current version {0})": "Pas donné (version actuelle {0})",
   "Not in our list. Add the calories from the label.":
     "Pas dans notre liste. Ajoute les calories de l'étiquette.",
+  "Not in the plan": "Hors du plan",
   "Not said": "Non précisé",
   "Not saved yet.": "Pas encore enregistré.",
   "Not shared with you": "Pas partagé avec toi",
@@ -985,6 +990,7 @@ export const words: Record<string, string> = {
   "Nothing today. ${0} a month from {1}.": "Rien aujourd'hui. {0} $ par mois à partir du {1}.",
   "Nothing was lost. Check your connection and try again.":
     "Rien n'est perdu. Vérifie ta connexion et réessaie.",
+  "Nothing yet today": "Rien pour l'instant aujourd'hui",
   Notifications: "Notifications",
   "Notifications are off.": "Les notifications sont désactivées.",
   "Notifications are on.": "Les notifications sont activées.",
@@ -1069,8 +1075,8 @@ export const words: Record<string, string> = {
   Pear: "Poire",
   "Per month, after {0} free days": "Par mois, après {0} jours gratuits",
   "Per month. Cancel any time.": "Par mois. Annule quand tu veux.",
-  "Permanently deletes your health answers, check-ins, progress photos, notes and bookings, and clears DP from this device. Your account, messages and progress summary are kept. This cannot be undone.":
-    "Supprime pour toujours tes réponses de santé, bilans, photos, notes et réservations, et vide DP sur cet appareil. Ton compte, tes messages et ton résumé de progrès restent. Tu ne peux pas revenir en arrière.",
+  "Permanently deletes your health answers, food, check-ins, progress photos, notes and bookings, and clears DP from this device. Your account, messages and progress summary are kept. This cannot be undone.":
+    "Supprime pour toujours tes réponses de santé, repas, bilans, photos, notes et réservations, et vide DP sur cet appareil. Ton compte, tes messages et ton résumé de progrès restent. Tu ne peux pas revenir en arrière.",
   Phone: "Téléphone",
   Photo: "Photo",
   "Photo too large": "Photo trop grande",
@@ -1448,6 +1454,8 @@ export const words: Record<string, string> = {
   "The page you're looking for doesn't exist or has been moved.":
     "Cette page n'existe pas ou a changé d'adresse.",
   "The scale is data, not a verdict.": "La balance donne un chiffre, pas un jugement.",
+  "The week after": "La semaine d'après",
+  "The week before": "La semaine d'avant",
   "Then ${0} a month from {1}. Cancel before then and you pay nothing.":
     "Puis {0} $ par mois à partir du {1}. Annule avant et tu ne paies rien.",
   "Then come back here and log in with your email and password.":
@@ -1510,6 +1518,7 @@ export const words: Record<string, string> = {
   "Toast the bread.": "Grille le pain.",
   "Toast, 1 slice": "Pain grillé, 1 tranche",
   Today: "Aujourd'hui",
+  "Today: {#0} calories": "Aujourd'hui : {0} calories",
   "Tofu & broccoli": "Tofu et brocoli",
   "Tofu & sweet potato bites": "Bouchées tofu et patate douce",
   "Tofu scramble": "Tofu brouillé",
@@ -1650,6 +1659,7 @@ export const words: Record<string, string> = {
   "What do you take?": "Que prends-tu ?",
   "What is it about?": "C'est à propos de quoi ?",
   "What is it?": "C'est quoi ?",
+  "What they eat": "Ce qu'il mange",
   "What they lift": "Ce qu'il soulève",
   "What you agree to": "Ce que tu acceptes",
   "What you said": "Ce que tu as dit",
@@ -1743,8 +1753,8 @@ export const words: Record<string, string> = {
   "Your account stays.": "Ton compte reste.",
   "Your account was deleted.": "Ton compte est supprimé.",
   "Your account was not deleted. Please try again.": "Ton compte n'est pas supprimé. Réessaie.",
-  "Your account, health answers, progress, check-ins, check-in photos, notes, bookings and messages are stored in DP's database. If your plan includes coaching, your DP coach can read them, and your health answers once you have agreed to share them. Your signed form is saved too, and it is kept as proof even if you erase your data or delete your account. Your food log and supplement ticks stay in this browser, so clearing site data removes those.":
-    "Ton compte, tes réponses de santé, tes progrès, tes bilans, leurs photos, tes notes, tes réservations et tes messages sont dans la base de données de DP. Si ta formule comprend le coaching, ton coach DP peut les lire, ainsi que tes réponses de santé une fois que tu as accepté de les partager. Ton formulaire signé est aussi gardé, comme preuve, même si tu effaces tes données ou supprimes ton compte. Ton journal de repas et tes compléments restent dans ce navigateur : effacer les données du site les supprime.",
+  "Your account, health answers, food, progress, check-ins, check-in photos, notes, bookings and messages are stored in DP's database. If your plan includes coaching, your DP coach can read them, and your health answers once you have agreed to share them. Your signed form is saved too, and it is kept as proof even if you erase your data or delete your account. Your supplement ticks stay in this browser, so clearing site data removes those.":
+    "Ton compte, tes réponses de santé, tes repas, tes progrès, tes bilans, leurs photos, tes notes, tes réservations et tes messages sont dans la base de données de DP. Si ta formule comprend le coaching, ton coach DP peut les lire, ainsi que tes réponses de santé une fois que tu as accepté de les partager. Ton formulaire signé est aussi gardé, comme preuve, même si tu effaces tes données ou supprimes ton compte. Tes compléments cochés restent dans ce navigateur : effacer les données du site les supprime.",
   "Your account, your hours and your chats with clients are deleted.":
     "Ton compte, tes horaires et tes messages avec les clients sont supprimés.",
   "Your address": "Ton adresse",
@@ -1765,6 +1775,7 @@ export const words: Record<string, string> = {
     "Tes clients n'ont pas pu se charger. Vérifie ta connexion et actualise.",
   "Your coach": "Ton coach",
   "Your coach answers next.": "Ton coach va répondre.",
+  "Your coach can see what you eat.": "Ton coach voit ce que tu manges.",
   "Your coach cannot see your health answers yet. Share them so training can work around injuries, conditions and medication.":
     "Ton coach ne voit pas encore tes réponses de santé. Partage-les pour que l'entraînement tienne compte de tes blessures, problèmes et médicaments.",
   "Your coach gave you this week off.": "Ton coach t'a donné cette semaine de repos.",
@@ -1929,6 +1940,7 @@ export const words: Record<string, string> = {
   "{0} tsp": "{0} c. à café",
   "{0} up": "{0} plus",
   "{0} workouts done": "{0} entraînements faits",
+  "{0} wrote nothing down this day.": "{0} n'a rien noté ce jour-là.",
   "{0} {1} done": "{0} {1} faits",
   "{0} {1} in a row": "{0} {1} d'affilée",
   "{0} {1} you": "{0} {1} de toi",

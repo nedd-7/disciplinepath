@@ -21,6 +21,7 @@ import {
 import { demoClientState } from "./dp-demo";
 import { dateKey, doneThisWeek } from "./training-week";
 import { computeMacros } from "./fuel";
+import { fetchFood, MAX_FOOD, mergeFood, sendFood } from "./food-sync";
 import { fetchWaiver } from "./dp-waivers";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -113,6 +114,9 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
   // users on a fresh device get bounced to /auth before their data arrives.
   const [authReady, setAuthReady] = React.useState(false);
   const [remoteUserId, setRemoteUserId] = React.useState<string | null>(null);
+  /** The account's food was read. Before that, an empty list says nothing. */
+  const [foodLoaded, setFoodLoaded] = React.useState(false);
+  const foodSent = React.useRef(0);
 
   React.useEffect(() => {
     try {
@@ -167,7 +171,7 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
       const rows = [...days.entries()].slice(-60).map(([day, v]) => ({
         user_id: u.user!.id,
         day,
-        kcal: kcalFor(day),
+        ...(foodLoaded && { kcal: kcalFor(day) }),
         kcal_target: c.macros?.kcal ?? null,
         ...v,
       }));
@@ -176,7 +180,38 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
         .upsert(rows as never, { onConflict: "user_id,day", defaultToNull: false });
     }, 2000);
     return () => window.clearTimeout(t);
-  }, [state, ready]);
+  }, [state, ready, foodLoaded]);
+
+  const update = React.useCallback((fn: (c: ClientState) => ClientState) => {
+    setState((s) => ({ ...s, client: fn(s.client) }));
+  }, []);
+
+  // Sends new and removed food to the account. What does not arrive is tried again.
+  const { food, foodOwner, foodToDelete } = state.client;
+  const [foodTry, setFoodTry] = React.useState(0);
+  const sending = React.useRef(false);
+  React.useEffect(() => {
+    if (!authReady || !remoteUserId || foodOwner !== remoteUserId || sending.current) return;
+    const added = food.filter((entry) => !entry.saved);
+    if (added.length + foodToDelete.length === 0) return;
+    sending.current = true;
+    void sendFood(remoteUserId, added, foodToDelete)
+      .then(() => {
+        const sent = new Set(added.map((entry) => entry.id));
+        const gone = new Set(foodToDelete);
+        sending.current = false;
+        foodSent.current += 1;
+        update((c) => ({
+          ...c,
+          food: c.food.map((entry) => (sent.has(entry.id) ? { ...entry, saved: true } : entry)),
+          foodToDelete: c.foodToDelete.filter((id) => !gone.has(id)),
+        }));
+      })
+      .catch(() => {
+        sending.current = false;
+        window.setTimeout(() => setFoodTry((n) => n + 1), 30_000);
+      });
+  }, [authReady, remoteUserId, food, foodOwner, foodToDelete, foodTry, update]);
 
   // Auto-refresh: when the app state changes in another open tab or window
   // (food logged, supplement ticked, waiver signed…), pull the latest copy in
@@ -199,10 +234,6 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
   }, [ready]);
-
-  const update = React.useCallback((fn: (c: ClientState) => ClientState) => {
-    setState((s) => ({ ...s, client: fn(s.client) }));
-  }, []);
 
   // Real account session: the signed-in user and their stored assessment come
   // from the backend, so answers survive across sessions and devices.
@@ -242,10 +273,17 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
       }
       // The saved form counts, not what this device remembers: another person may
       // have signed here. Without an answer, the device's copy stays for now.
-      const saved = await fetchWaiver(u.id).then(
-        (waiver) => ({ waiver }),
-        () => null,
-      );
+      const sentBefore = foodSent.current;
+      const [saved, foodList] = await Promise.all([
+        fetchWaiver(u.id).then(
+          (waiver) => ({ waiver }),
+          () => null,
+        ),
+        accountRole === "client" ? fetchFood(u.id).catch(() => null) : null,
+      ]);
+      // Food that was sent while this was loading may be missing from the list.
+      const food = sentBefore === foodSent.current ? foodList : null;
+      if (foodList) setFoodLoaded(true);
       if (!active) return;
       setRemoteUserId(u.id);
       // All at once: the page guards must not see the account without its answers.
@@ -263,6 +301,7 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
         client: {
           ...s.client,
           ...saved,
+          ...(accountRole === "client" && mergeFood(s.client, food, u.id, s.user?.id)),
           ...(stored && {
             onboarding: stored,
             healthConsent: s.client.healthConsent ?? {
@@ -297,6 +336,7 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") {
         setRemoteUserId(session?.user?.id ?? null);
+        if (!session) setFoodLoaded(false);
         void applySession(session);
       }
     });
@@ -439,9 +479,15 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
               fat: clampNumber(f.fat, 0, 1000, 0),
             },
             ...c.food,
-          ].slice(0, 500),
+          ].slice(0, MAX_FOOD),
         })),
-      removeFood: (id) => update((c) => ({ ...c, food: c.food.filter((f) => f.id !== id) })),
+      removeFood: (id) =>
+        update((c) => ({
+          ...c,
+          food: c.food.filter((f) => f.id !== id),
+          // Also when it is on its way there right now.
+          foodToDelete: [...c.foodToDelete, id],
+        })),
       toggleSupplement: (id, date) =>
         update((c) => ({
           ...c,

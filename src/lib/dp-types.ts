@@ -78,6 +78,8 @@ export type FoodEntry = {
   protein: number;
   carbs: number;
   fat: number;
+  /** It is in the database too, not only on this phone. */
+  saved?: boolean;
 };
 
 export type SupplementDose = {
@@ -124,6 +126,10 @@ export type ClientState = {
   payment: Payment | null;
   macros: MacroTargets | null;
   food: FoodEntry[];
+  /** Whose food is on this phone. Two people can share one. */
+  foodOwner: string | null;
+  /** Taken out here, but not yet in the database. */
+  foodToDelete: string[];
   supplements: SupplementDose[];
   checkins: CheckIn[];
   messages: Message[];
@@ -148,6 +154,8 @@ export const emptyClientState: ClientState = {
   payment: null,
   macros: null,
   food: [],
+  foodOwner: null,
+  foodToDelete: [],
   supplements: [],
   checkins: [],
   messages: [],

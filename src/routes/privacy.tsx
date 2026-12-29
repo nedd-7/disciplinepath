@@ -100,12 +100,12 @@ function PrivacyPage() {
             <div>
               <h2 className="text-lg font-bold">Where your data lives</h2>
               <p className="mt-2 text-muted-foreground">
-                Your account, health answers, progress, check-ins, check-in photos, notes, bookings
-                and messages are stored in DP's database. If your plan includes coaching, your DP
-                coach can read them, and your health answers once you have agreed to share them.
-                Your signed form is saved too, and it is kept as proof even if you erase your data
-                or delete your account. Your food log and supplement ticks stay in this browser, so
-                clearing site data removes those.
+                Your account, health answers, food, progress, check-ins, check-in photos, notes,
+                bookings and messages are stored in DP's database. If your plan includes coaching,
+                your DP coach can read them, and your health answers once you have agreed to share
+                them. Your signed form is saved too, and it is kept as proof even if you erase your
+                data or delete your account. Your supplement ticks stay in this browser, so clearing
+                site data removes those.
               </p>
               <p className="mt-2 text-muted-foreground">
                 If you say what you ate instead of typing it, your phone or browser company turns
@@ -134,7 +134,7 @@ function PrivacyPage() {
           <section className="rounded-3xl bg-muted p-6">
             <h2 className="text-lg font-bold">Erase</h2>
             <p className="mt-2 text-muted-foreground">
-              Permanently deletes your health answers, check-ins, progress photos, notes and
+              Permanently deletes your health answers, food, check-ins, progress photos, notes and
               bookings, and clears DP from this device. Your account, messages and progress summary
               are kept. This cannot be undone.
             </p>
