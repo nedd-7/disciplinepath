@@ -18,6 +18,7 @@ import { dateInWeek, DAYS } from "./training-week";
 
 export const MAX_EXERCISES = 15;
 export const MAX_MEALS = 8;
+export const MAX_EXTRAS = 20;
 
 const line = (max: number) => z.string().trim().max(max);
 const daySchema = z.enum(DAYS);
@@ -62,9 +63,12 @@ const targetsSchema = z.object({
   carbs: z.number().int().min(0).max(1000),
   fat: z.number().int().min(10).max(250),
 });
+const extraSchema = z.object({ name: line(60).min(1), amount: line(30) });
 const mealsSchema = z.object({
   targets: targetsSchema.optional(),
   days: z.record(daySchema, z.array(mealSchema).max(MAX_MEALS)).optional(),
+  /** For the shopping list only, like creatine. */
+  extras: z.array(extraSchema).max(MAX_EXTRAS).optional(),
 });
 
 export type CoachExercise = z.infer<typeof exerciseSchema>;
@@ -72,6 +76,7 @@ export type CoachDay = z.infer<typeof workoutDaySchema>;
 export type CoachWorkouts = z.infer<typeof workoutsSchema>;
 export type CoachMeal = z.infer<typeof mealSchema>;
 export type CoachTargets = z.infer<typeof targetsSchema>;
+export type CoachExtra = z.infer<typeof extraSchema>;
 export type CoachMeals = z.infer<typeof mealsSchema>;
 
 export { workoutDaysSchema, mealsSchema };
@@ -116,7 +121,7 @@ export function readWorkouts(value: unknown): CoachWorkouts {
 export function readMeals(value: unknown): CoachMeals {
   const saved = mealsSchema.safeParse(value);
   if (!saved.success) return {};
-  if (saved.data.targets || saved.data.days) return saved.data;
+  if (saved.data.targets || saved.data.days || saved.data.extras) return saved.data;
   const old = targetsSchema.safeParse(value);
   return old.success ? { targets: old.data } : {};
 }
@@ -227,6 +232,12 @@ const toCoachMeal = (meal: PlannedMeal): CoachMeal => ({
 
 export const mealProblems = (meal: CoachMeal, onboarding: Onboarding | null) =>
   foodProblems(onboarding, [meal.title, ...meal.foods.map((food) => food.name)]);
+
+/** What the coach put on the shopping list, without what the client is allergic to. */
+export const extrasFor = (saved: CoachMeals, onboarding: Onboarding | null): CoachExtra[] =>
+  (saved.extras ?? []).filter(
+    (extra) => foodProblems(onboarding, [extra.name]).allergic.length === 0,
+  );
 
 const dayIndexOf = (day: string) => (DAYS.findIndex((d) => d === day) + 1) % 7;
 

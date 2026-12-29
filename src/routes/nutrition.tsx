@@ -16,7 +16,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import type { Allergies } from "@/lib/allergies";
-import { mealsOnDay } from "@/lib/coach-plan";
+import { extrasFor, mealsOnDay, type CoachExtra } from "@/lib/coach-plan";
 import { useCoachingAccess, usePlanAccess } from "@/lib/coaching";
 import { todayKey, uid, useDP } from "@/lib/dp-store";
 import type { FoodEntry, MacroTargets } from "@/lib/dp-types";
@@ -109,7 +109,11 @@ function NutritionPage() {
           ) : !saved ? (
             <CouldNotLoad onRetry={coachPlan.retry} />
           ) : tab === "Shopping" ? (
-            <Shopping mealsOn={mealsOn} allergies={allergiesOf(onboarding)} />
+            <Shopping
+              mealsOn={mealsOn}
+              allergies={allergiesOf(onboarding)}
+              extras={extrasFor(saved, onboarding)}
+            />
           ) : (
             <Meals
               mealsOn={mealsOn}
@@ -485,10 +489,16 @@ function AllergyNote({ allergies, hasMeals }: { allergies: Allergies; hasMeals: 
 }
 
 /** Made from the meals: when someone swaps one, or their coach changes it, the list follows. */
+/** Supplements a coach can add. They come with a word about the doctor. */
+const SUPPLEMENT =
+  /creatine|whey|casein|protein|electrolyte|omega|vitamin|magnesium|zinc|iron|calcium|collagen|probiotic|caffeine|pre-?workout|alanine|bcaa|supplement/i;
+
 function Shopping({
   mealsOn,
   allergies,
+  extras,
 }: {
+  extras: CoachExtra[];
   mealsOn: (dayIndex: number) => PlannedMeal[];
   allergies: Allergies;
 }) {
@@ -498,18 +508,50 @@ function Shopping({
 
   const copy = async () => {
     try {
+      const lines = [
+        ...extras.map(({ name, amount }) => [name, amount]),
+        ...list.map(({ name, qty, unit }) => [name, shopAmount(name, qty, unit)]),
+      ];
       await navigator.clipboard.writeText(
-        list
-          .map(
-            (item) =>
-              `${inMyLanguage(item.name)}: ${inMyLanguage(shopAmount(item.name, item.qty, item.unit))}`,
-          )
-          .join("\n"),
+        lines.map((parts) => parts.filter(Boolean).map(inMyLanguage).join(": ")).join("\n"),
       );
       toast.success("List copied.");
     } catch {
       toast.error("It could not be copied.");
     }
+  };
+
+  const row = (key: string, name: string, amount: string) => {
+    const done = bought.includes(key);
+    return (
+      <li key={key} className="border-b border-border">
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked={done}
+          onClick={() => setBought((all) => (done ? all.filter((k) => k !== key) : [...all, key]))}
+          className="flex min-h-14 w-full items-center gap-4 py-2 text-left focus-visible:outline-2 focus-visible:outline-foreground"
+        >
+          <span
+            className={cn(
+              "flex size-7 shrink-0 items-center justify-center rounded-lg",
+              done ? "bg-black text-gold" : "bg-neutral-200",
+            )}
+          >
+            {done && <Check className="size-4" strokeWidth={3} />}
+          </span>
+          <span
+            className={cn(
+              "min-w-0 flex-1 font-semibold",
+              done && "text-muted-foreground line-through",
+            )}
+          >
+            {name}
+          </span>
+          <span className="text-muted-foreground">{amount}</span>
+        </button>
+      </li>
+    );
   };
 
   return (
@@ -522,6 +564,17 @@ function Shopping({
           Today
         </Choice>
       </div>
+      {extras.length > 0 && (
+        <section className="mt-5 rounded-3xl border-2 border-foreground px-5 py-4">
+          <h2 className="text-lg font-bold">From your coach</h2>
+          <ul>{extras.map(({ name, amount }) => row(`coach|${name}`, name, amount))}</ul>
+          {extras.some(({ name }) => SUPPLEMENT.test(name)) && (
+            <p className="mt-3 text-sm text-muted-foreground">
+              Ask your doctor before you start a supplement.
+            </p>
+          )}
+        </section>
+      )}
       {list.length > 0 ? (
         <p className="mt-4 text-muted-foreground">Everything for the meals in your plan.</p>
       ) : (
@@ -533,43 +586,10 @@ function Shopping({
       <ul className="mt-3">
         {list.map((item) => {
           const key = `${item.name}|${item.unit}`;
-          const done = bought.includes(key);
-          return (
-            <li key={key} className="border-b border-border">
-              <button
-                type="button"
-                role="checkbox"
-                aria-checked={done}
-                onClick={() =>
-                  setBought((all) => (done ? all.filter((k) => k !== key) : [...all, key]))
-                }
-                className="flex min-h-14 w-full items-center gap-4 py-2 text-left focus-visible:outline-2 focus-visible:outline-foreground"
-              >
-                <span
-                  className={cn(
-                    "flex size-7 shrink-0 items-center justify-center rounded-lg",
-                    done ? "bg-black text-gold" : "bg-neutral-200",
-                  )}
-                >
-                  {done && <Check className="size-4" strokeWidth={3} />}
-                </span>
-                <span
-                  className={cn(
-                    "min-w-0 flex-1 font-semibold",
-                    done && "text-muted-foreground line-through",
-                  )}
-                >
-                  {item.name}
-                </span>
-                <span className="text-muted-foreground">
-                  {shopAmount(item.name, item.qty, item.unit)}
-                </span>
-              </button>
-            </li>
-          );
+          return row(key, item.name, shopAmount(item.name, item.qty, item.unit));
         })}
       </ul>
-      {list.length > 0 && (
+      {list.length + extras.length > 0 && (
         <button type="button" className={cn(SOFT_BUTTON, "mt-5")} onClick={() => void copy()}>
           Copy the list
         </button>

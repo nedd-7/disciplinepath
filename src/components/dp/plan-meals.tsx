@@ -2,6 +2,7 @@
 import * as React from "react";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { PlanExtras } from "@/components/dp/plan-extras";
 import { EditDialog, EditRow, move, SaveBar, UndoAll } from "@/components/dp/plan-parts";
 import {
   Choice,
@@ -145,14 +146,21 @@ export function PlanMeals({
         Add a meal
       </button>
 
+      <PlanExtras
+        clientName={clientName}
+        onboarding={onboarding}
+        extras={plan.extras ?? []}
+        onChange={(extras) => setDraft({ ...plan, extras })}
+      />
+
       <SaveBar show={draft !== null}>
         <button
           type="button"
           className={MAIN_BUTTON}
           disabled={!draft || !mealsSchema.safeParse(draft).success || save.isPending}
-          onClick={() => draft && void store(draft, "Meals saved.")}
+          onClick={() => draft && void store(draft, "Saved.")}
         >
-          {save.isPending ? "Saving…" : "Save meals"}
+          {save.isPending ? "Saving…" : "Save"}
         </button>
       </SaveBar>
       {(saved.targets || saved.days) && (
@@ -160,7 +168,9 @@ export function PlanMeals({
           what="meals"
           clientName={clientName}
           disabled={save.isPending}
-          onConfirm={() => void store({}, "The app's meals are back.")}
+          onConfirm={() =>
+            void store(saved.extras ? { extras: saved.extras } : {}, "The app's meals are back.")
+          }
         />
       )}
 

@@ -15,6 +15,7 @@ export const words: Record<string, string> = {
   ", {0} {1} in a row": ", {0} {1} d'affilée",
   ". Open it on this device, then log in.": ". Ouvre-le sur cet appareil, puis connecte-toi.",
   "0 to 4": "0 à 4",
+  "1 bag": "1 sachet",
   "1 client is still with you": "1 client est encore avec toi",
   "1 clove": "1 gousse",
   "1 date": "1 date",
@@ -111,6 +112,7 @@ export const words: Record<string, string> = {
     "Ajoute les tomates et mijote 12 min jusqu'à ce que le poulet soit à 165°F (74°C) à cœur.",
   "Add the tomatoes and simmer for 15 min.": "Ajoute les tomates et mijote 15 min.",
   "Add to calendar": "Ajouter au calendrier",
+  "Add to the list": "Ajouter à la liste",
   "Add tomatoes and beans; simmer 15 min. Serve over rice.":
     "Ajoute tomates et haricots ; mijote 15 min. Sers sur le riz.",
   "Add turkey and brown for 6–8 min.": "Ajoute la dinde et fais dorer 6 à 8 min.",
@@ -158,6 +160,8 @@ export const words: Record<string, string> = {
   "Are you a coach?": "Tu es coach ?",
   "As on the label": "Comme sur l'étiquette",
   "Ask for a new one and open it right away.": "Demandes-en un nouveau et ouvre-le tout de suite.",
+  "Ask your doctor before you start a supplement.":
+    "Demande à ton médecin avant de commencer un complément.",
   "Ask your doctor before you start one.": "Demande à ton médecin avant d'en commencer un.",
   Asparagus: "Asperges",
   "Asparagus, 1 cup": "Asperges, 1 tasse",
@@ -418,6 +422,7 @@ export const words: Record<string, string> = {
     "Casse les œufs dessus, couvre et cuis jusqu'à ce qu'ils soient pris.",
   "Create account": "Créer un compte",
   "Create your account": "Crée ton compte",
+  Creatine: "Créatine",
   "Creatine Monohydrate": "Créatine monohydrate",
   "Crispy chickpeas & fruit": "Pois chiches croquants et fruit",
   Croissant: "Croissant",
@@ -586,7 +591,7 @@ export const words: Record<string, string> = {
   "Fried plantain 100g": "Banane plantain frite 100g",
   "Fried rice, 1 cup": "Riz frit, 1 tasse",
   "From ${0} a month": "Dès {0} $ par mois",
-  "From your coach": "De la part de ton coach",
+  "From your coach": "De ton coach",
   "Fruit smoothie, 400ml": "Smoothie aux fruits, 400ml",
   "Fry diced chicken in the oil 6–7 min; add sliced garlic and chilli for 1 min.":
     "Fais revenir le poulet en dés dans l'huile 6 à 7 min ; ajoute ail et piment 1 min.",
@@ -661,6 +666,7 @@ export const words: Record<string, string> = {
   "Helps prevent pulled hamstrings.": "Aide à éviter les blessures aux ischios.",
   "Hi,": "Salut,",
   "Hi, {0}": "Salut, {0}",
+  "Hidden from {0}, because of an allergy.": "Caché à {0}, à cause d'une allergie.",
   "Hidden from {0}: allergic to {1}.": "Caché pour {0} : allergie à {1}.",
   "Hide password": "Masquer le mot de passe",
   High: "Haut",
@@ -683,6 +689,7 @@ export const words: Record<string, string> = {
   "How close to their calories, %": "Proximité avec ses calories, %",
   "How many": "Combien",
   "How many days a week?": "Combien de jours par semaine ?",
+  "How much": "Combien",
   "How much (optional)": "Combien (facultatif)",
   "How much?": "Quelle quantité ?",
   "How to do it: {0}": "Comment faire : {0}",
@@ -848,6 +855,7 @@ export const words: Record<string, string> = {
   "Mac and cheese, 1 cup": "Macaronis au fromage, 1 tasse",
   "Mackerel 150g": "Maquereau 150g",
   "Made by the app.": "Créé par l'application.",
+  Magnesium: "Magnésium",
   "Magnesium Glycinate": "Glycinate de magnésium",
   "Make your last set the hardest. Stop with 1 left in you.":
     "Fais de la dernière série la plus dure. Garde 1 répétition en réserve.",
@@ -1008,6 +1016,7 @@ export const words: Record<string, string> = {
   "Olive oil, 1 tbsp": "Huile d'olive, 1 c. à soupe",
   "Olives ×10": "Olives ×10",
   "Omega-3 (EPA/DHA)": "Oméga-3 (EPA/DHA)",
+  "Omega-3 fish oil": "Oméga-3 (huile de poisson)",
   "Omelet with cheese, 3 eggs": "Omelette au fromage, 3 œufs",
   On: "Activé",
   "On iPhone, put the app on your home screen first.":
@@ -1102,6 +1111,7 @@ export const words: Record<string, string> = {
   "Plan saved.": "Formule enregistrée.",
   "Plan: ${0} a month": "Formule : {0} $ par mois",
   Plank: "Planche",
+  "Plant protein": "Protéine végétale",
   "Plant protein (pea, rice or soy)": "Protéine végétale (pois, riz ou soja)",
   "Play moving pictures": "Lancer les images",
   "Please check the values you entered.": "Vérifie ce que tu as écrit.",
@@ -1209,6 +1219,7 @@ export const words: Record<string, string> = {
   Saturday: "Samedi",
   "Saturday, 10 AM": "Samedi, 10 h",
   "Sauté diced pepper and onion 3 min.": "Fais revenir poivron et oignon en dés 3 min.",
+  Save: "Enregistrer",
   "Save hours": "Enregistrer les horaires",
   "Save meals": "Enregistrer les repas",
   "Save my health answers to build my plan. My coach can read them if my plan includes coaching. I can delete them any time.":
@@ -1218,6 +1229,7 @@ export const words: Record<string, string> = {
   "Save {0} only": "Enregistrer : {_0} seulement",
   "Saved for every week.": "Enregistré pour toutes les semaines.",
   "Saved for {0}.": "Enregistré : {_0}.",
+  "Saved.": "Enregistré.",
   "Saved. You can still change your mind.": "Enregistré. Tu peux encore changer d'avis.",
   "Saving…": "Enregistrement…",
   "Say hi.": "Dis bonjour.",
@@ -1273,6 +1285,7 @@ export const words: Record<string, string> = {
   Shellfish: "Crustacés et fruits de mer",
   Shift: "Changer",
   Shopping: "Courses",
+  "Shopping extras": "Extras à acheter",
   "Short sleep": "Peu de sommeil",
   Shoulder: "Épaule",
   "Shoulder external rotation": "Rotation externe de l'épaule",
@@ -1416,6 +1429,7 @@ export const words: Record<string, string> = {
   "Tap Forgot password? and we send you a link.":
     "Touche « Mot de passe oublié ? » et nous t'envoyons un lien.",
   "Tap one, or type your own.": "Choisis-en un, ou écris le tien.",
+  "Tap to add": "Touche pour ajouter",
   "Tap what happened.": "Touche ce qui s'est passé.",
   "Tea, 1 cup": "Thé, 1 tasse",
   "Tell us what you are allergic to": "Dis-nous à quoi tu es allergique",
@@ -1461,6 +1475,8 @@ export const words: Record<string, string> = {
   "Then come back here and log in with your email and password.":
     "Puis reviens ici et connecte-toi avec ton e-mail et ton mot de passe.",
   "There are no meals to shop for.": "Il n'y a pas de repas à acheter.",
+  "These go on {0}'s shopping list, every week.":
+    "Ils vont sur la liste de courses de {0}, chaque semaine.",
   "These numbers count for every day. The app's meals change to fit them, and meals you wrote stay the same.":
     "Ces chiffres valent pour tous les jours. Les repas de l'application s'y adaptent, et ceux que tu as écrits ne changent pas.",
   "They can write you a note on their check-in page.":
@@ -1603,6 +1619,7 @@ export const words: Record<string, string> = {
   "Very high": "Très haut",
   "Vitamin B12": "Vitamine B12",
   "Vitamin C (ascorbic acid)": "Vitamine C (acide ascorbique)",
+  "Vitamin D3": "Vitamine D3",
   "Vitamin D3 + K2": "Vitamine D3 + K2",
   "Wait 5 minutes. It can be slow.": "Attends 5 minutes. Cela peut être lent.",
   Waiting: "En attente",
@@ -1917,11 +1934,13 @@ export const words: Record<string, string> = {
   "{0} done": "{0} fait",
   "{0} down": "{0} moins",
   "{0} eats {1}. Check {2}.": "{0} mange {1}. Vérifie {2}.",
+  "{0} eats {_1}. Check this one.": "{0} mange {_1}. Vérifie celui-ci.",
   "{0} exercises": "{0} exercices",
   "{0} fl oz": "{0} fl oz",
   "{0} has not shared their health answers with you yet. You need them before you change anything.":
     "{0} n'a pas encore partagé ses réponses de santé avec toi. Il te les faut avant de changer quoi que ce soit.",
   "{0} in total": "{0} au total",
+  "{0} is allergic to this.": "{0} y est allergique.",
   "{0} is allergic to: {1}. The app can't know every food, so check it yourself too.":
     "{0} est allergique à : {1}. L'application ne connaît pas tous les aliments, alors vérifie toi aussi.",
   "{0} is in": "{0} vient",
@@ -1934,6 +1953,8 @@ export const words: Record<string, string> = {
   "{0} oz": "{0} oz",
   "{0} sets of {1}": "{0} séries de {1}",
   "{0} taken today": "{0} pris aujourd'hui",
+  "{0} takes medication. A doctor should agree before any supplement.":
+    "{0} prend des médicaments. Un médecin doit donner son accord avant tout complément.",
   "{0} tbsp": "{0} c. à soupe",
   "{0} times": "{0} fois",
   "{0} to answer": "{0} sans réponse",

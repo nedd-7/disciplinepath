@@ -14,6 +14,7 @@ export const words: Record<string, string> = {
   ", {0} {1} in a row": ", {0} {1} seguidos",
   ". Open it on this device, then log in.": ". Ábrelo en este dispositivo y luego entra.",
   "0 to 4": "De 0 a 4",
+  "1 bag": "1 bolsa",
   "1 client is still with you": "1 cliente sigue contigo",
   "1 clove": "1 diente",
   "1 date": "1 fecha",
@@ -110,6 +111,7 @@ export const words: Record<string, string> = {
     "Añade el tomate y cocina a fuego lento 12 min hasta que el pollo esté a 165°F (74°C) por dentro.",
   "Add the tomatoes and simmer for 15 min.": "Añade el tomate y cocina a fuego lento 15 min.",
   "Add to calendar": "Añadir al calendario",
+  "Add to the list": "Añadir a la lista",
   "Add tomatoes and beans; simmer 15 min. Serve over rice.":
     "Añade tomate y alubias; cocina a fuego lento 15 min. Sirve sobre arroz.",
   "Add turkey and brown for 6–8 min.": "Añade el pavo y dóralo 6 a 8 min.",
@@ -157,6 +159,8 @@ export const words: Record<string, string> = {
   "Are you a coach?": "¿Eres entrenador?",
   "As on the label": "Como en la etiqueta",
   "Ask for a new one and open it right away.": "Pide uno nuevo y ábrelo enseguida.",
+  "Ask your doctor before you start a supplement.":
+    "Pregunta a tu médico antes de empezar un suplemento.",
   "Ask your doctor before you start one.": "Pregunta a tu médico antes de empezar uno.",
   Asparagus: "Espárragos",
   "Asparagus, 1 cup": "Espárragos, 1 taza",
@@ -414,6 +418,7 @@ export const words: Record<string, string> = {
     "Echa los huevos, tapa y cocina hasta que cuajen.",
   "Create account": "Crear cuenta",
   "Create your account": "Crea tu cuenta",
+  Creatine: "Creatina",
   "Creatine Monohydrate": "Creatina monohidrato",
   "Crispy chickpeas & fruit": "Garbanzos crujientes con fruta",
   Croissant: "Cruasán",
@@ -652,6 +657,7 @@ export const words: Record<string, string> = {
   "Helps prevent pulled hamstrings.": "Ayuda a evitar tirones en los isquios.",
   "Hi,": "Hola,",
   "Hi, {0}": "Hola, {0}",
+  "Hidden from {0}, because of an allergy.": "Oculto para {0}, por una alergia.",
   "Hidden from {0}: allergic to {1}.": "Oculto para {0}: alergia a {1}.",
   "Hide password": "Ocultar la contraseña",
   High: "Alto",
@@ -673,6 +679,7 @@ export const words: Record<string, string> = {
   "How close to their calories, %": "Cercanía a sus calorías, %",
   "How many": "Cuántos",
   "How many days a week?": "¿Cuántos días por semana?",
+  "How much": "Cuánto",
   "How much (optional)": "Cuánto (opcional)",
   "How much?": "¿Cuánto?",
   "How to do it: {0}": "Cómo se hace: {0}",
@@ -840,6 +847,7 @@ export const words: Record<string, string> = {
   "Mac and cheese, 1 cup": "Macarrones con queso, 1 taza",
   "Mackerel 150g": "Caballa 150g",
   "Made by the app.": "Hecho por la app.",
+  Magnesium: "Magnesio",
   "Magnesium Glycinate": "Glicinato de magnesio",
   "Make your last set the hardest. Stop with 1 left in you.":
     "Haz que la última serie sea la más dura. Deja 1 repetición de reserva.",
@@ -999,6 +1007,7 @@ export const words: Record<string, string> = {
   "Olive oil, 1 tbsp": "Aceite de oliva, 1 cda",
   "Olives ×10": "Aceitunas ×10",
   "Omega-3 (EPA/DHA)": "Omega-3 (EPA/DHA)",
+  "Omega-3 fish oil": "Omega-3 (aceite de pescado)",
   "Omelet with cheese, 3 eggs": "Tortilla con queso, 3 huevos",
   On: "Sí",
   "On iPhone, put the app on your home screen first.":
@@ -1093,6 +1102,7 @@ export const words: Record<string, string> = {
   "Plan saved.": "Plan guardado.",
   "Plan: ${0} a month": "Plan: ${0} al mes",
   Plank: "Plancha",
+  "Plant protein": "Proteína vegetal",
   "Plant protein (pea, rice or soy)": "Proteína vegetal (guisante, arroz o soja)",
   "Play moving pictures": "Mover las imágenes",
   "Please check the values you entered.": "Revisa lo que escribiste.",
@@ -1200,6 +1210,7 @@ export const words: Record<string, string> = {
   Saturday: "Sábado",
   "Saturday, 10 AM": "Sábado, 10:00",
   "Sauté diced pepper and onion 3 min.": "Saltea el pimiento y la cebolla en dados 3 min.",
+  Save: "Guardar",
   "Save hours": "Guardar los horarios",
   "Save meals": "Guardar las comidas",
   "Save my health answers to build my plan. My coach can read them if my plan includes coaching. I can delete them any time.":
@@ -1209,6 +1220,7 @@ export const words: Record<string, string> = {
   "Save {0} only": "Guardar solo: {_0}",
   "Saved for every week.": "Guardado para todas las semanas.",
   "Saved for {0}.": "Guardado: {_0}.",
+  "Saved.": "Guardado.",
   "Saved. You can still change your mind.": "Guardado. Todavía puedes cambiar de idea.",
   "Saving…": "Guardando…",
   "Say hi.": "Saluda.",
@@ -1263,6 +1275,7 @@ export const words: Record<string, string> = {
   Shellfish: "Mariscos",
   Shift: "Cambiar",
   Shopping: "Compra",
+  "Shopping extras": "Extras para comprar",
   "Short sleep": "Poco sueño",
   Shoulder: "Hombro",
   "Shoulder external rotation": "Rotación externa de hombro",
@@ -1405,6 +1418,7 @@ export const words: Record<string, string> = {
   "Tap Forgot password? and we send you a link.":
     "Toca «¿Olvidaste tu contraseña?» y te enviamos un enlace.",
   "Tap one, or type your own.": "Toca uno o escribe el tuyo.",
+  "Tap to add": "Toca para añadir",
   "Tap what happened.": "Toca lo que pasó.",
   "Tea, 1 cup": "Té, 1 taza",
   "Tell us what you are allergic to": "Dinos a qué tienes alergia",
@@ -1449,6 +1463,7 @@ export const words: Record<string, string> = {
   "Then come back here and log in with your email and password.":
     "Luego vuelve aquí y entra con tu correo y contraseña.",
   "There are no meals to shop for.": "No hay comidas que comprar.",
+  "These go on {0}'s shopping list, every week.": "Van en la lista de compras de {0}, cada semana.",
   "These numbers count for every day. The app's meals change to fit them, and meals you wrote stay the same.":
     "Estos números valen para todos los días. Las comidas de la app se ajustan a ellos, y las que escribiste no cambian.",
   "They can write you a note on their check-in page.":
@@ -1589,6 +1604,7 @@ export const words: Record<string, string> = {
   "Very high": "Muy alto",
   "Vitamin B12": "Vitamina B12",
   "Vitamin C (ascorbic acid)": "Vitamina C (ácido ascórbico)",
+  "Vitamin D3": "Vitamina D3",
   "Vitamin D3 + K2": "Vitamina D3 + K2",
   "Wait 5 minutes. It can be slow.": "Espera 5 minutos. Puede tardar.",
   Waiting: "En espera",
@@ -1903,11 +1919,13 @@ export const words: Record<string, string> = {
   "{0} done": "{0} hecho",
   "{0} down": "{0} menos",
   "{0} eats {1}. Check {2}.": "{0} come {1}. Revisa {2}.",
+  "{0} eats {_1}. Check this one.": "{0} come {_1}. Revisa este.",
   "{0} exercises": "{0} ejercicios",
   "{0} fl oz": "{0} fl oz",
   "{0} has not shared their health answers with you yet. You need them before you change anything.":
     "{0} todavía no compartió sus respuestas de salud contigo. Las necesitas antes de cambiar nada.",
   "{0} in total": "{0} en total",
+  "{0} is allergic to this.": "{0} es alérgico a esto.",
   "{0} is allergic to: {1}. The app can't know every food, so check it yourself too.":
     "{0} tiene alergia a: {1}. La app no conoce todos los alimentos, así que compruébalo tú también.",
   "{0} is in": "{0} viene",
@@ -1920,6 +1938,8 @@ export const words: Record<string, string> = {
   "{0} oz": "{0} oz",
   "{0} sets of {1}": "{0} series de {1}",
   "{0} taken today": "{0} tomado hoy",
+  "{0} takes medication. A doctor should agree before any supplement.":
+    "{0} toma medicamentos. Un médico debe aprobar cualquier suplemento.",
   "{0} tbsp": "{0} cda",
   "{0} times": "{0} veces",
   "{0} to answer": "{0} por responder",
