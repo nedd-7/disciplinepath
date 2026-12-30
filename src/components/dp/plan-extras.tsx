@@ -1,10 +1,11 @@
 /** What a coach adds to a client's shopping list, next to the food for the meals. */
 import * as React from "react";
-import { Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, Plus, Trash2 } from "lucide-react";
 import { PlainField, SOFT_BUTTON } from "@/components/dp/plain";
-import { VitaminKNote } from "@/components/dp/vitamin-k-note";
+import { HealthFlags } from "@/components/dp/health-flags";
 import { MAX_EXTRAS, type CoachExtra } from "@/lib/coach-plan";
 import type { Onboarding } from "@/lib/dp-types";
+import { healthFlags } from "@/lib/health-flags";
 import { foodProblems } from "@/lib/meal-plan";
 
 const COMMON = [
@@ -90,7 +91,10 @@ export function PlanExtras({
         </ul>
       )}
 
-      <VitaminKNote className="mt-3" names={extras.map((extra) => extra.name)} />
+      <HealthFlags
+        className="mt-3"
+        flags={healthFlags(onboarding, [...extras.map((extra) => extra.name), name])}
+      />
 
       {!full && (
         <>
@@ -102,7 +106,12 @@ export function PlanExtras({
                 onClick={() => add({ name: item, amount: "" })}
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-background px-4 font-semibold hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-foreground"
               >
-                <Plus className="size-4" aria-hidden /> <span>{item}</span>
+                {healthFlags(onboarding, [item]).length > 0 ? (
+                  <AlertTriangle className="size-4" aria-label="Ask a doctor first" />
+                ) : (
+                  <Plus className="size-4" aria-hidden />
+                )}{" "}
+                <span>{item}</span>
               </button>
             ))}
           </div>

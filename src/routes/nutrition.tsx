@@ -8,7 +8,7 @@ import { AddFood } from "@/components/dp/food-log";
 import { FoodSupplements } from "@/components/dp/food-supplements";
 import { CouldNotLoad } from "@/components/dp/home-parts";
 import { Choice, MAIN_BUTTON, SOFT_BUTTON } from "@/components/dp/plain";
-import { VitaminKNote } from "@/components/dp/vitamin-k-note";
+import { HealthFlags } from "@/components/dp/health-flags";
 import {
   Dialog,
   DialogContent,
@@ -17,10 +17,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import type { Allergies } from "@/lib/allergies";
+import { healthFlags } from "@/lib/health-flags";
 import { extrasFor, mealsOnDay, type CoachExtra } from "@/lib/coach-plan";
 import { useCoachingAccess, usePlanAccess } from "@/lib/coaching";
 import { todayKey, uid, useDP } from "@/lib/dp-store";
-import type { FoodEntry, MacroTargets } from "@/lib/dp-types";
+import type { FoodEntry, MacroTargets, Onboarding } from "@/lib/dp-types";
 import { dayTargets, dietOf } from "@/lib/fuel";
 import {
   allergiesOf,
@@ -114,6 +115,7 @@ function NutritionPage() {
               mealsOn={mealsOn}
               allergies={allergiesOf(onboarding)}
               extras={extrasFor(saved, onboarding)}
+              onboarding={onboarding}
             />
           ) : (
             <Meals
@@ -196,6 +198,13 @@ function Meals({
       </div>
 
       <AllergyNote allergies={allergies} hasMeals={meals.length > 0} />
+      <HealthFlags
+        className="mt-3"
+        flags={healthFlags(onboarding, [
+          ...meals.flatMap((meal) => meal.items.map((item) => item.name)),
+          ...(isToday ? eaten.map((entry) => entry.name) : []),
+        ])}
+      />
 
       <ul className="mt-3">
         {planned.map(({ meal, entry }, i) => (
@@ -498,7 +507,9 @@ function Shopping({
   mealsOn,
   allergies,
   extras,
+  onboarding,
 }: {
+  onboarding: Onboarding | null;
   extras: CoachExtra[];
   mealsOn: (dayIndex: number) => PlannedMeal[];
   allergies: Allergies;
@@ -565,6 +576,13 @@ function Shopping({
           Today
         </Choice>
       </div>
+      <HealthFlags
+        className="mt-5"
+        flags={healthFlags(
+          onboarding,
+          [...extras, ...list].map((item) => item.name),
+        )}
+      />
       {extras.length > 0 && (
         <section className="mt-5 rounded-3xl border-2 border-foreground px-5 py-4">
           <h2 className="text-lg font-bold">From your coach</h2>
@@ -574,7 +592,6 @@ function Shopping({
               Ask your doctor before you start a supplement.
             </p>
           )}
-          <VitaminKNote className="mt-2 text-sm" names={extras.map((extra) => extra.name)} />
         </section>
       )}
       {list.length > 0 ? (

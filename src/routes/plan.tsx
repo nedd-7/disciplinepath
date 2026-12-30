@@ -1,3 +1,4 @@
+import { conditionsOf, healthAsked } from "@/lib/health-flags";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
@@ -128,6 +129,12 @@ function CareNote({ onboarding }: { onboarding: Onboarding }) {
   const allergies = allergiesOf(onboarding);
   const said = (text: string) => (/^\s*(no(ne)?)?\s*$/i.test(text) ? "" : text.trim());
   const rows = [
+    [
+      "Health problems",
+      healthAsked(onboarding.otherConditions)
+        ? conditionsOf(onboarding.otherConditions)
+        : "Not asked yet",
+    ],
     ["Allergies", allergies.names.join(", ") || (allergies.unclear ? "Yes, but not which" : "")],
     ["Joints", onboarding.jointIssues.join(", ")],
     ["Pain", said(onboarding.injuries)],

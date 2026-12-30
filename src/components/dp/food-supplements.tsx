@@ -3,10 +3,11 @@ import * as React from "react";
 import { Check, Plus, Trash2 } from "lucide-react";
 import { EditDialog } from "@/components/dp/plan-parts";
 import { PlainField, SOFT_BUTTON } from "@/components/dp/plain";
-import { VitaminKNote } from "@/components/dp/vitamin-k-note";
+import { HealthFlags } from "@/components/dp/health-flags";
 import { DEFAULT_SUPPLEMENTS } from "@/lib/dp-demo";
 import { todayKey, uid, useDP } from "@/lib/dp-store";
 import type { Onboarding } from "@/lib/dp-types";
+import { healthFlags } from "@/lib/health-flags";
 import { foodCheck } from "@/lib/meal-plan";
 import { inMyLanguage } from "@/lib/translate-text";
 import { cn } from "@/lib/utils";
@@ -32,7 +33,13 @@ export function FoodSupplements() {
           : "You don't need these to make progress. Ask your doctor before you start one."}
       </p>
 
-      <VitaminKNote className="mt-3" names={supplements.map((s) => s.name)} />
+      <HealthFlags
+        className="mt-3"
+        flags={healthFlags(
+          onboarding,
+          supplements.map((s) => s.name),
+        )}
+      />
 
       <ul className="mt-2">
         {supplements.map((s) => {
@@ -176,6 +183,7 @@ function AddSupplement({
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
+      <HealthFlags flags={healthFlags(onboarding, [name])} />
       {found.length > 0 && (
         <ul className="max-h-80 overflow-y-auto" aria-label="Common supplements">
           {found.map((s) => (
@@ -188,6 +196,9 @@ function AddSupplement({
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">{s.name}</span>
                   <span className="block text-sm text-neutral-600">{s.dose}</span>
+                  {healthFlags(onboarding, [s.name]).length > 0 && (
+                    <span className="block text-sm font-semibold">Ask a doctor first</span>
+                  )}
                 </span>
                 <Plus className="size-5 shrink-0" aria-hidden />
               </button>

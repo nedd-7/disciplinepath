@@ -19,6 +19,7 @@ import { WAIVER_VERSION } from "@/lib/dp-types";
 import { fetchWaiver } from "@/lib/dp-waivers";
 import { ratingLabel } from "@/lib/ratings";
 import { formatWeight } from "@/lib/units";
+import { conditionsOf, healthAsked, withoutHealthLine } from "@/lib/health-flags";
 import { cn } from "@/lib/utils";
 import { dateLocale } from "@/lib/i18n";
 
@@ -44,6 +45,12 @@ export function ClientHealth({ clientId }: { clientId: string }) {
   const allergies = /^Allergies: (.+)$/m.exec(h?.other_conditions ?? "")?.[1] ?? "";
   const rows = h
     ? [
+        {
+          label: "Health problems",
+          value: healthAsked(h.other_conditions)
+            ? conditionsOf(h.other_conditions)
+            : "Not asked yet",
+        },
         { label: "Food allergies", value: allergies },
         { label: "Joints", value: h.joint_issues.join(", ") },
         { label: "Pain, in their words", value: said(h.injuries) },
@@ -53,13 +60,13 @@ export function ClientHealth({ clientId }: { clientId: string }) {
       ].filter((row) => row.value)
     : [];
   // The other answers come as "Training days: 4 days · Stress: Low".
-  const answers = (h?.other_conditions ?? "")
+  const answers = withoutHealthLine(h?.other_conditions ?? "")
     .replace(/^Allergies: .+$/m, "")
     .split("·")
     .map((text) => text.trim())
     .filter(Boolean);
   const problems = rows.map((row) =>
-    row.label === "Joints" || row.label === "Food allergies"
+    ["Joints", "Food allergies", "Health problems"].includes(row.label)
       ? row.value
       : row.label.replace(", in their words", ""),
   );

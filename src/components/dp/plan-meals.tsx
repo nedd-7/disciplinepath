@@ -2,6 +2,7 @@
 import * as React from "react";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { HealthFlags } from "@/components/dp/health-flags";
 import { PlanExtras } from "@/components/dp/plan-extras";
 import { EditDialog, EditRow, move, SaveBar, UndoAll } from "@/components/dp/plan-parts";
 import {
@@ -27,6 +28,7 @@ import { targetsForDay } from "@/lib/fuel";
 import { allergiesOf, MEAL_SLOTS } from "@/lib/meal-plan";
 import { DAY_NAMES, DAYS } from "@/lib/training-week";
 import { useSaveClientPlan } from "@/lib/use-coach-plan";
+import { healthFlags } from "@/lib/health-flags";
 
 /** Below this, a day of food is usually only right with a doctor involved. */
 const LOW_CALORIES = 1200;
@@ -145,6 +147,14 @@ export function PlanMeals({
       >
         Add a meal
       </button>
+
+      <HealthFlags
+        className="mt-6"
+        flags={healthFlags(
+          onboarding,
+          meals.flatMap((meal) => meal.foods.map((food) => food.name)),
+        )}
+      />
 
       <PlanExtras
         clientName={clientName}

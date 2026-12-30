@@ -53,6 +53,10 @@ export const words: Record<string, string> = {
   "A full week of showing up. No missed days.": "Une semaine entière. Aucun jour manqué.",
   "A link works once, and only for a short time.":
     "Un lien marche une seule fois, et pas longtemps.",
+  "A lot of omega-3 can cause bleeding with blood thinners.":
+    "Beaucoup d'oméga-3 peut causer des saignements avec des anticoagulants.",
+  "A lot of vitamin C or D can add to kidney stones.":
+    "Beaucoup de vitamine C ou D peut favoriser les calculs rénaux.",
   "A month of discipline, not motivation.": "Un mois de discipline, pas de motivation.",
   "A normal day": "Une journée normale",
   "A rest day needs a little less food.": "Un jour de repos demande un peu moins de nourriture.",
@@ -159,6 +163,7 @@ export const words: Record<string, string> = {
   Apple: "Apple",
   "Are you a coach?": "Tu es coach ?",
   "As on the label": "Comme sur l'étiquette",
+  "Ask a doctor first": "Demande d'abord à un médecin",
   "Ask for a new one and open it right away.": "Demandes-en un nouveau et ouvre-le tout de suite.",
   "Ask your doctor before you start a supplement.":
     "Demande à ton médecin avant de commencer un complément.",
@@ -219,6 +224,7 @@ export const words: Record<string, string> = {
     "Mixe les flocons, les œufs, les blancs et la cannelle.",
   "Blend whey, banana, peanut butter, milk/water and ice for 30 seconds.":
     "Mixe whey, banane, beurre de cacahuète, lait ou eau et glaçons 30 secondes.",
+  "Blood thinners": "Anticoagulants",
   Blueberries: "Myrtilles",
   "Blueberry muffin": "Muffin aux myrtilles",
   "Bodyweight only": "Poids du corps",
@@ -258,6 +264,8 @@ export const words: Record<string, string> = {
   "Cable rotational chop": "Rotation à la poulie",
   Caffeine: "Caféine",
   Calcium: "Calcium",
+  "Calcium in the blood can get too high with some water pills and heart pills.":
+    "Le calcium dans le sang peut trop monter avec certains diurétiques et médicaments pour le cœur.",
   Calendar: "Calendrier",
   Call: "Appel",
   Calories: "Calories",
@@ -424,6 +432,8 @@ export const words: Record<string, string> = {
   "Create your account": "Crée ton compte",
   Creatine: "Créatine",
   "Creatine Monohydrate": "Créatine monohydrate",
+  "Creatine with this medicine can be hard on the kidneys.":
+    "La créatine avec ce médicament peut fatiguer les reins.",
   "Crispy chickpeas & fruit": "Pois chiches croquants et fruit",
   Croissant: "Croissant",
   "Crumble the tofu and fry in a non-stick pan 5 min.":
@@ -454,6 +464,7 @@ export const words: Record<string, string> = {
   "Delete my changes": "Supprimer mes changements",
   "Depth jump to box": "Saut en contrebas sur caisse",
   "Details and price": "Détails et prix",
+  Diabetes: "Diabète",
   "Dice it into the rice.": "Coupe-le en dés dans le riz.",
   "Dice the potatoes and simmer in water 12 min.":
     "Coupe les pommes de terre et fais-les mijoter dans l'eau 12 min.",
@@ -467,6 +478,7 @@ export const words: Record<string, string> = {
   "Discipline is the only supplement that never runs out.":
     "La discipline est le seul complément qui ne s'épuise jamais.",
   "Do it again": "Le refaire",
+  "Do you have any of these?": "As-tu un de ces problèmes ?",
   "Do you train with a coach already? They can check the email you joined with.":
     "Tu as déjà un coach ? Il peut vérifier l'e-mail de ton inscription.",
   Done: "Terminé",
@@ -630,6 +642,8 @@ export const words: Record<string, string> = {
   "Goblet squat": "Goblet squat",
   Google: "Google",
   "Granola 50g": "Granola 50g",
+  "Grapefruit can make some medicines too strong.":
+    "Le pamplemousse peut rendre certains médicaments trop forts.",
   "Grapefruit, half": "Pamplemousse, une moitié",
   "Grapes, 1 cup": "Raisin, 1 tasse",
   "Greek yogurt 0%": "Yaourt grec 0 %",
@@ -637,6 +651,8 @@ export const words: Record<string, string> = {
   "Greek yogurt parfait": "Parfait au yaourt grec",
   "Green beans": "Haricots verts",
   "Green beans, 1 cup": "Haricots verts, 1 tasse",
+  "Green vegetables have vitamin K. With warfarin, eat about the same amount every day.":
+    "Les légumes verts ont de la vitamine K. Avec la warfarine, manges-en à peu près autant chaque jour.",
   "Griddle asparagus 4–5 min.": "Grille les asperges 4 à 5 min.",
   "Grilled cheese sandwich": "Croque au fromage",
   "Ground beef 20% 150g": "Bœuf haché 20% 150g",
@@ -658,7 +674,9 @@ export const words: Record<string, string> = {
   "Have an account?": "Déjà un compte ?",
   Health: "Santé",
   "Health data consent": "Accord sur les données de santé",
+  "Health problems": "Problèmes de santé",
   "Health-data consent {0} granted": "Accord sur les données de santé {0} donné",
+  "Heart problem": "Problème de cœur",
   Heavy: "Fort",
   "Heavy squat": "Squat lourd",
   Height: "Taille",
@@ -670,6 +688,9 @@ export const words: Record<string, string> = {
   "Hidden from {0}: allergic to {1}.": "Caché pour {0} : allergie à {1}.",
   "Hide password": "Masquer le mot de passe",
   High: "Haut",
+  "High blood pressure": "Tension élevée",
+  "High in potassium, which can build up with a kidney problem.":
+    "Riche en potassium, qui peut s'accumuler avec un problème de reins.",
   Hip: "Hanche",
   "Hip and back stretches": "Étirements hanches et dos",
   "Hip thrust": "Hip thrust",
@@ -771,6 +792,7 @@ export const words: Record<string, string> = {
   "Kettlebell swing": "Kettlebell swing",
   "Kidney beans (drained)": "Haricots rouges (égouttés)",
   "Kidney beans, 1 cup cooked": "Haricots rouges, 1 tasse cuits",
+  "Kidney problem": "Problème de reins",
   "Kiwi ×2": "Kiwi ×2",
   Knee: "Genou",
   "Labels change. Always read them before you eat.":
@@ -890,6 +912,8 @@ export const words: Record<string, string> = {
   "Milk chocolate 40g": "Chocolat au lait 40g",
   "Milk or water": "Lait ou eau",
   "Milk, 1 cup": "Lait, 1 tasse",
+  "Minerals can stop some medicines from working when taken together.":
+    "Les minéraux peuvent empêcher certains médicaments d'agir s'ils sont pris ensemble.",
   Minutes: "Minutes",
   "Minutes each workout": "Minutes par séance",
   "Mix the chickpeas and quinoa.": "Mélange pois chiches et quinoa.",
@@ -965,11 +989,13 @@ export const words: Record<string, string> = {
   "Nobody is waiting on you.": "Personne ne t'attend.",
   "Nobody yet.": "Personne pour l'instant.",
   None: "Aucune",
+  "None of these": "Rien de tout ça",
   "None yet": "Aucun pour l'instant",
   "None yet.": "Aucune pour l'instant.",
   "Nordic hamstring curl": "Nordic curl (ischios)",
   "Not a coach?": "Tu n'es pas coach ?",
   "Not added. Tap to find it.": "Pas ajouté. Touche pour le trouver.",
+  "Not asked yet": "Pas encore demandé",
   "Not granted (current version {0})": "Pas donné (version actuelle {0})",
   "Not in our list. Add the calories from the label.":
     "Pas dans notre liste. Ajoute les calories de l'étiquette.",
@@ -1122,9 +1148,12 @@ export const words: Record<string, string> = {
   "Pork tenderloin 150g": "Filet mignon de porc 150g",
   "Post-training": "Après l'entraînement",
   "Posterior chain": "Arrière des cuisses",
+  "Potassium can get too high with a kidney problem or some blood pressure pills.":
+    "Le potassium peut trop monter avec un problème de reins ou certains médicaments pour la tension.",
   "Potato chips 30g": "Chips 30g",
   Potatoes: "Pommes de terre",
   "Power & speed": "Puissance et vitesse",
+  "Pregnant or nursing": "Enceinte ou allaitante",
   "Preparing your onboarding…": "Préparation de tes questions…",
   "Press and cube tofu; fry in the oil until golden, 6–8 min.":
     "Presse et coupe le tofu ; fais-le dorer dans l'huile 6 à 8 min.",
@@ -1167,6 +1196,7 @@ export const words: Record<string, string> = {
   "Quick add": "Ajout rapide",
   "Quinoa, 1 cup cooked": "Quinoa, 1 tasse cuite",
   Quit: "Arrêté",
+  "Raises blood sugar fast.": "Fait vite monter le sucre dans le sang.",
   "Raisins 30g": "Raisins secs 30g",
   "Ramen, 1 bowl": "Ramen, 1 bol",
   "Read more and agree": "Lire la suite et accepter",
@@ -1214,6 +1244,8 @@ export const words: Record<string, string> = {
   Salsa: "Salsa",
   Salt: "Sel",
   "Salt & pepper": "Sel et poivre",
+  "Salt or caffeine can push blood pressure up.":
+    "Le sel ou la caféine peut faire monter la tension.",
   "Sardines, 1 can": "Sardines, 1 boîte",
   Sat: "Sam",
   Saturday: "Samedi",
@@ -1340,6 +1372,8 @@ export const words: Record<string, string> = {
   "Snacks & drinks": "Snacks et boissons",
   "Snap your hips. Your arms only guide the weight.":
     "Donne l'élan avec les hanches. Les bras ne font que guider.",
+  "So we can warn you about foods and supplements.":
+    "Pour te prévenir sur les aliments et les compléments.",
   "So your plan fits you.": "Pour que ton programme te corresponde.",
   Soccer: "Football",
   "Soda, 1 can": "Soda, 1 canette",
@@ -1348,6 +1382,8 @@ export const words: Record<string, string> = {
     "Fais revenir oignon et poivron en dés dans l'huile, 5 min.",
   "Some of this could not load. Refresh to try again.":
     "Une partie n'a pas pu se charger. Actualise pour réessayer.",
+  "Some of this is not safe when pregnant.":
+    "Une partie de cela est à éviter pendant la grossesse.",
   "Some of your data could not be erased. Please try again.":
     "Une partie de tes données n'a pas pu être effacée. Réessaie.",
   "Some photos could not load.": "Certaines photos n'ont pas pu se charger.",
@@ -1502,6 +1538,7 @@ export const words: Record<string, string> = {
     "Ce navigateur les bloque. Autorise les notifications pour ce site dans ses réglages, puis reviens.",
   "This browser can't show notifications. Try Chrome or Safari.":
     "Ce navigateur ne peut pas afficher de notifications. Essaie Chrome ou Safari.",
+  "This can raise iron, which is already too high.": "Cela peut augmenter le fer, déjà trop élevé.",
   "This cannot be undone.": "Tu ne peux pas revenir en arrière.",
   "This chat could not open. Check your internet and refresh.":
     "Cette conversation n'a pas pu s'ouvrir. Vérifie ta connexion et actualise.",
@@ -1516,6 +1553,8 @@ export const words: Record<string, string> = {
   "This is very little food for a day. Their doctor should agree first.":
     "C'est très peu pour une journée. Son médecin doit d'abord être d'accord.",
   "This is your plan now.": "C'est ta formule actuelle.",
+  "This only knows the common problems. No warning does not mean it is safe.":
+    "Seuls les problèmes courants sont connus ici. Pas d'alerte ne veut pas dire sans danger.",
   "This page didn't load": "Cette page n'a pas pu se charger",
   "This person is not one of your clients.": "Cette personne ne fait pas partie de tes clients.",
   "This section failed to load. Your saved data on this device is untouched — try again, and if it keeps failing reload the page.":
@@ -1621,6 +1660,8 @@ export const words: Record<string, string> = {
   "Vitamin C": "Vitamine C",
   "Vitamin C (ascorbic acid)": "Vitamine C (acide ascorbique)",
   "Vitamin D3 + K2": "Vitamine D3 + K2",
+  "Vitamin K can stop some blood thinners, like warfarin, from working.":
+    "La vitamine K peut empêcher certains anticoagulants, comme la warfarine, d'agir.",
   "Vitamin K can stop some blood thinners, like warfarin, from working. Check with a doctor first.":
     "La vitamine K peut empêcher certains anticoagulants, comme la warfarine, d'agir. Vois d'abord avec un médecin.",
   "Wait 5 minutes. It can be slow.": "Attends 5 minutes. Cela peut être lent.",
@@ -1685,6 +1726,8 @@ export const words: Record<string, string> = {
   Wheat: "Blé",
   When: "Quand",
   "When (optional)": "Quand (facultatif)",
+  "When pregnant or nursing, a doctor should agree to every supplement.":
+    "Enceinte ou allaitante, un médecin doit être d'accord pour chaque complément.",
   "When?": "Quand ?",
   Where: "Où",
   "Where and how long?": "Où et combien de temps ?",
@@ -1716,6 +1759,8 @@ export const words: Record<string, string> = {
     "Fais tomber les épinards à la poêle, ajoute les œufs et brouille à feu doux.",
   "Wine, 1 glass": "Vin, 1 verre",
   "With a big glass of water": "Avec un grand verre d'eau",
+  "With a kidney problem, a doctor should agree to every supplement.":
+    "Avec un problème de reins, un médecin doit être d'accord pour chaque complément.",
   "With breakfast": "Au petit-déjeuner",
   "With breakfast (with fat)": "Au petit-déjeuner (avec du gras)",
   "With dinner": "Au dîner",

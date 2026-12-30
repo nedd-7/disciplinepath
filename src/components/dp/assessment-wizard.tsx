@@ -14,6 +14,7 @@ import type { Onboarding } from "@/lib/dp-types";
 import { firstIssue, onboardingInputSchema } from "@/lib/dp-validation";
 import { GOALS, goalFrom, SPORTS, TRAINING_DAYS } from "@/lib/join-choice";
 import { feetToCm, lbToKg } from "@/lib/units";
+import { HEALTH_CONDITIONS, healthLine } from "@/lib/health-flags";
 
 /* Values are what the workout builder and the coach's page read. Labels are what people see. */
 const EXPERIENCE = [
@@ -141,6 +142,9 @@ type Answers = {
   smoking: string;
   nothingHurts: boolean;
   joints: string[];
+  /** From HEALTH_CONDITIONS. */
+  health: string[];
+  noHealth: boolean;
   /** Missing means no. Text is optional. */
   conditions: Partial<Record<ConditionKey, string>>;
   note: string;
@@ -170,6 +174,8 @@ const EMPTY: Answers = {
   stress: "",
   smoking: "",
   nothingHurts: false,
+  health: [],
+  noHealth: false,
   joints: [],
   conditions: {},
   note: "",
@@ -473,6 +479,41 @@ export function AssessmentWizard({
       ),
     },
     {
+      title: "Do you have any of these?",
+      done: a.noHealth || a.health.length > 0,
+      node: (
+        <>
+          <p className="text-muted-foreground">So we can warn you about foods and supplements.</p>
+          <div className="grid grid-cols-2 gap-2">
+            {HEALTH_CONDITIONS.map((name) => (
+              <Choice
+                key={name}
+                active={a.health.includes(name)}
+                className="px-2"
+                onClick={() =>
+                  set({
+                    noHealth: false,
+                    health: a.health.includes(name)
+                      ? a.health.filter((h) => h !== name)
+                      : [...a.health, name],
+                  })
+                }
+              >
+                {name}
+              </Choice>
+            ))}
+          </div>
+          <Choice
+            active={a.noHealth}
+            className="w-full"
+            onClick={() => set({ noHealth: !a.noHealth, health: [] })}
+          >
+            None of these
+          </Choice>
+        </>
+      ),
+    },
+    {
       title: "Anything hurt?",
       done: (a.nothingHurts || somethingHurts) && a.consent,
       node: (
@@ -595,7 +636,9 @@ export function AssessmentWizard({
       asthma: condition("asthma"),
       medication: condition("medication"),
       otherConditions:
-        allergies.length > 0 ? `${profileNotes}\nAllergies: ${allergies.join(", ")}` : profileNotes,
+        profileNotes +
+        (allergies.length > 0 ? `\nAllergies: ${allergies.join(", ")}` : "") +
+        healthLine(a.health),
     });
     if (!parsed.success) {
       setError(firstIssue(parsed.error, "Check your answers."));
