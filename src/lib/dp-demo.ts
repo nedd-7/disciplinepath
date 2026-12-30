@@ -19,7 +19,7 @@ export const DEFAULT_SUPPLEMENTS: SupplementDose[] = [
   {
     id: "s3",
     name: "Vitamin D3 + K2",
-    dose: "4000 IU D3 / 100 mcg K2",
+    dose: "1000 IU D3 / 100 mcg K2",
     time: "With breakfast (with fat)",
     takenDates: [],
   },
@@ -156,6 +156,8 @@ export function demoClientState(): ClientState {
     payment: { status: "paid", amount: 45, promo: null, method: "Card (demo)", at: daysAgo(21) },
     macros: { kcal: 2340, protein: 180, carbs: 220, fat: 65, overriddenByCoach: false },
     food: demoFood,
+    foodOwner: null,
+    foodToDelete: [],
     supplements: DEFAULT_SUPPLEMENTS.map((s) => ({ ...s, takenDates: [daysAgo(1)] })),
     checkins: demoCheckIns,
     messages: [
@@ -180,6 +182,7 @@ export function demoClientState(): ClientState {
     ],
     dmEnabled: true,
     workoutNote: "",
+    mealChoices: {},
     completedWorkouts: [],
     healthConsent: {
       version: HEALTH_CONSENT_VERSION,

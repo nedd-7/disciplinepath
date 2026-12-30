@@ -19,6 +19,10 @@ import {
   type Waiver,
 } from "./dp-types";
 import { demoClientState } from "./dp-demo";
+import { dateKey, doneThisWeek } from "./training-week";
+import { computeMacros } from "./fuel";
+import { fetchFood, MAX_FOOD, mergeFood, sendFood } from "./food-sync";
+import { fetchWaiver } from "./dp-waivers";
 import { supabase } from "@/integrations/supabase/client";
 import {
   deleteAssessment,
@@ -27,13 +31,8 @@ import {
   saveAssessment,
   writeGuestAssessment,
 } from "./dp-assessments";
-import {
-  clampNumber,
-  isSafeSignature,
-  sanitizeImageList,
-  sanitizeLine,
-  sanitizeText,
-} from "./dp-validation";
+import { turnOffPush } from "./push-client";
+import { clampNumber, sanitizeImageList, sanitizeLine, sanitizeText } from "./dp-validation";
 
 const KEY = "dp_state_v1";
 
@@ -52,8 +51,9 @@ type Ctx = {
   update: (fn: (c: ClientState) => ClientState) => void;
   grantHealthConsent: () => void;
   setOnboarding: (o: Onboarding) => void;
-  setWaiver: (w: Omit<Waiver, "version" | "recordHash">) => void;
+  setWaiver: (w: Waiver) => void;
   setPayment: (p: Payment) => void;
+  clearPayment: () => void;
   setMacros: (m: MacroTargets) => void;
   addFood: (f: FoodEntry) => void;
   removeFood: (id: string) => void;
@@ -68,8 +68,9 @@ type Ctx = {
 
 const DPContext = React.createContext<Ctx | null>(null);
 
+/** Today on the person's own clock, so an evening does not count as tomorrow. */
 export function todayKey() {
-  return new Date().toISOString().slice(0, 10);
+  return dateKey(new Date());
 }
 
 export function uid() {
@@ -85,23 +86,16 @@ export function recordChecksum(input: string) {
   return `dp1-${h.toString(16)}-${input.length}`;
 }
 
-export function computeMacros(o: Onboarding): MacroTargets {
-  const bmr = 10 * o.weight + 6.25 * o.height - 5 * o.age + 5;
-  const mult =
-    { sedentary: 1.2, light: 1.375, moderate: 1.55, high: 1.725, athlete: 1.9 }[o.activityLevel] ??
-    1.4;
-  let kcal = bmr * mult;
-  if (o.goal === "fat-loss") kcal -= 450;
-  if (o.goal === "muscle-gain") kcal += 350;
-  if (o.sleepHours < 6) kcal -= 100;
-  kcal = Math.round(kcal / 10) * 10;
-  const protein = Math.round(o.weight * (o.goal === "fat-loss" ? 2.2 : 2));
-  const fat = Math.round((kcal * 0.25) / 9);
-  const carbs = Math.max(60, Math.round((kcal - protein * 4 - fat * 9) / 4));
-  return { kcal, protein, carbs, fat, overriddenByCoach: false };
-}
+export { computeMacros };
 
 /** Audit entries are append-only: this helper is the only writer and never mutates history. */
+/** The next person on this phone must not get this person's notifications. */
+async function leave() {
+  const slow = new Promise((done) => setTimeout(done, 2000));
+  await Promise.race([turnOffPush().catch(() => undefined), slow]);
+  await supabase.auth.signOut();
+}
+
 function appendAudit(c: ClientState, type: AuditEvent["type"], detail: string): ClientState {
   const entry: AuditEvent = {
     id: uid(),
@@ -120,6 +114,9 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
   // users on a fresh device get bounced to /auth before their data arrives.
   const [authReady, setAuthReady] = React.useState(false);
   const [remoteUserId, setRemoteUserId] = React.useState<string | null>(null);
+  /** The account's food was read. Before that, an empty list says nothing. */
+  const [foodLoaded, setFoodLoaded] = React.useState(false);
+  const foodSent = React.useRef(0);
 
   React.useEffect(() => {
     try {
@@ -164,14 +161,17 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
           checkin_rating: Math.round(((ci.energy + ci.recovery) / 2) * 10) / 10,
         });
       }
-      const today = new Date().toISOString().slice(0, 10);
+      const today = todayKey();
       const kcalFor = (d: string) =>
         c.food.filter((f) => f.date.slice(0, 10) === d).reduce((a, f) => a + f.kcal, 0);
-      days.set(today, { ...days.get(today), workouts_completed: c.completedWorkouts.length });
+      days.set(today, {
+        ...days.get(today),
+        workouts_completed: doneThisWeek(c.completedWorkouts),
+      });
       const rows = [...days.entries()].slice(-60).map(([day, v]) => ({
         user_id: u.user!.id,
         day,
-        kcal: kcalFor(day),
+        ...(foodLoaded && { kcal: kcalFor(day) }),
         kcal_target: c.macros?.kcal ?? null,
         ...v,
       }));
@@ -180,7 +180,38 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
         .upsert(rows as never, { onConflict: "user_id,day", defaultToNull: false });
     }, 2000);
     return () => window.clearTimeout(t);
-  }, [state, ready]);
+  }, [state, ready, foodLoaded]);
+
+  const update = React.useCallback((fn: (c: ClientState) => ClientState) => {
+    setState((s) => ({ ...s, client: fn(s.client) }));
+  }, []);
+
+  // Sends new and removed food to the account. What does not arrive is tried again.
+  const { food, foodOwner, foodToDelete } = state.client;
+  const [foodTry, setFoodTry] = React.useState(0);
+  const sending = React.useRef(false);
+  React.useEffect(() => {
+    if (!authReady || !remoteUserId || foodOwner !== remoteUserId || sending.current) return;
+    const added = food.filter((entry) => !entry.saved);
+    if (added.length + foodToDelete.length === 0) return;
+    sending.current = true;
+    void sendFood(remoteUserId, added, foodToDelete)
+      .then(() => {
+        const sent = new Set(added.map((entry) => entry.id));
+        const gone = new Set(foodToDelete);
+        sending.current = false;
+        foodSent.current += 1;
+        update((c) => ({
+          ...c,
+          food: c.food.map((entry) => (sent.has(entry.id) ? { ...entry, saved: true } : entry)),
+          foodToDelete: c.foodToDelete.filter((id) => !gone.has(id)),
+        }));
+      })
+      .catch(() => {
+        sending.current = false;
+        window.setTimeout(() => setFoodTry((n) => n + 1), 30_000);
+      });
+  }, [authReady, remoteUserId, food, foodOwner, foodToDelete, foodTry, update]);
 
   // Auto-refresh: when the app state changes in another open tab or window
   // (food logged, supplement ticked, waiver signed…), pull the latest copy in
@@ -203,10 +234,6 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
   }, [ready]);
-
-  const update = React.useCallback((fn: (c: ClientState) => ClientState) => {
-    setState((s) => ({ ...s, client: fn(s.client) }));
-  }, []);
 
   // Real account session: the signed-in user and their stored assessment come
   // from the backend, so answers survive across sessions and devices.
@@ -234,21 +261,6 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
       const roleNames = ((roleRows ?? []) as { role: string }[]).map((r) => r.role);
       const accountRole: Role =
         roleNames.includes("coach") || roleNames.includes("admin") ? "coach" : "client";
-      if (!active) return;
-      setState((s) => ({
-        ...s,
-        user: {
-          id: u.id,
-          email,
-          name:
-            sanitizeLine((meta["full_name"] as string) || (meta["name"] as string) || "", 80) ||
-            email.split("@")[0] ||
-            "Athlete",
-          role: accountRole,
-          provider: (meta["provider"] as DPUser["provider"]) ?? "password",
-        },
-      }));
-      setRemoteUserId(u.id);
       let stored = await fetchAssessment(u.id);
       if (!stored) {
         // Answers given as a guest are carried into the new account, then cleared.
@@ -259,19 +271,46 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
           stored = guest;
         }
       }
-      if (!active || !stored) return;
-
+      // The saved form counts, not what this device remembers: another person may
+      // have signed here. Without an answer, the device's copy stays for now.
+      const sentBefore = foodSent.current;
+      const [saved, foodList] = await Promise.all([
+        fetchWaiver(u.id).then(
+          (waiver) => ({ waiver }),
+          () => null,
+        ),
+        accountRole === "client" ? fetchFood(u.id).catch(() => null) : null,
+      ]);
+      // Food that was sent while this was loading may be missing from the list.
+      const food = sentBefore === foodSent.current ? foodList : null;
+      if (foodList) setFoodLoaded(true);
+      if (!active) return;
+      setRemoteUserId(u.id);
+      // All at once: the page guards must not see the account without its answers.
       setState((s) => ({
-        ...s,
+        user: {
+          id: u.id,
+          email,
+          name:
+            sanitizeLine((meta["full_name"] as string) || (meta["name"] as string) || "", 80) ||
+            email.split("@")[0] ||
+            "Athlete",
+          role: accountRole,
+          provider: (meta["provider"] as DPUser["provider"]) ?? "password",
+        },
         client: {
           ...s.client,
-          onboarding: stored,
-          healthConsent: s.client.healthConsent ?? {
-            version: HEALTH_CONSENT_VERSION,
-            grantedAt: stored.completedAt,
-            scope: "health-data",
-          },
-          macros: s.client.macros?.overriddenByCoach ? s.client.macros : computeMacros(stored),
+          ...saved,
+          ...(accountRole === "client" && mergeFood(s.client, food, u.id, s.user?.id)),
+          ...(stored && {
+            onboarding: stored,
+            healthConsent: s.client.healthConsent ?? {
+              version: HEALTH_CONSENT_VERSION,
+              grantedAt: stored.completedAt,
+              scope: "health-data" as const,
+            },
+            macros: s.client.macros?.overriddenByCoach ? s.client.macros : computeMacros(stored),
+          }),
         },
       }));
     };
@@ -297,6 +336,7 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") {
         setRemoteUserId(session?.user?.id ?? null);
+        if (!session) setFoodLoaded(false);
         void applySession(session);
       }
     });
@@ -326,7 +366,7 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
           };
         }),
       signOut: () => {
-        void supabase.auth.signOut();
+        void leave();
         setState((s) => ({ ...s, user: null }));
       },
       loadDemo: (role) =>
@@ -389,29 +429,13 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
           );
         }),
       setWaiver: (w) =>
-        update((c) => {
-          const fullName = sanitizeLine(w.fullName, 80);
-          const signature = isSafeSignature(w.signature) ? w.signature : "";
-          if (!w.agreed || !fullName || !signature) return c;
-          const signedAt = new Date().toISOString();
-          const record: Waiver = {
-            agreed: true,
-            fullName,
-            signature,
-            signedAt,
-            version: WAIVER_VERSION,
-            recordHash: recordChecksum(
-              `${fullName}|${WAIVER_VERSION}|${signedAt}|${signature.length}`,
-            ),
-          };
-          // Existing signed waivers are immutable — a new signature is never overwritten silently.
-          if (c.waiver) return c;
-          return appendAudit(
-            { ...c, waiver: record },
+        update((c) =>
+          appendAudit(
+            { ...c, waiver: w },
             "waiver-signed",
-            `Waiver ${WAIVER_VERSION} signed by ${fullName} · ${record.recordHash}`,
-          );
-        }),
+            `Waiver ${w.version} signed by ${sanitizeLine(w.fullName, 80)}`,
+          ),
+        ),
       setPayment: (p) =>
         update((c) =>
           appendAudit(
@@ -422,13 +446,14 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
                 amount: clampNumber(p.amount, 0, 10_000, 0),
                 promo: p.promo ? sanitizeLine(p.promo, 24) : null,
                 method: sanitizeLine(p.method, 40),
-                at: new Date().toISOString(),
+                at: Number.isNaN(Date.parse(p.at)) ? new Date().toISOString() : p.at,
               },
             },
             "payment-recorded",
-            `Subscription ${p.status} (demo, no card processed)`,
+            p.promo ? `Free week, then $${p.amount} a month` : `Plan: $${p.amount} a month`,
           ),
         ),
+      clearPayment: () => update((c) => ({ ...c, payment: null })),
       setMacros: (m) =>
         update((c) => ({
           ...c,
@@ -454,9 +479,15 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
               fat: clampNumber(f.fat, 0, 1000, 0),
             },
             ...c.food,
-          ].slice(0, 500),
+          ].slice(0, MAX_FOOD),
         })),
-      removeFood: (id) => update((c) => ({ ...c, food: c.food.filter((f) => f.id !== id) })),
+      removeFood: (id) =>
+        update((c) => ({
+          ...c,
+          food: c.food.filter((f) => f.id !== id),
+          // Also when it is on its way there right now.
+          foodToDelete: [...c.foodToDelete, id],
+        })),
       toggleSupplement: (id, date) =>
         update((c) => ({
           ...c,
@@ -536,7 +567,7 @@ export function DPProvider({ children }: { children: React.ReactNode }) {
       },
       eraseAllData: () => {
         if (remoteUserId) void deleteAssessment(remoteUserId);
-        void supabase.auth.signOut();
+        void leave();
         try {
           window.localStorage.removeItem(KEY);
         } catch {

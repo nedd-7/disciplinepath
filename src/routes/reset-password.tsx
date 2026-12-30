@@ -2,8 +2,7 @@ import * as React from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { PlainField } from "@/components/dp/plain";
 import { DPMark } from "@/components/dp/motivation";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -82,26 +81,22 @@ function ResetPassword() {
           </p>
         ) : (
           <>
-            <div className="space-y-2">
-              <Label htmlFor="np">New password</Label>
-              <Input
-                id="np"
-                type="password"
-                autoComplete="new-password"
-                value={pw}
-                onChange={(e) => setPw(e.target.value)}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="np2">Confirm password</Label>
-              <Input
-                id="np2"
-                type="password"
-                autoComplete="new-password"
-                value={pw2}
-                onChange={(e) => setPw2(e.target.value)}
-              />
-            </div>
+            <PlainField
+              id="np"
+              label="New password"
+              type="password"
+              autoComplete="new-password"
+              value={pw}
+              onChange={(e) => setPw(e.target.value)}
+            />
+            <PlainField
+              id="np2"
+              label="Confirm password"
+              type="password"
+              autoComplete="new-password"
+              value={pw2}
+              onChange={(e) => setPw2(e.target.value)}
+            />
             {error && (
               <p role="alert" className="text-xs font-medium">
                 {error}

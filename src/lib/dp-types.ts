@@ -26,8 +26,8 @@ export type Onboarding = {
   completedAt: string;
 };
 
-export const WAIVER_VERSION = "2026.08-v1";
-export const HEALTH_CONSENT_VERSION = "2026.08-v1";
+export const WAIVER_VERSION = "2026.12-v2";
+export const HEALTH_CONSENT_VERSION = "2026.12-v2";
 
 export type Waiver = {
   agreed: boolean;
@@ -78,6 +78,8 @@ export type FoodEntry = {
   protein: number;
   carbs: number;
   fat: number;
+  /** It is in the database too, not only on this phone. */
+  saved?: boolean;
 };
 
 export type SupplementDose = {
@@ -124,11 +126,18 @@ export type ClientState = {
   payment: Payment | null;
   macros: MacroTargets | null;
   food: FoodEntry[];
+  /** Whose food is on this phone. Two people can share one. */
+  foodOwner: string | null;
+  /** Taken out here, but not yet in the database. */
+  foodToDelete: string[];
   supplements: SupplementDose[];
   checkins: CheckIn[];
   messages: Message[];
   dmEnabled: boolean;
   workoutNote: string;
+  /** Meals they picked instead of the app's own choice. */
+  mealChoices: Record<string, string>;
+  /** The dates of the finished workouts, like "2026-12-28". */
   completedWorkouts: string[];
   healthConsent: Consent | null;
   audit: AuditEvent[];
@@ -145,11 +154,14 @@ export const emptyClientState: ClientState = {
   payment: null,
   macros: null,
   food: [],
+  foodOwner: null,
+  foodToDelete: [],
   supplements: [],
   checkins: [],
   messages: [],
   dmEnabled: true,
   workoutNote: "",
+  mealChoices: {},
   completedWorkouts: [],
   healthConsent: null,
   audit: [],
