@@ -8,6 +8,7 @@ import { AddFood } from "@/components/dp/food-log";
 import { FoodSupplements } from "@/components/dp/food-supplements";
 import { CouldNotLoad } from "@/components/dp/home-parts";
 import { Choice, MAIN_BUTTON, SOFT_BUTTON } from "@/components/dp/plain";
+import { VitaminKNote } from "@/components/dp/vitamin-k-note";
 import {
   Dialog,
   DialogContent,
@@ -573,6 +574,7 @@ function Shopping({
               Ask your doctor before you start a supplement.
             </p>
           )}
+          <VitaminKNote className="mt-2 text-sm" names={extras.map((extra) => extra.name)} />
         </section>
       )}
       {list.length > 0 ? (

@@ -2,20 +2,23 @@
 import * as React from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { PlainField, SOFT_BUTTON } from "@/components/dp/plain";
+import { VitaminKNote } from "@/components/dp/vitamin-k-note";
 import { MAX_EXTRAS, type CoachExtra } from "@/lib/coach-plan";
 import type { Onboarding } from "@/lib/dp-types";
 import { foodProblems } from "@/lib/meal-plan";
 
 const COMMON = [
   "Creatine",
-  "Whey protein",
+  "Hydrolyzed whey protein",
+  "Whey isolate",
   "Casein protein",
   "Plant protein",
   "Electrolytes",
   "Omega-3 fish oil",
-  "Vitamin D3",
-  "Magnesium",
-  "Multivitamin",
+  "Vitamin D3 + K2",
+  "Magnesium glycinate",
+  "Vitamin C",
+  "Zinc",
 ];
 
 export function PlanExtras({
@@ -86,6 +89,8 @@ export function PlanExtras({
           ))}
         </ul>
       )}
+
+      <VitaminKNote className="mt-3" names={extras.map((extra) => extra.name)} />
 
       {!full && (
         <>

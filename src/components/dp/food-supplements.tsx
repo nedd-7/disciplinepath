@@ -3,6 +3,7 @@ import * as React from "react";
 import { Check, Plus, Trash2 } from "lucide-react";
 import { EditDialog } from "@/components/dp/plan-parts";
 import { PlainField, SOFT_BUTTON } from "@/components/dp/plain";
+import { VitaminKNote } from "@/components/dp/vitamin-k-note";
 import { DEFAULT_SUPPLEMENTS } from "@/lib/dp-demo";
 import { todayKey, uid, useDP } from "@/lib/dp-store";
 import type { Onboarding } from "@/lib/dp-types";
@@ -30,6 +31,8 @@ export function FoodSupplements() {
           ? "You take medication. Ask your doctor or pharmacist before you take any of these."
           : "You don't need these to make progress. Ask your doctor before you start one."}
       </p>
+
+      <VitaminKNote className="mt-3" names={supplements.map((s) => s.name)} />
 
       <ul className="mt-2">
         {supplements.map((s) => {
@@ -97,7 +100,6 @@ const COMMON: NewSupplement[] = [
     ["Casein protein", "Before sleep"],
     ["Plant protein (pea, rice or soy)", "After training"],
     ["Electrolytes", "While you train"],
-    ["Multivitamin", "With food"],
     ["Vitamin B12", "Morning"],
     ["Zinc", "With food"],
     ["Iron", "Only if a blood test says so"],
