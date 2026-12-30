@@ -272,12 +272,21 @@ function Answer({ status }: { status: string }) {
 
 const SHOWN_AT_FIRST = 3;
 
+/** Yes first, then waiting, then no. The latest answer comes first in each. */
+const placeOf = ({ status }: Booking) =>
+  status === "confirmed" ? 0 : status === "requested" ? 1 : 2;
+const byAnswer = (a: Booking, b: Booking) =>
+  placeOf(a) - placeOf(b) ||
+  (a.status === "requested" ? 0 : Date.parse(b.updated_at) - Date.parse(a.updated_at));
+
 /** First on the page, so people see at once if their coach said yes. */
 function MySessions({ query }: { query: ReturnType<typeof useBookings> }) {
   const cancel = useCancelBooking();
   const [all, setAll] = React.useState(false);
   const now = Date.now();
-  const upcoming = (query.data ?? []).filter((b) => new Date(b.ends_at).getTime() > now);
+  const upcoming = (query.data ?? [])
+    .filter((b) => new Date(b.ends_at).getTime() > now)
+    .sort(byAnswer);
   const shown = all ? upcoming : upcoming.slice(0, SHOWN_AT_FIRST);
 
   return (
