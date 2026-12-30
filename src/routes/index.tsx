@@ -69,7 +69,7 @@ function Landing() {
           <Link to="/terms" className="flex min-h-11 items-center hover:underline">
             Terms
           </Link>
-          <Link to="/privacy" className="flex min-h-11 items-center hover:underline">
+          <Link to="/privacy-policy" className="flex min-h-11 items-center hover:underline">
             Privacy
           </Link>
         </p>

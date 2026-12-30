@@ -126,7 +126,7 @@ function TermsPage() {
             <Link to="/terms" className="underline underline-offset-2 hover:text-white">
               Terms of Service
             </Link>
-            <Link to="/privacy" className="underline underline-offset-2 hover:text-white">
+            <Link to="/privacy-policy" className="underline underline-offset-2 hover:text-white">
               Privacy Policy
             </Link>
           </p>

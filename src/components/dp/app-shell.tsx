@@ -180,7 +180,7 @@ export function AppShell({
             <Link to="/terms" className="underline underline-offset-2 hover:text-white">
               Terms
             </Link>
-            <Link to="/privacy" className="underline underline-offset-2 hover:text-white">
+            <Link to="/privacy-policy" className="underline underline-offset-2 hover:text-white">
               Privacy
             </Link>
             <a

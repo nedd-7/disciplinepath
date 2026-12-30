@@ -23,6 +23,7 @@ import { Route as NutritionRouteImport } from './routes/nutrition'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as PlanRouteImport } from './routes/plan'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ProgramFitRouteImport } from './routes/program-fit'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SessionRouteImport } from './routes/session'
@@ -126,6 +127,11 @@ const PlanRoute = PlanRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProgramFitRoute = ProgramFitRouteImport.update({
@@ -320,6 +326,7 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof OnboardingRoute
   '/plan': typeof PlanRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/program-fit': typeof ProgramFitRoute
   '/reset-password': typeof ResetPasswordRoute
   '/session': typeof SessionRoute
@@ -370,6 +377,7 @@ export interface FileRoutesByTo {
   '/onboarding': typeof OnboardingRoute
   '/plan': typeof PlanRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/program-fit': typeof ProgramFitRoute
   '/reset-password': typeof ResetPasswordRoute
   '/session': typeof SessionRoute
@@ -421,6 +429,7 @@ export interface FileRoutesById {
   '/onboarding': typeof OnboardingRoute
   '/plan': typeof PlanRoute
   '/privacy': typeof PrivacyRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/program-fit': typeof ProgramFitRoute
   '/reset-password': typeof ResetPasswordRoute
   '/session': typeof SessionRoute
@@ -473,6 +482,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/plan'
     | '/privacy'
+    | '/privacy-policy'
     | '/program-fit'
     | '/reset-password'
     | '/session'
@@ -523,6 +533,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/plan'
     | '/privacy'
+    | '/privacy-policy'
     | '/program-fit'
     | '/reset-password'
     | '/session'
@@ -573,6 +584,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/plan'
     | '/privacy'
+    | '/privacy-policy'
     | '/program-fit'
     | '/reset-password'
     | '/session'
@@ -624,6 +636,7 @@ export interface RootRouteChildren {
   OnboardingRoute: typeof OnboardingRoute
   PlanRoute: typeof PlanRoute
   PrivacyRoute: typeof PrivacyRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ProgramFitRoute: typeof ProgramFitRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SessionRoute: typeof SessionRoute
@@ -758,6 +771,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/program-fit': {
@@ -1016,6 +1036,7 @@ const rootRouteChildren: RootRouteChildren = {
   OnboardingRoute: OnboardingRoute,
   PlanRoute: PlanRoute,
   PrivacyRoute: PrivacyRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   ProgramFitRoute: ProgramFitRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SessionRoute: SessionRoute,
