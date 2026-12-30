@@ -54,7 +54,7 @@ export const Route = createFileRoute("/bookings")({
 const STATUS_LABEL: Record<string, string> = {
   requested: "Waiting",
   confirmed: "Confirmed",
-  declined: "Not this time",
+  declined: "Cancelled",
   cancelled: "Cancelled",
 };
 
