@@ -192,7 +192,6 @@ export function AppShell({
               Exercise data by RepDB (repdb.co)
             </a>
           </p>
-          <p>Coaching, not medical care.</p>
         </div>
       </footer>
 
