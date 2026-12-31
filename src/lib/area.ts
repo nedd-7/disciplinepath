@@ -5,6 +5,7 @@ const AREA = [
   "02150", // Chelsea
   "02149", // Everett
   "02148", // Malden
+  "01906", // Saugus
   "01908", // Nahant
   "01901", // Lynn, downtown
   "01905", // West Lynn
