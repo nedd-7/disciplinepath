@@ -122,7 +122,7 @@ function RequestForm({ userId, bookings }: { userId: string; bookings: Booking[]
   const startsAt = time
     ? days.map((day) => atTime(day, time)).sort((a, b) => a.getTime() - b.getTime())
     : [];
-  // Two months can be picked at once, and each has its own 20.
+  // Two months can be picked at once, and each has its own limit.
   const months = (days.length > 0 ? days : [new Date()]).map((day) => atTime(day, time || "12:00"));
   const picked = (at: Date) =>
     days.length === 0

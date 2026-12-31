@@ -123,6 +123,7 @@ export const words: Record<string, string> = {
     "Añade el pavo y dóralo, luego las especias 1 min.",
   "Add vegetables, grated ginger and garlic; stir-fry 3–4 min.":
     "Añade verduras, jengibre rallado y ajo; saltea 3 o 4 min.",
+  "Adds 4 in-person sessions a month": "Añade 4 sesiones en persona al mes",
   "Adds check-ins and messages with your coach": "Añade revisiones y mensajes con tu entrenador",
   "Adds training in person": "Añade entrenos en persona",
   Advanced: "Avanzado",
