@@ -170,7 +170,7 @@ function AuthPage() {
         </div>
 
         {socialLogins.length > 0 && (
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div className="mt-6 grid gap-3">
             {socialLogins.map((provider) => (
               <button
                 key={provider}
