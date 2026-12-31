@@ -762,6 +762,12 @@ export const words: Record<string, string> = {
   "If you say what you ate instead of typing it, your phone or browser company turns your voice into text. DP never gets the recording.":
     "Si tu dis ce que tu as mangé au lieu de l'écrire, l'entreprise de ton téléphone ou de ton navigateur transforme ta voix en texte. DP ne reçoit jamais l'enregistrement.",
   "In-person sessions": "Séances en personne",
+  "In-person training is only in some areas.":
+    "L'entraînement en personne n'existe que dans certaines zones.",
+  "In-person training isn't in your area yet. Pick another plan and train anywhere.":
+    "L'entraînement en personne n'est pas encore dans ta zone. Choisis une autre formule et entraîne-toi où tu veux.",
+  "In-person training isn't in your area yet. Pick another plan.":
+    "L'entraînement en personne n'est pas encore dans ta zone. Choisis une autre formule.",
   Inches: "Pouces",
   "Incline curl": "Curl incliné",
   "Incline dumbbell fly": "Écarté incliné haltères",
@@ -1733,6 +1739,7 @@ export const words: Record<string, string> = {
   "We sent a link to": "Nous avons envoyé un lien à",
   "We sent you an email. Open the link in it first.":
     "Nous t'avons envoyé un e-mail. Ouvre d'abord le lien.",
+  "We train in your area.": "Nous entraînons dans ta zone.",
   Wed: "Mer",
   Wednesday: "Mercredi",
   Week: "Semaine",
@@ -1931,6 +1938,7 @@ export const words: Record<string, string> = {
   "Your workout, on training days": "Ton entraînement, les jours prévus",
   "Your workouts, meals, check-ins, photos and messages are deleted.":
     "Tes entraînements, repas, bilans, photos et messages sont supprimés.",
+  "Your zip code": "Ton code postal",
   Zinc: "Zinc",
   Zucchini: "Courgette",
   "Zucchini, 1 cup": "Courgette, 1 tasse",

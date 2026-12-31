@@ -35,6 +35,8 @@ const choiceSchema = z.object({
   focus: z.string().refine((f) => isFocus(f)),
   days: z.number().refine((d) => TRAINING_DAYS.some((t) => t === d)),
   amount: z.number().refine((a) => PLAN_AMOUNTS.some((p) => p === a)),
+  /** For the plans with in-person sessions. */
+  zip: z.string().max(5).default(""),
   /** They pressed "Start free week", so it starts once they have an account. */
   startTrial: z.boolean(),
   savedAt: z.number(),
@@ -42,7 +44,7 @@ const choiceSchema = z.object({
 
 export type JoinChoice = z.infer<typeof choiceSchema>;
 
-export const DEFAULT_CHOICE = { focus: "", days: 4, amount: 30, startTrial: false };
+export const DEFAULT_CHOICE = { focus: "", days: 4, amount: 30, zip: "", startTrial: false };
 
 function isFocus(focus: string) {
   return SPORTS.some((s) => s === focus) || GOALS.some((g) => g.label === focus);

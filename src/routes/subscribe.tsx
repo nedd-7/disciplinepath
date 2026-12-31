@@ -8,6 +8,7 @@ import { LoadingScreen } from "@/components/dp/app-shell";
 import { MAIN_BUTTON, SOFT_BUTTON, SplitScreen } from "@/components/dp/plain";
 import { PlanPicker } from "@/components/dp/plan-picker";
 import { useBilling } from "@/hooks/use-billing";
+import { inArea } from "@/lib/area";
 import { TRIAL_DAYS } from "@/lib/dp-access";
 import { useDP } from "@/lib/dp-store";
 import { DEFAULT_CHOICE, readJoinChoice } from "@/lib/join-choice";
@@ -57,6 +58,7 @@ function SubscribePage() {
   const awaiting = checkout === "success";
   const billing = useBilling({ fast: awaiting });
   const [picked, setPicked] = React.useState<number | null>(plan ?? null);
+  const [zip, setZip] = React.useState("");
   const [reviewing, setReviewing] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
 
@@ -77,7 +79,11 @@ function SubscribePage() {
     const choice = signedIn && !change ? readJoinChoice() : null;
     if (!choice) return;
     setPicked((now) => now ?? choice.amount);
-    if (choice.startTrial) setReviewing(true);
+    setZip(choice.zip);
+    // A plan with in-person sessions needs a zip code in our area first.
+    if (choice.startTrial && (choice.amount < BOOKING_MIN || inArea(choice.zip))) {
+      setReviewing(true);
+    }
   }, [signedIn, change]);
 
   if (!signedIn || billing.isLoading || (access > 0 && !change)) {
@@ -144,12 +150,17 @@ function SubscribePage() {
   const hasPlan = data.status === "active" || data.status === "trialing";
   const current = hasPlan ? data.amount : access;
   const amount = picked ?? (current || DEFAULT_CHOICE.amount);
+  const asksZip = amount >= BOOKING_MIN && !(hasPlan && data.amount >= BOOKING_MIN);
+  const picker = (
+    <PlanPicker amount={amount} onPick={setPicked} zip={zip} onZip={setZip} asksZip={asksZip} />
+  );
+  const outside = asksZip && !inArea(zip);
 
   if (hasPlan) {
     const saveChange = async () => {
       setBusy(true);
       try {
-        await changeStripePlan({ data: { amount } });
+        await changeStripePlan({ data: { amount, zip } });
         await queryClient.invalidateQueries({ queryKey: ["my", "billing"] });
         toast.success("Your plan is changed.");
         navigate({ to: "/dashboard" });
@@ -162,9 +173,7 @@ function SubscribePage() {
     };
     return (
       <Page title="Change your plan" back={<BackLink />}>
-        <div className="mt-6">
-          <PlanPicker amount={amount} onPick={setPicked} />
-        </div>
+        <div className="mt-6">{picker}</div>
         <p className="mt-4 text-center text-neutral-600" aria-live="polite">
           {data.ending
             ? `Your plan ends on ${day(data.periodEnd ?? Date.now())}. Keep it under Manage billing to change it.`
@@ -180,7 +189,7 @@ function SubscribePage() {
           <button
             type="button"
             className={MAIN_BUTTON}
-            disabled={busy || data.ending || amount === data.amount}
+            disabled={busy || data.ending || amount === data.amount || outside}
             onClick={() => void saveChange()}
           >
             {busy ? "One moment…" : `Change to $${amount} a month`}
@@ -197,14 +206,17 @@ function SubscribePage() {
         title={data.canTry ? "Pick your plan" : "Welcome back"}
         back={change ? <BackLink /> : undefined}
       >
-        <div className="mt-6">
-          <PlanPicker amount={amount} onPick={setPicked} />
-        </div>
+        <div className="mt-6">{picker}</div>
         <p className="mt-4 text-center text-neutral-600">
           {data.canTry ? `Per month, after ${TRIAL_DAYS} free days` : "Per month. Cancel any time."}
         </p>
         <Bottom>
-          <button type="button" className={MAIN_BUTTON} onClick={() => setReviewing(true)}>
+          <button
+            type="button"
+            className={MAIN_BUTTON}
+            disabled={outside}
+            onClick={() => setReviewing(true)}
+          >
             Next
           </button>
         </Bottom>
@@ -242,7 +254,7 @@ function SubscribePage() {
           type="button"
           className={MAIN_BUTTON}
           disabled={busy}
-          onClick={() => void open(() => createStripeCheckout({ data: { amount } }))}
+          onClick={() => void open(() => createStripeCheckout({ data: { amount, zip } }))}
         >
           {busy ? "Opening…" : data.canTry ? "Add card and start" : "Add card and pay"}
         </button>

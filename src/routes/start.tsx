@@ -3,6 +3,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Choice, MAIN_BUTTON, SplitScreen, StepTop } from "@/components/dp/plain";
 import { SPORT_PHOTOS } from "@/components/dp/sport-photos";
 import { PlanPicker } from "@/components/dp/plan-picker";
+import { inArea } from "@/lib/area";
 import { useDP } from "@/lib/dp-store";
 import { WEEK_DAYS } from "@/lib/dp-workouts";
 import {
@@ -13,6 +14,7 @@ import {
   SPORTS,
   TRAINING_DAYS,
 } from "@/lib/join-choice";
+import { BOOKING_MIN } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
 const STEPS = ["sport", "days", "plan"] as const;
@@ -144,7 +146,12 @@ function StartPage() {
         {step === "plan" && (
           <>
             <h1 className="dp-wide mb-6 text-3xl xl:text-4xl">Pick your plan</h1>
-            <PlanPicker amount={choice.amount} onPick={(amount) => pick({ amount })} />
+            <PlanPicker
+              amount={choice.amount}
+              onPick={(amount) => pick({ amount })}
+              zip={choice.zip}
+              onZip={(zip) => pick({ zip })}
+            />
             <p className="mt-4 text-center text-neutral-600">Per month, after 7 free days</p>
           </>
         )}
@@ -153,7 +160,11 @@ function StartPage() {
           <button
             type="button"
             className={MAIN_BUTTON}
-            disabled={!restored || !choice.focus}
+            disabled={
+              !restored ||
+              !choice.focus ||
+              (step === "plan" && choice.amount >= BOOKING_MIN && !inArea(choice.zip))
+            }
             onClick={next}
           >
             {step === "plan" ? "Start free week" : "Next"}

@@ -27,7 +27,13 @@ async function memberFrom(context: {
 }
 
 const planInput = (input: unknown) =>
-  z.object({ amount: z.number().refine((a) => PLAN_AMOUNTS.some((p) => p === a)) }).parse(input);
+  z
+    .object({
+      amount: z.number().refine((a) => PLAN_AMOUNTS.some((p) => p === a)),
+      /** Only checked for the plans with in-person sessions, and never saved. */
+      zip: z.string().max(5).default(""),
+    })
+    .parse(input);
 
 export type Billing = {
   /** `unknown` when Stripe could not be reached. `problem` when a payment failed. */
@@ -93,12 +99,7 @@ export const createStripeCheckout = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(planInput)
   .handler(async ({ data, context }) => ({
-    url: await startCheckout(
-      getStripe(),
-      await memberFrom(context),
-      data.amount,
-      originFromRequest(),
-    ),
+    url: await startCheckout(getStripe(), await memberFrom(context), data, originFromRequest()),
   }));
 
 /** Moves a member to another plan. */
@@ -106,7 +107,7 @@ export const changeStripePlan = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(planInput)
   .handler(async ({ data, context }) => {
-    await changePlan(getStripe(), await memberFrom(context), data.amount);
+    await changePlan(getStripe(), await memberFrom(context), data);
     return { ok: true };
   });
 

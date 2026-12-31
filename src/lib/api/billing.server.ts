@@ -1,9 +1,17 @@
 /** Plans, free weeks and changes in Stripe. Stripe is the truth, the browser only shows it. */
 import type Stripe from "stripe";
+import { inArea } from "@/lib/area";
 import { TRIAL_DAYS } from "@/lib/dp-access";
-import { PLANS } from "@/lib/plans";
+import { BOOKING_MIN, PLANS } from "@/lib/plans";
 
 type Member = { id: string; email: string };
+type PlanPick = { amount: number; zip: string };
+
+function checkArea({ amount, zip }: PlanPick) {
+  if (amount >= BOOKING_MIN && !inArea(zip)) {
+    throw new Error("In-person training isn't in your area yet. Pick another plan.");
+  }
+}
 
 /** Statuses that mean the member has a plan, best first. */
 const LIVE = ["active", "trialing", "past_due", "unpaid", "paused"];
@@ -75,9 +83,10 @@ async function priceFor(stripe: Stripe, amount: number): Promise<string> {
 export async function startCheckout(
   stripe: Stripe,
   member: Member,
-  amount: number,
+  pick: PlanPick,
   origin: string,
 ): Promise<string> {
+  checkArea(pick);
   const { customerId, live, canTry } = await findMember(stripe, member);
   if (live) throw new Error("You already have a plan. Refresh the page to see it.");
 
@@ -98,7 +107,7 @@ export async function startCheckout(
     customer,
     client_reference_id: member.id,
     mode: "subscription",
-    line_items: [{ price: await priceFor(stripe, amount), quantity: 1 }],
+    line_items: [{ price: await priceFor(stripe, pick.amount), quantity: 1 }],
     payment_method_collection: "always",
     subscription_data: {
       metadata: { userId: member.id },
@@ -122,7 +131,8 @@ export async function startCheckout(
  * it, a bigger plan charges the difference for the rest of the month now, and a
  * smaller one takes it off the next bill.
  */
-export async function changePlan(stripe: Stripe, member: Member, amount: number): Promise<void> {
+export async function changePlan(stripe: Stripe, member: Member, pick: PlanPick): Promise<void> {
+  const { amount } = pick;
   const { live } = await findMember(stripe, member);
   const item = live?.items.data[0];
   if (!live || !item) throw new Error("You have no plan to change yet.");
@@ -130,6 +140,8 @@ export async function changePlan(stripe: Stripe, member: Member, amount: number)
   if (now.status === "problem") throw new Error("Fix your card first, then change your plan.");
   if (now.ending) throw new Error("Your plan is set to end. Keep it in Settings first.");
   if (now.amount === amount) return;
+  // Someone who already trains in person was checked before.
+  if (now.amount < BOOKING_MIN) checkArea(pick);
 
   const price = await priceFor(stripe, amount);
   const bigger = amount > now.amount;
