@@ -308,7 +308,7 @@ export function CoachCalendar({ userId }: { userId: string | undefined }) {
 export function Place({ location }: { location: string }) {
   return (
     <a
-      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.replace(/^(Gym|Court|Home): /, ""))}`}
+      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.replace(/^(Gym|Court|Home|Building gym|Park): /, ""))}`}
       target="_blank"
       rel="noreferrer"
       className="inline-flex min-h-11 items-center break-words text-muted-foreground underline underline-offset-4"

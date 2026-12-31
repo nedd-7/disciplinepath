@@ -21,7 +21,7 @@ export const DEFAULT_HOURS: CoachHours = {
   times: ["07:00", "08:00", "09:00", "20:00", "21:00", "22:00"],
 };
 export const SESSION_MINUTES = 60;
-export const PLACES = ["Gym", "Court", "Home"] as const;
+export const PLACES = ["Gym", "Court", "Home", "Building gym", "Park"] as const;
 
 /** The coach already has a different session that overlaps this one. */
 const OVERLAP = "23P01";

@@ -132,6 +132,9 @@ function RequestForm({ userId, bookings }: { userId: string; bookings: Booking[]
   const used = sessionsInMonth(bookings, months[0]!);
   const takenAt = (option: string) => days.filter((day) => isTaken(atTime(day, option)));
 
+  // The gym in their building is at their own address too.
+  const atAddress = place === "Home" || place === "Building gym";
+
   const pickPlace = (next: (typeof PLACES)[number]) => {
     setPlace(next);
     // The same place as last time, so it is typed once.
@@ -222,12 +225,12 @@ function RequestForm({ userId, bookings }: { userId: string; bookings: Booking[]
       {place && (
         <PlainField
           id="booking-location"
-          label={place === "Home" ? "Your address" : `Which ${place.toLowerCase()}?`}
+          label={atAddress ? "Your address" : `Which ${place.toLowerCase()}?`}
           required
           maxLength={200}
           value={address}
           onChange={(e) => setAddress(e.target.value)}
-          autoComplete={place === "Home" ? "street-address" : "off"}
+          autoComplete={atAddress ? "street-address" : "off"}
         />
       )}
 

@@ -251,6 +251,7 @@ export const words: Record<string, string> = {
   "Brown turkey mince with cumin, salt and pepper, 6–8 min.":
     "Dora el pavo con comino, sal y pimienta, 6 a 8 min.",
   "Build muscle": "Ganar músculo",
+  "Building gym": "Gimnasio del edificio",
   "Building your program…": "Creando tu plan…",
   "Bulgarian split squat": "Sentadilla búlgara",
   "Bulgur, 1 cup cooked": "Bulgur, 1 taza cocido",
@@ -1080,6 +1081,7 @@ export const words: Record<string, string> = {
     "Cocina el pollo a la sartén 5 o 6 min por lado hasta 165°F (74°C) por dentro.",
   "Pancakes ×2": "Tortitas ×2",
   Paprika: "Pimentón",
+  Park: "Parque",
   Parmesan: "Parmesano",
   Password: "Contraseña",
   "Password changed.": "Contraseña cambiada.",
@@ -1725,6 +1727,7 @@ export const words: Record<string, string> = {
   "Which court?": "¿Qué pista?",
   "Which day?": "¿Qué día?",
   "Which gym?": "¿Qué gimnasio?",
+  "Which park?": "¿Qué parque?",
   "While you train": "Mientras entrenas",
   "Whisk eggs and egg whites with salt and pepper.":
     "Bate los huevos y las claras con sal y pimienta.",
