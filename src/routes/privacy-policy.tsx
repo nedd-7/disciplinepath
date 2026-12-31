@@ -48,6 +48,7 @@ const SECTIONS: { title: string; body: string[] }[] = [
       "If your plan includes coaching, your coach can read your food, progress, check-ins, photos, notes, bookings and messages. Your coach can read your health answers once you agree to share them. Other clients never see your information.",
       "These companies help us run the app and only get what they need for it: Supabase keeps the database, Netlify runs the website, Stripe takes the payments, and Google handles Google login, sends our emails and supplies the letter styles on our pages. When you search for a food, the words you type are looked up in the food database of the U.S. Department of Agriculture, without your name.",
       "We never see or save your full card number. Stripe does that.",
+      "When the app is in the Apple App Store and Google Play, Apple and Google will know if you download it there. Their own privacy rules cover that.",
     ],
   },
   {

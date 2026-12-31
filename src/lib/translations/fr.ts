@@ -1763,6 +1763,8 @@ export const words: Record<string, string> = {
   "When (optional)": "Quand (facultatif)",
   "When pregnant or nursing, a doctor should agree to every supplement.":
     "Enceinte ou allaitante, un médecin doit être d'accord pour chaque complément.",
+  "When the app is in the Apple App Store and Google Play, Apple and Google will know if you download it there. Their own privacy rules cover that.":
+    "Quand l'application sera dans l'App Store d'Apple et sur Google Play, Apple et Google sauront si tu la télécharges là. Leurs propres règles de confidentialité s'appliquent.",
   "When?": "Quand ?",
   Where: "Où",
   "Where and how long?": "Où et combien de temps ?",
