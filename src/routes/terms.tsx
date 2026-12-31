@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { DPMark } from "@/components/dp/motivation";
+import { createFileRoute } from "@tanstack/react-router";
+import { LegalPage, type LegalSection } from "@/components/dp/legal-page";
 
 export const Route = createFileRoute("/terms")({
   staticData: { sitemap: true },
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/terms")({
   component: TermsPage,
 });
 
-const SECTIONS: { title: string; body: string[] }[] = [
+const SECTIONS: LegalSection[] = [
   {
     title: "1. Coaching guidance, not medical care",
     body: [
@@ -82,59 +82,5 @@ const SECTIONS: { title: string; body: string[] }[] = [
 ];
 
 function TermsPage() {
-  return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
-          <Link to="/" className="flex items-center gap-2">
-            <DPMark />
-            <span className="dp-display text-sm font-black uppercase tracking-[0.28em]">DP</span>
-          </Link>
-          <Link to="/" className="text-xs font-medium text-muted-foreground hover:text-foreground">
-            Back to home
-          </Link>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-3xl px-4 py-12">
-        <p className="dp-kicker">Legal</p>
-        <h1 className="dp-display mt-3 text-3xl font-black uppercase tracking-tight sm:text-4xl">
-          Terms of Service
-        </h1>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Effective 2026 · Copyright ©2026 DP. All rights reserved.
-        </p>
-
-        <div className="mt-10 space-y-8">
-          {SECTIONS.map((s) => (
-            <section key={s.title}>
-              <h2 className="dp-display text-base font-bold uppercase tracking-tight">{s.title}</h2>
-              {s.body.map((p, i) => (
-                <p key={i} className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {p}
-                </p>
-              ))}
-            </section>
-          ))}
-        </div>
-      </main>
-
-      <footer className="bg-black py-8 text-neutral-300">
-        <div className="mx-auto max-w-3xl px-4 text-xs">
-          <p className="dp-wide mb-4 text-[2.5rem] uppercase leading-none text-gold lg:text-6xl">
-            Discipline
-          </p>
-          <p>Copyright ©2026 DP. All rights reserved.</p>
-          <p className="mt-2 flex flex-wrap gap-x-3">
-            <Link to="/terms" className="underline underline-offset-2 hover:text-white">
-              Terms of Service
-            </Link>
-            <Link to="/privacy-policy" className="underline underline-offset-2 hover:text-white">
-              Privacy Policy
-            </Link>
-          </p>
-        </div>
-      </footer>
-    </div>
-  );
+  return <LegalPage title="Terms of Service" sections={SECTIONS} />;
 }

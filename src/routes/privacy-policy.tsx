@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { DPMark } from "@/components/dp/motivation";
+import { createFileRoute } from "@tanstack/react-router";
+import { LegalPage, type LegalSection } from "@/components/dp/legal-page";
 
 export const Route = createFileRoute("/privacy-policy")({
   staticData: { sitemap: true },
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/privacy-policy")({
 const EMAIL = "disciplinepathapp@gmail.com";
 
 /** Anyone can read this without an account. Keep it true when the app changes. */
-const SECTIONS: { title: string; body: string[] }[] = [
+const SECTIONS: LegalSection[] = [
   {
     title: "1. What we save",
     body: [
@@ -82,65 +82,17 @@ const SECTIONS: { title: string; body: string[] }[] = [
 
 function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border">
-        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
-          <Link to="/" className="flex items-center gap-2">
-            <DPMark />
-            <span className="dp-display text-sm font-black uppercase tracking-[0.28em]">DP</span>
-          </Link>
-          <Link
-            to="/"
-            className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground hover:text-foreground"
-          >
-            Back to home
-          </Link>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-3xl px-4 py-12">
-        <h1 className="dp-wide text-3xl sm:text-4xl">Privacy Policy</h1>
-        <p className="mt-3 text-muted-foreground">Discipline Path. Last changed December 2026.</p>
-        <div className="mt-10 space-y-8">
-          {SECTIONS.map((s) => (
-            <section key={s.title}>
-              <h2 className="text-lg font-bold">{s.title}</h2>
-              {s.body.map((p) => (
-                <p key={p} className="mt-2 leading-relaxed text-neutral-700">
-                  {p}
-                </p>
-              ))}
-            </section>
-          ))}
-          <section>
-            <h2 className="text-lg font-bold">Questions</h2>
-            <p className="mt-2 text-neutral-700">
-              Write to{" "}
-              <a href={`mailto:${EMAIL}`} className="underline">
-                {EMAIL}
-              </a>
-              .
-            </p>
-          </section>
-        </div>
-      </main>
-
-      <footer className="bg-black py-8 text-neutral-300">
-        <div className="mx-auto max-w-3xl px-4 text-xs">
-          <p className="dp-wide mb-4 text-[2.5rem] uppercase leading-none text-gold lg:text-6xl">
-            Discipline
-          </p>
-          <p>Copyright ©2026 DP. All rights reserved.</p>
-          <p className="mt-2 flex flex-wrap gap-x-3">
-            <Link to="/terms" className="underline underline-offset-2 hover:text-white">
-              Terms of Service
-            </Link>
-            <Link to="/privacy" className="underline underline-offset-2 hover:text-white">
-              Privacy &amp; data
-            </Link>
-          </p>
-        </div>
-      </footer>
-    </div>
+    <LegalPage title="Privacy Policy" sections={SECTIONS}>
+      <section>
+        <h2 className="text-lg font-bold">Questions</h2>
+        <p className="mt-2 text-neutral-700">
+          Write to{" "}
+          <a href={`mailto:${EMAIL}`} className="underline">
+            {EMAIL}
+          </a>
+          .
+        </p>
+      </section>
+    </LegalPage>
   );
 }
