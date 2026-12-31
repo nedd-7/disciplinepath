@@ -11,9 +11,12 @@ import {
   atTime,
   formatDay,
   formatTime,
+  hasStarted,
+  isTooLate,
   useAnswerBooking,
   useBookings,
   useCoachHours,
+  useMarkLate,
   useSaveCoachHours,
   type Booking,
   type BookingAnswer,
@@ -232,6 +235,13 @@ const dayOf = (at: string | Date) => new Date(at).toDateString();
 /** Days with sessions carry a gold dot. A tap shows who is coming. */
 export function CoachCalendar({ userId }: { userId: string | undefined }) {
   const { bookings, confirmed, nameFor, busy, send } = useCoachSessions(userId);
+  const markLate = useMarkLate();
+  // "Late" appears when a session starts, without a refresh.
+  const [, tick] = React.useReducer((n: number) => n + 1, 0);
+  React.useEffect(() => {
+    const timer = setInterval(tick, 20_000);
+    return () => clearInterval(timer);
+  }, []);
   const [picked, setPicked] = React.useState<Date | undefined>();
   const [month, setMonth] = React.useState<Date | undefined>();
   const day = picked ?? (confirmed[0] ? new Date(confirmed[0].starts_at) : new Date());
@@ -277,18 +287,38 @@ export function CoachCalendar({ userId }: { userId: string | undefined }) {
                           <p className="truncate font-semibold">{nameFor(booking.client_id)}</p>
                           <Place location={booking.location} />
                         </div>
+                        {hasStarted(booking) && (
+                          <button
+                            type="button"
+                            className={cn(
+                              SOFT_BUTTON,
+                              "min-h-12 w-20 shrink-0",
+                              booking.is_late && "bg-orange-400 text-black hover:bg-orange-400",
+                            )}
+                            disabled={markLate.isPending}
+                            aria-pressed={booking.is_late}
+                            aria-label={`${nameFor(booking.client_id)} is late`}
+                            onClick={() =>
+                              markLate.mutate(
+                                { id: booking.id, isLate: !booking.is_late },
+                                { onError: (error) => toast.error(error.message) },
+                              )
+                            }
+                          >
+                            Late
+                          </button>
+                        )}
                         <button
                           type="button"
                           className={cn(SOFT_BUTTON, "min-h-12 w-24 shrink-0")}
                           disabled={busy}
                           aria-label={`Cancel ${nameFor(booking.client_id)}`}
                           onClick={() => {
-                            if (
-                              window.confirm(
-                                `Cancel this session with ${nameFor(booking.client_id)}?`,
-                              )
-                            )
-                              send(booking.id, "cancelled");
+                            const name = nameFor(booking.client_id);
+                            const question = isTooLate(booking)
+                              ? `${name} is more than 15 minutes late. Cancel it and count it as used?`
+                              : `Cancel this session with ${name}?`;
+                            if (window.confirm(question)) send(booking.id, "cancelled");
                           }}
                         >
                           Cancel

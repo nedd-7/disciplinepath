@@ -267,7 +267,7 @@ function RequestForm({
             : `${used} of ${limit} sessions used`}
         </p>
         <ul className="mt-5 space-y-1 text-center text-sm text-muted-foreground">
-          <li>Be on time. A late start still ends on time.</li>
+          <li>Be on time. Over 15 minutes late counts as used.</li>
           <li>Cancel at least 24 hours before, or it counts as used.</li>
           <li>Unused sessions don't move to next month.</li>
         </ul>
@@ -277,8 +277,16 @@ function RequestForm({
 }
 
 /** The answer of the coach, easy to see from far away. */
-function Answer({ status }: { status: string }) {
+function Answer({ status, late }: { status: string; late: boolean }) {
   const yes = status === "confirmed";
+  if (yes && late) {
+    return (
+      <p className="flex shrink-0 items-center gap-1.5 rounded-full bg-orange-400 px-4 py-2 font-semibold text-black">
+        <Clock className="size-4" aria-hidden />
+        Late
+      </p>
+    );
+  }
   const Icon = yes ? Check : status === "requested" ? Clock : X;
   return (
     <p
@@ -331,9 +339,16 @@ function MySessions({ query }: { query: ReturnType<typeof useBookings> }) {
                 <p className="text-lg font-semibold">
                   {formatDay(booking.starts_at)}, {formatTime(booking.starts_at)}
                 </p>
-                <Answer status={booking.status} />
+                <Answer status={booking.status} late={booking.is_late} />
               </div>
               <Place location={booking.location} />
+              {booking.late_cancel && (
+                <p className="text-muted-foreground">
+                  {booking.is_late
+                    ? "More than 15 minutes late. It counts as used."
+                    : "Cancelled too late. It counts as used."}
+                </p>
+              )}
               {booking.coach_reply && (
                 <p translate="no" className="mt-1 rounded-2xl bg-muted p-3">
                   {booking.coach_reply}

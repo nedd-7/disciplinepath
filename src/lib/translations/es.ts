@@ -198,8 +198,8 @@ export const words: Record<string, string> = {
   "Barbell bench press": "Press de banca con barra",
   "Barbell row": "Remo con barra",
   Basketball: "Baloncesto",
-  "Be on time. A late start still ends on time.":
-    "Llega a tiempo. Aunque empiece tarde, la sesión termina a su hora.",
+  "Be on time. Over 15 minutes late counts as used.":
+    "Llega a tiempo. Más de 15 minutos tarde cuenta como usada.",
   "Beef & potato hash": "Salteado de ternera y patata",
   "Beef & sweet potato": "Ternera con boniato",
   "Beef burrito": "Burrito de ternera",
@@ -280,6 +280,7 @@ export const words: Record<string, string> = {
   "Cancel {0}": "Cancelar {0}",
   Cancelled: "Cancelada",
   "Cancelled sessions": "Sesiones canceladas",
+  "Cancelled too late. It counts as used.": "Cancelada demasiado tarde. Cuenta como usada.",
   "Cancelled. {0}": "Cancelado. {0}",
   "Cappuccino, 1 cup": "Capuchino, 1 taza",
   "Caramel sauce, 1 tbsp": "Salsa de caramelo, 1 cda",
@@ -812,6 +813,7 @@ export const words: Record<string, string> = {
   "Last one {0}, {1}": "Última el {0}, {1}",
   "Last time: {0} lb": "La última vez: {0} lb",
   "Lat pulldown": "Jalón al pecho",
+  Late: "Tarde",
   Latte: "Café con leche",
   "Layer quinoa, turkey, tomatoes and cucumber.":
     "Pon la quinoa, el pavo, los tomates y el pepino.",
@@ -930,6 +932,7 @@ export const words: Record<string, string> = {
   Moderate: "Medio",
   Mon: "Lun",
   Monday: "Lunes",
+  "More than 15 minutes late. It counts as used.": "Más de 15 minutos tarde. Cuenta como usada.",
   Morning: "Mañana",
   "Morning, daily": "Por la mañana, a diario",
   "Move slowly and with control. Stop if it hurts.":
@@ -1142,8 +1145,8 @@ export const words: Record<string, string> = {
   "Plant protein": "Proteína vegetal",
   "Plant protein (pea, rice or soy)": "Proteína vegetal (guisante, arroz o soja)",
   "Play moving pictures": "Mover las imágenes",
-  "Please be on time. If you arrive late, the session still ends at its planned time.":
-    "Llega a tiempo, por favor. Si llegas tarde, la sesión termina igual a la hora prevista.",
+  "Please be on time. If you arrive late, the session still ends at its planned time. If you are more than 15 minutes late, your coach can cancel it and it counts as one of your sessions for the month.":
+    "Llega a tiempo, por favor. Si llegas tarde, la sesión termina igual a la hora prevista. Si llegas más de 15 minutos tarde, tu coach puede cancelarla y cuenta como una de tus sesiones del mes.",
   "Please check the values you entered.": "Revisa lo que escribiste.",
   "Please try again.": "Inténtalo otra vez.",
   "Popcorn, 3 cups": "Palomitas, 3 tazas",
@@ -1996,6 +1999,9 @@ export const words: Record<string, string> = {
   "{0} is allergic to: {1}. The app can't know every food, so check it yourself too.":
     "{0} tiene alergia a: {1}. La app no conoce todos los alimentos, así que compruébalo tú también.",
   "{0} is in": "{0} viene",
+  "{0} is late": "{0} llega tarde",
+  "{0} is more than 15 minutes late. Cancel it and count it as used?":
+    "{0} lleva más de 15 minutos de retraso. ¿Cancelar la sesión y contarla como usada?",
   "{0} is off your list.": "{0} ya no está en tu lista.",
   "{0} is your client now.": "{0} ya es tu cliente.",
   "{0} lb": "{0} lb",

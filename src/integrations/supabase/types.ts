@@ -644,6 +644,7 @@ export type Database = {
           created_at: string;
           ends_at: string;
           id: string;
+          is_late: boolean;
           late_cancel: boolean;
           location: string;
           notes: string;
@@ -658,6 +659,7 @@ export type Database = {
           created_at?: string;
           ends_at: string;
           id?: string;
+          is_late?: boolean;
           late_cancel?: boolean;
           location: string;
           notes?: string;
@@ -672,6 +674,7 @@ export type Database = {
           created_at?: string;
           ends_at?: string;
           id?: string;
+          is_late?: boolean;
           late_cancel?: boolean;
           location?: string;
           notes?: string;

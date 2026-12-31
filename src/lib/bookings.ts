@@ -47,6 +47,12 @@ const CANCEL_HOURS = 24;
 export const isLateToCancel = (b: Booking) =>
   b.status === "confirmed" && Date.parse(b.starts_at) - Date.now() < CANCEL_HOURS * 3_600_000;
 
+/** A client this late has missed the session: the coach can cancel it and it counts as used. */
+const MAX_LATE_MINUTES = 15;
+export const hasStarted = (b: Booking) => Date.parse(b.starts_at) <= Date.now();
+export const isTooLate = (b: Booking) =>
+  b.is_late && Date.now() - Date.parse(b.starts_at) >= MAX_LATE_MINUTES * 60_000;
+
 /** Sessions used in the same (UTC) month as `date`: requested, confirmed or cancelled too late. */
 export function sessionsInMonth(bookings: Booking[], date: Date): number {
   const month = date.toISOString().slice(0, 7);
@@ -199,6 +205,21 @@ export function useAnswerBooking(coachId: string | null | undefined) {
       if (error?.code === LIMIT_REACHED) throw new Error("That session already has two people.");
       if (error) throw new Error("That did not save. Please try again.");
       tellTheOther(input.id);
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["bookings"] }),
+  });
+}
+
+/** The coach marks a client as late, or takes it back. The client sees it. */
+export function useMarkLate() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: { id: string; isLate: boolean }) => {
+      const { error } = await supabase
+        .from("session_bookings")
+        .update({ is_late: input.isLate })
+        .eq("id", input.id);
+      if (error) throw new Error("That did not save. Please try again.");
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["bookings"] }),
   });
