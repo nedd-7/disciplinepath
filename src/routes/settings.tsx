@@ -1,4 +1,5 @@
 import * as React from "react";
+import { SUPPORT_EMAIL } from "@/lib/support";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ChevronRight } from "lucide-react";
@@ -62,6 +63,15 @@ function SettingsPage() {
               <span className="text-muted-foreground">Download or delete</span>
               <ChevronRight className="size-5 text-muted-foreground" aria-hidden />
             </Link>
+          </li>
+          <li className="border-b border-border">
+            <a href={`mailto:${SUPPORT_EMAIL}`} className={ROW}>
+              <span className="flex-1 font-bold">Help</span>
+              <span className="min-w-0 break-all text-right text-muted-foreground">
+                {SUPPORT_EMAIL}
+              </span>
+              <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+            </a>
           </li>
         </ul>
 

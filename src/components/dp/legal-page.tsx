@@ -1,19 +1,10 @@
-import * as React from "react";
 import { Link } from "@tanstack/react-router";
+import { SUPPORT_EMAIL } from "@/lib/support";
 
 export type LegalSection = { title: string; body: string[] };
 
 /** The terms and the privacy policy. Anyone can read them without an account. */
-export function LegalPage({
-  title,
-  sections,
-  children,
-}: {
-  title: string;
-  sections: LegalSection[];
-  /** Shown after the last section. */
-  children?: React.ReactNode;
-}) {
+export function LegalPage({ title, sections }: { title: string; sections: LegalSection[] }) {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <header className="bg-black">
@@ -44,7 +35,16 @@ export function LegalPage({
               ))}
             </section>
           ))}
-          {children}
+          <section>
+            <h2 className="text-lg font-bold">Questions</h2>
+            <p className="mt-2 text-neutral-700">
+              Write to{" "}
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="underline">
+                {SUPPORT_EMAIL}
+              </a>
+              .
+            </p>
+          </section>
         </div>
       </main>
 

@@ -686,6 +686,7 @@ export const words: Record<string, string> = {
   "Heavy squat": "Sentadilla pesada",
   Height: "Altura",
   "Height, feet": "Altura, pies",
+  Help: "Ayuda",
   "Helps prevent pulled hamstrings.": "Ayuda a evitar tirones en los isquios.",
   "Hi,": "Hola,",
   "Hi, {0}": "Hola, {0}",
@@ -1436,6 +1437,7 @@ export const words: Record<string, string> = {
   "Steak & potatoes plate": "Filete con patatas",
   "Steam beans 4–5 min; toss with remaining oil and crushed garlic.":
     "Cuece las judías al vapor 4 o 5 min; mezcla con el resto del aceite y ajo machacado.",
+  "Still stuck? Write to": "¿Sigues sin poder entrar? Escribe a",
   "Stir in the lentils and spinach until warm.":
     "Mezcla las lentejas y las espinacas hasta que estén calientes.",
   "Stir in the oil, diced cucumber and salt.": "Mezcla el aceite, el pepino en dados y la sal.",

@@ -10,6 +10,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useSocialLogins } from "@/lib/social-login";
+import { SUPPORT_EMAIL } from "@/lib/support";
 
 type Answer = { problem: string; steps: string[]; social?: boolean };
 
@@ -92,6 +93,12 @@ export function SignInHelp() {
         </ul>
         <p className="text-muted-foreground">
           Do you train with a coach already? They can check the email you joined with.
+        </p>
+        <p className="text-muted-foreground">
+          Still stuck? Write to{" "}
+          <a href={`mailto:${SUPPORT_EMAIL}`} className="underline underline-offset-4">
+            {SUPPORT_EMAIL}
+          </a>
         </p>
         <p className="text-muted-foreground">
           Are you a coach?{" "}

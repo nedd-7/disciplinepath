@@ -76,7 +76,6 @@ const SECTIONS: LegalSection[] = [
     title: "7. Changes to these terms",
     body: [
       "DP may update these terms from time to time. Continued use of the app after a change means you accept the updated terms.",
-      "Questions? Message your coach from inside the app.",
     ],
   },
 ];

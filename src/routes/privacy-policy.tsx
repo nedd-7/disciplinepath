@@ -21,8 +21,6 @@ export const Route = createFileRoute("/privacy-policy")({
   component: PrivacyPolicyPage,
 });
 
-const EMAIL = "disciplinepathapp@gmail.com";
-
 /** Anyone can read this without an account. Keep it true when the app changes. */
 const SECTIONS: LegalSection[] = [
   {
@@ -81,18 +79,5 @@ const SECTIONS: LegalSection[] = [
 ];
 
 function PrivacyPolicyPage() {
-  return (
-    <LegalPage title="Privacy Policy" sections={SECTIONS}>
-      <section>
-        <h2 className="text-lg font-bold">Questions</h2>
-        <p className="mt-2 text-neutral-700">
-          Write to{" "}
-          <a href={`mailto:${EMAIL}`} className="underline">
-            {EMAIL}
-          </a>
-          .
-        </p>
-      </section>
-    </LegalPage>
-  );
+  return <LegalPage title="Privacy Policy" sections={SECTIONS} />;
 }

@@ -18,6 +18,7 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { useDP } from "@/lib/dp-store";
 import { hasAccess } from "@/lib/dp-access";
 import { cn } from "@/lib/utils";
+import { SUPPORT_EMAIL } from "@/lib/support";
 import { DPMark, MotivationSplash } from "./motivation";
 import { DPErrorBoundary } from "./error-boundary";
 import { BackButton } from "./plain";
@@ -108,7 +109,7 @@ export function AppShell({
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-40 bg-black text-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4">
           <Link to={home} className="flex items-center gap-2">
             <span className="dp-wide text-2xl uppercase text-gold">Discipline</span>
             {isCoach && <span className="text-sm text-white">Coach</span>}
@@ -116,7 +117,7 @@ export function AppShell({
 
           <nav className="hidden items-center gap-1 lg:flex">{links()}</nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center sm:gap-2">
             <span translate="no" className="hidden text-xs text-neutral-300 lg:inline">
               {state.user?.name}
             </span>
@@ -183,6 +184,12 @@ export function AppShell({
             <Link to="/privacy-policy" className="underline underline-offset-2 hover:text-white">
               Privacy
             </Link>
+            <a
+              href={`mailto:${SUPPORT_EMAIL}`}
+              className="underline underline-offset-2 hover:text-white"
+            >
+              Help
+            </a>
             <a
               href="https://repdb.co"
               target="_blank"
