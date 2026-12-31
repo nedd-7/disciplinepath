@@ -28,7 +28,7 @@ import { targetsForDay } from "@/lib/fuel";
 import { allergiesOf, MEAL_SLOTS } from "@/lib/meal-plan";
 import { DAY_NAMES, DAYS } from "@/lib/training-week";
 import { useSaveClientPlan } from "@/lib/use-coach-plan";
-import { healthFlags } from "@/lib/health-flags";
+import { healthFlags, smokingFlag } from "@/lib/health-flags";
 
 /** Below this, a day of food is usually only right with a doctor involved. */
 const LOW_CALORIES = 1200;
@@ -150,10 +150,13 @@ export function PlanMeals({
 
       <HealthFlags
         className="mt-6"
-        flags={healthFlags(
-          onboarding,
-          meals.flatMap((meal) => meal.foods.map((food) => food.name)),
-        )}
+        flags={[
+          ...healthFlags(
+            onboarding,
+            meals.flatMap((meal) => meal.foods.map((food) => food.name)),
+          ),
+          ...smokingFlag(onboarding),
+        ]}
       />
 
       <PlanExtras

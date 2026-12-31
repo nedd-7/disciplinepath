@@ -29,6 +29,10 @@ export const withoutHealthLine = (notes: string) => notes.replace(LINE, "");
 const SUPPLEMENT =
   /creatine|whey|casein|protein$|protein \(|isolate|electrolyte|omega|fish oil|vitamin|magnesium|zinc|iron\b|calcium|collagen|probiotic|caffeine|pre-?workout|alanine|bcaa|potassium|melatonin|ashwagandha|supplement/i;
 
+/** Not wine vinegar, root beer, fruit cocktail or alcohol-free drinks. */
+const ALCOHOL =
+  /^(?!.*(?:non.?alcohol|alcohol.?free)).*(?:\bwine\b(?! vinegar)|(?<!root |ginger )\bbeer\b(?!.?batter)|(?<!fruit |shrimp |prawn )\bcocktail\b(?! sauce)|whiske?y|vodka|tequila|\brum\b|\bgin\b|champagne|liquor|\balcohol\b)/i;
+
 const WARFARIN = /warfarin|coumadin|jantoven|sintrom|acenocoumarol|previscan|fluindione/;
 const THINNER =
   /blood.?thin|anti.?coag|eliquis|apixaban|xarelto|rivaroxaban|pradaxa|dabigatran|savaysa|edoxaban|heparin|lovenox|enoxaparin|plavix|clopidogrel|brilinta|ticagrelor/;
@@ -46,6 +50,9 @@ const NEEDS_SPACE =
   /antibiotic|\b\w+floxacin\b|cipro\b|levaquin|\b\w+cycline\b|levothyrox|synthroid|thyroid|\b\w+dronate\b|fosamax|penicillamine|gabapentin/;
 const GRAPEFRUIT =
   /\b\w+statin\b|lipitor|zocor|cholesterol|nifedipine|felodipine|cyclosporine|tacrolimus|buspirone/;
+
+/** The health problems in the questions, or a medicine for them. */
+const AT_RISK = [WARFARIN, THINNER, KIDNEY, PRESSURE, DIABETES, PREGNANT];
 
 /** Who, what, and why. The first word that fits is enough. */
 const RULES: { who: RegExp[]; what: RegExp; why: string }[] = [
@@ -127,8 +134,29 @@ const RULES: { who: RegExp[]; what: RegExp; why: string }[] = [
   },
   {
     who: [PREGNANT],
-    what: /tuna|swordfish|sushi|sashimi|\bdeli\b|hot dog|salami|prosciutto|feta|brie|blue cheese|liver|wine|beer|cocktail|whisky|vodka/i,
+    what: /tuna|swordfish|sushi|sashimi|\bdeli\b|hot dog|salami|prosciutto|feta|brie|blue cheese|liver/i,
     why: "Some of this is not safe when pregnant.",
+  },
+  {
+    who: [PREGNANT],
+    what: ALCOHOL,
+    why: "Alcohol is not safe when pregnant. When nursing, ask a doctor.",
+  },
+  {
+    who: [
+      WARFARIN,
+      THINNER,
+      KIDNEY,
+      PRESSURE,
+      DIABETES,
+      KEEPS_POTASSIUM,
+      WATER_PILL,
+      HURTS_KIDNEYS,
+      NEEDS_SPACE,
+      GRAPEFRUIT,
+    ],
+    what: ALCOHOL,
+    why: "Alcohol can make a health problem worse or clash with medicine.",
   },
 ];
 
@@ -145,9 +173,8 @@ const FOREIGN: [RegExp, string][] = [
 
 export type HealthFlag = { why: string; names: string[] };
 
-/** What to ask a doctor about first, one line for each reason. */
-export function healthFlags(onboarding: Onboarding | null, names: readonly string[]): HealthFlag[] {
-  if (!onboarding) return [];
+/** Everything they told us about their health, in English and lower case. */
+function healthWords(onboarding: Onboarding): string {
   const said = [
     onboarding.medication,
     healthAsked(onboarding.otherConditions)
@@ -157,9 +184,25 @@ export function healthFlags(onboarding: Onboarding | null, names: readonly strin
   ]
     .join(" . ")
     .toLowerCase();
-  const about = [said, ...FOREIGN.filter(([word]) => word.test(said)).map(([, en]) => en)].join(
-    " . ",
-  );
+  return [said, ...FOREIGN.filter(([word]) => word.test(said)).map(([, en]) => en)].join(" . ");
+}
+
+/** For someone who smokes or vapes and has a health problem. */
+export function smokingFlag(onboarding: Onboarding | null): HealthFlag[] {
+  if (!onboarding || !/Nicotine: (Occasionally|Regularly)/.test(onboarding.otherConditions ?? "")) {
+    return [];
+  }
+  const about = healthWords(onboarding);
+  if (!AT_RISK.some((word) => word.test(about))) return [];
+  return [
+    { why: "It adds to the health risk. A doctor can help with quitting.", names: ["Smoking"] },
+  ];
+}
+
+/** What to ask a doctor about first, one line for each reason. */
+export function healthFlags(onboarding: Onboarding | null, names: readonly string[]): HealthFlag[] {
+  if (!onboarding) return [];
+  const about = healthWords(onboarding);
   return RULES.filter(({ who }) => who.some((word) => word.test(about)))
     .map(({ what, why }) => ({ why, names: [...new Set(names.filter((n) => what.test(n)))] }))
     .filter((flag) => flag.names.length > 0);

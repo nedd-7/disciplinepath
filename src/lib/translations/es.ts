@@ -133,6 +133,10 @@ export const words: Record<string, string> = {
   "After your free week": "Después de tu semana gratis",
   "After {0}": "Después del {0}",
   Age: "Edad",
+  "Alcohol can make a health problem worse or clash with medicine.":
+    "El alcohol puede empeorar un problema de salud o chocar con un medicamento.",
+  "Alcohol is not safe when pregnant. When nursing, ask a doctor.":
+    "El alcohol no es seguro en el embarazo. Si das el pecho, pregunta a un médico.",
   "All answered": "Todo respondido",
   "All done": "Todo listo",
   "All of these fit your day. Your pick stays for this day every week.":
@@ -757,6 +761,8 @@ export const words: Record<string, string> = {
   "Invalid login credentials": "Correo o contraseña incorrectos.",
   Iron: "Hierro",
   "Is this right? Tap one to change it.": "¿Es correcto? Toca uno para cambiarlo.",
+  "It adds to the health risk. A doctor can help with quitting.":
+    "Aumenta el riesgo para la salud. Un médico puede ayudar a dejarlo.",
   "It could not be copied.": "No se pudo copiar.",
   "It could not load. Check your internet and refresh.":
     "No se pudo cargar. Revisa tu internet y actualiza.",
@@ -1373,6 +1379,7 @@ export const words: Record<string, string> = {
   "Smoke or vape": "Fumas o vapeas",
   "Smoked paprika": "Pimentón ahumado",
   "Smoked salmon 100g": "Salmón ahumado 100g",
+  Smoking: "Tabaco",
   Snack: "Merienda",
   "Snacks & drinks": "Snacks y bebidas",
   "Snap your hips. Your arms only guide the weight.":

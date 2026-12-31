@@ -17,7 +17,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import type { Allergies } from "@/lib/allergies";
-import { healthFlags } from "@/lib/health-flags";
+import { healthFlags, smokingFlag } from "@/lib/health-flags";
 import { extrasFor, mealsOnDay, type CoachExtra } from "@/lib/coach-plan";
 import { useCoachingAccess, usePlanAccess } from "@/lib/coaching";
 import { todayKey, uid, useDP } from "@/lib/dp-store";
@@ -200,10 +200,13 @@ function Meals({
       <AllergyNote allergies={allergies} hasMeals={meals.length > 0} />
       <HealthFlags
         className="mt-3"
-        flags={healthFlags(onboarding, [
-          ...meals.flatMap((meal) => meal.items.map((item) => item.name)),
-          ...(isToday ? eaten.map((entry) => entry.name) : []),
-        ])}
+        flags={[
+          ...healthFlags(onboarding, [
+            ...meals.flatMap((meal) => meal.items.map((item) => item.name)),
+            ...(isToday ? eaten.map((entry) => entry.name) : []),
+          ]),
+          ...smokingFlag(onboarding),
+        ]}
       />
 
       <ul className="mt-3">
