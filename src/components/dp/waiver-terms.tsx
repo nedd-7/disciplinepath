@@ -36,8 +36,7 @@ export function WaiverText({ className }: { className?: string }) {
       <Section title="Your part and ours">
         You take responsibility for how you apply DP guidance. Nothing in this document limits any
         right you have that cannot be limited under the law that applies to you, and DP does not
-        exclude liability for gross negligence or wilful misconduct. Local law may vary — review
-        this document with your own legal adviser before relying on it commercially.
+        exclude liability for gross negligence or wilful misconduct.
       </Section>
       <Section title="Your information">
         Your health history, check-in weights, ratings and progress photos are used solely to coach
