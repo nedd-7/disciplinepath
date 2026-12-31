@@ -4,11 +4,13 @@ import { Check, ChevronDown, Dumbbell } from "lucide-react";
 import { AppShell, LoadingScreen, useDPGate } from "@/components/dp/app-shell";
 import { Folder } from "@/components/dp/folder";
 import { CouldNotLoad, PhotoCard } from "@/components/dp/home-parts";
+import { SlowsYouDown } from "@/components/dp/health-flags";
 import { LiftList } from "@/components/dp/lift-list";
 import { MovePicture, MoveThumb } from "@/components/dp/move-picture";
 import { Choice, MAIN_BUTTON } from "@/components/dp/plain";
 import { FIRST_PHOTO, photosForWeek } from "@/components/dp/sport-photos";
 import { useDP } from "@/lib/dp-store";
+import { smokes } from "@/lib/health-flags";
 import { hasPicture } from "@/lib/exercise-pictures";
 import { showExercises, type ShownExercise } from "@/lib/exercise-guide";
 import { useLifts } from "@/lib/lifts";
@@ -113,6 +115,7 @@ function WorkoutsPage() {
           <p className="mt-4 text-muted-foreground">
             {byCoach ? "Changed by your coach for you." : session.block}
           </p>
+          {smokes(c.onboarding) && <SlowsYouDown habit="smoking" />}
           <Link
             to="/session"
             search={{ day: session.day }}

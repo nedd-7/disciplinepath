@@ -32,3 +32,15 @@ export function HealthFlags({ flags, className }: { flags: HealthFlag[]; classNa
     </section>
   );
 }
+
+/** For everyone who smokes or logs a drink, with or without a health problem. */
+export function SlowsYouDown({ habit }: { habit: "smoking" | "drinking" }) {
+  return (
+    <div className="mt-3 rounded-2xl bg-black p-4 text-white">
+      <p className="font-semibold text-gold">
+        {habit === "smoking" ? "Smoking slows your results." : "Alcohol slows your results."}
+      </p>
+      <p className="mt-1 text-sm">It's like pouring water on sand.</p>
+    </div>
+  );
+}

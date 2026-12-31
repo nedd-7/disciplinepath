@@ -187,11 +187,14 @@ function healthWords(onboarding: Onboarding): string {
   return [said, ...FOREIGN.filter(([word]) => word.test(said)).map(([, en]) => en)].join(" . ");
 }
 
+/** Said so in the health questions. People who quit do not count. */
+export const smokes = (onboarding: Onboarding | null) =>
+  /Nicotine: (Occasionally|Regularly)/.test(onboarding?.otherConditions ?? "");
+export const isAlcohol = (name: string) => ALCOHOL.test(name);
+
 /** For someone who smokes or vapes and has a health problem. */
 export function smokingFlag(onboarding: Onboarding | null): HealthFlag[] {
-  if (!onboarding || !/Nicotine: (Occasionally|Regularly)/.test(onboarding.otherConditions ?? "")) {
-    return [];
-  }
+  if (!onboarding || !smokes(onboarding)) return [];
   const about = healthWords(onboarding);
   if (!AT_RISK.some((word) => word.test(about))) return [];
   return [

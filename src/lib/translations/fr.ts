@@ -138,6 +138,7 @@ export const words: Record<string, string> = {
     "L'alcool peut aggraver un problème de santé ou mal réagir avec un médicament.",
   "Alcohol is not safe when pregnant. When nursing, ask a doctor.":
     "L'alcool est à éviter pendant la grossesse. Si tu allaites, demande à un médecin.",
+  "Alcohol slows your results.": "L'alcool ralentit tes résultats.",
   "All answered": "Tout a une réponse",
   "All done": "Tout est fait",
   "All of these fit your day. Your pick stays for this day every week.":
@@ -786,6 +787,7 @@ export const words: Record<string, string> = {
   "It was not removed. Please try again.": "Ce n'est pas supprimé. Réessaie.",
   "It was not saved. Please try again.": "Ce n'est pas enregistré. Réessaie.",
   "It was not sent. Please try again.": "Ce n'est pas parti. Réessaie.",
+  "It's like pouring water on sand.": "C'est comme verser de l'eau sur du sable.",
   "Jam, 1 tbsp": "Confiture, 1 c. à soupe",
   "Joint pain": "Douleur articulaire",
   Joints: "Articulations",
@@ -1392,6 +1394,7 @@ export const words: Record<string, string> = {
   "Smoked paprika": "Paprika fumé",
   "Smoked salmon 100g": "Saumon fumé 100g",
   Smoking: "Tabac",
+  "Smoking slows your results.": "Fumer ralentit tes résultats.",
   Snack: "Collation",
   "Snacks & drinks": "Snacks et boissons",
   "Snap your hips. Your arms only guide the weight.":

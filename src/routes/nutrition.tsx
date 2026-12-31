@@ -8,7 +8,7 @@ import { AddFood } from "@/components/dp/food-log";
 import { FoodSupplements } from "@/components/dp/food-supplements";
 import { CouldNotLoad } from "@/components/dp/home-parts";
 import { Choice, MAIN_BUTTON, SOFT_BUTTON } from "@/components/dp/plain";
-import { HealthFlags } from "@/components/dp/health-flags";
+import { HealthFlags, SlowsYouDown } from "@/components/dp/health-flags";
 import {
   Dialog,
   DialogContent,
@@ -17,7 +17,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import type { Allergies } from "@/lib/allergies";
-import { healthFlags, smokingFlag } from "@/lib/health-flags";
+import { healthFlags, isAlcohol, smokingFlag } from "@/lib/health-flags";
 import { extrasFor, mealsOnDay, type CoachExtra } from "@/lib/coach-plan";
 import { useCoachingAccess, usePlanAccess } from "@/lib/coaching";
 import { todayKey, uid, useDP } from "@/lib/dp-store";
@@ -208,6 +208,7 @@ function Meals({
           ...smokingFlag(onboarding),
         ]}
       />
+      {isToday && eaten.some((entry) => isAlcohol(entry.name)) && <SlowsYouDown habit="drinking" />}
 
       <ul className="mt-3">
         {planned.map(({ meal, entry }, i) => (
