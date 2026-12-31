@@ -125,6 +125,7 @@ export const words: Record<string, string> = {
   "Add vegetables, grated ginger and garlic; stir-fry 3–4 min.":
     "Ajoute légumes, gingembre râpé et ail ; fais sauter 3 à 4 min.",
   "Adds 4 in-person sessions a month": "Ajoute 4 séances en personne par mois",
+  "Adds 8 in-person sessions a month": "Ajoute 8 séances en personne par mois",
   "Adds check-ins and messages with your coach": "Ajoute les bilans et les messages avec ton coach",
   "Adds training in person": "Ajoute l'entraînement en personne",
   Advanced: "Avancé",
@@ -199,6 +200,8 @@ export const words: Record<string, string> = {
   "Barbell bench press": "Développé couché barre",
   "Barbell row": "Rowing barre",
   Basketball: "Basket",
+  "Be on time. A late start still ends on time.":
+    "Sois à l'heure. Même commencée en retard, la séance finit à l'heure.",
   "Beef & potato hash": "Poêlée bœuf et pommes de terre",
   "Beef & sweet potato": "Bœuf et patate douce",
   "Beef burrito": "Burrito au bœuf",
@@ -273,6 +276,8 @@ export const words: Record<string, string> = {
   Calories: "Calories",
   "Can't get in?": "Impossible d'entrer ?",
   Cancel: "Annuler",
+  "Cancel at least 24 hours before, or it counts as used.":
+    "Annule au moins 24 heures avant, sinon elle compte comme utilisée.",
   "Cancel this session with {0}?": "Annuler cette séance avec {0} ?",
   "Cancel this session?": "Annuler cette séance ?",
   "Cancel {0}": "Annuler {0}",
@@ -622,6 +627,7 @@ export const words: Record<string, string> = {
   "Fry the vegetables in the oil for 4 min.": "Fais revenir les légumes dans l'huile 4 min.",
   Full: "Complet",
   "Full Access": "Accès complet",
+  "Full Access Plus": "Accès complet Plus",
   "Full body": "Corps entier",
   "Full body — Foundations": "Corps entier — Bases",
   "Full body — Foundations B": "Corps entier — Bases B",
@@ -766,6 +772,8 @@ export const words: Record<string, string> = {
   "It could not load. Refresh to try again.": "Impossible de charger. Actualise pour réessayer.",
   "It could not open. You may not have a card plan yet.":
     "Impossible d'ouvrir. Tu n'as peut-être pas encore de formule par carte.",
+  "It starts in less than 24 hours, so it still counts as one of your sessions. Cancel it?":
+    "Elle commence dans moins de 24 heures, donc elle compte quand même dans tes séances. L'annuler ?",
   "It stays open until {0}.": "Elle reste ouverte jusqu'au {0}.",
   "It was not cancelled. Please try again.": "Elle n'est pas annulée. Réessaie.",
   "It was not removed. Please try again.": "Ce n'est pas supprimé. Réessaie.",
@@ -1143,6 +1151,8 @@ export const words: Record<string, string> = {
   "Plant protein": "Protéine végétale",
   "Plant protein (pea, rice or soy)": "Protéine végétale (pois, riz ou soja)",
   "Play moving pictures": "Lancer les images",
+  "Please be on time. If you arrive late, the session still ends at its planned time.":
+    "Merci d'être à l'heure. Si tu arrives en retard, la séance finit quand même à l'heure prévue.",
   "Please check the values you entered.": "Vérifie ce que tu as écrit.",
   "Please try again.": "Réessaie.",
   "Popcorn, 3 cups": "Pop-corn, 3 tasses",
@@ -1572,6 +1582,8 @@ export const words: Record<string, string> = {
   "Tilapia 150g": "Tilapia 150g",
   Time: "Heure",
   "Tired or run down": "Fatigue",
+  "To cancel a confirmed in-person session, do it in the app at least 24 hours before it starts. If you cancel later or do not come, it counts as one of your sessions for the month. If your coach cancels, it does not count.":
+    "Pour annuler une séance en personne confirmée, fais-le dans l'application au moins 24 heures avant son début. Si tu annules plus tard ou si tu ne viens pas, elle compte dans tes séances du mois. Si ton coach annule, elle ne compte pas.",
   "Toast the bread and spread the avocado.": "Grille le pain et étale l'avocat.",
   "Toast the bread.": "Grille le pain.",
   "Toast, 1 slice": "Pain grillé, 1 tranche",
@@ -1640,6 +1652,12 @@ export const words: Record<string, string> = {
   "Unsupported file": "Fichier non accepté",
   "Until then everything works, and your card is not charged again.":
     "D'ici là, tout marche et ta carte n'est plus débitée.",
+  "Unused in-person sessions end with the calendar month and do not move to the next one.":
+    "Les séances en personne non utilisées se terminent avec le mois civil et ne passent pas au suivant.",
+  "Unused sessions don't move to next month.":
+    "Les séances non utilisées ne passent pas au mois suivant.",
+  "Unused sessions don't move to next month. Cancel a session at least 24 hours before, or it counts as used.":
+    "Les séances non utilisées ne passent pas au mois suivant. Annule une séance au moins 24 heures avant, sinon elle compte comme utilisée.",
   Upper: "Haut du corps",
   "Upper — Hypertrophy": "Haut du corps — Muscle",
   "Upper — Hypertrophy volume": "Haut du corps — Volume",

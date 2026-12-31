@@ -2,7 +2,7 @@ import { Choice } from "@/components/dp/plain";
 import { PLANS } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
-/** The four monthly plans. */
+/** The monthly plans. */
 export function PlanPicker({
   amount,
   onPick,

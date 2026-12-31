@@ -231,6 +231,12 @@ function SubscribePage() {
             ? " Coaching and in-person sessions open after the free week."
             : " Coaching opens after the free week.")}
       </p>
+      {amount >= BOOKING_MIN && (
+        <p className="mt-3 text-neutral-600">
+          Unused sessions don't move to next month. Cancel a session at least 24 hours before, or it
+          counts as used.
+        </p>
+      )}
       <Bottom>
         <button
           type="button"

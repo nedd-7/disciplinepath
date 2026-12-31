@@ -50,6 +50,9 @@ const SECTIONS: { title: string; body: string[] }[] = [
     body: [
       "Your first plan starts with a 7-day free week. You add a card to start it and pay nothing that day. When the free week ends, your card is charged the monthly price of the plan you picked, and again every month until you cancel. One free week per person.",
       "Coaching and in-person sessions open when the free week ends and your plan is paid.",
+      "Unused in-person sessions end with the calendar month and do not move to the next one.",
+      "To cancel a confirmed in-person session, do it in the app at least 24 hours before it starts. If you cancel later or do not come, it counts as one of your sessions for the month. If your coach cancels, it does not count.",
+      "Please be on time. If you arrive late, the session still ends at its planned time.",
       "You can cancel any time under Billing in Settings. Cancel before the free week ends and you pay nothing. Cancel later and your plan stays open until the end of the month you paid for.",
       "If you move to a bigger plan, you pay the difference for the rest of the month right away. If you move to a smaller one, the difference comes off your next bill.",
       "Payments are not refunded except where the law requires it.",

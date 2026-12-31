@@ -4,6 +4,7 @@ export const PLANS = [
   { amount: 30, name: "Workouts + Nutrition", body: "Training and food" },
   { amount: 45, name: "Coaching", body: "Adds check-ins and messages with your coach" },
   { amount: 179, name: "Full Access", body: "Adds 4 in-person sessions a month" },
+  { amount: 299, name: "Full Access Plus", body: "Adds 8 in-person sessions a month" },
 ] as const;
 
 export const PLAN_AMOUNTS = PLANS.map((plan) => plan.amount);
@@ -23,5 +24,5 @@ export const COACHING_MIN = 45;
 /** In-person sessions. The database enforces it too (has_booking). */
 export const BOOKING_MIN = 179;
 
-/** In-person sessions included each month. The database enforces it too. */
-export const SESSIONS_PER_MONTH = 4;
+/** In-person sessions included each month. The database enforces it too (enforce_booking_limit). */
+export const sessionsPerMonth = (amount: number) => (amount >= 299 ? 8 : 4);

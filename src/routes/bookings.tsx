@@ -25,6 +25,7 @@ import {
   downloadCalendarFile,
   formatDay,
   formatTime,
+  isLateToCancel,
   isOpen,
   PLACES,
   sessionsInMonth,
@@ -37,7 +38,8 @@ import {
 } from "@/lib/bookings";
 import { usePlanAccess } from "@/lib/coaching";
 import { useDP } from "@/lib/dp-store";
-import { BOOKING_MIN, SESSIONS_PER_MONTH } from "@/lib/plans";
+import { useBilling } from "@/hooks/use-billing";
+import { BOOKING_MIN, sessionsPerMonth } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/bookings")({
@@ -77,6 +79,7 @@ function BookingsPage() {
 
 function ClientBookings({ userId }: { userId: string | undefined }) {
   const access = usePlanAccess(BOOKING_MIN);
+  const plan = useBilling().data?.access ?? 0;
   const bookings = useBookings(userId);
 
   return (
@@ -89,7 +92,11 @@ function ClientBookings({ userId }: { userId: string | undefined }) {
           Your plan could not be checked. Refresh the page to try again.
         </p>
       ) : access.data ? (
-        <RequestForm userId={userId!} bookings={bookings.data ?? []} />
+        <RequestForm
+          userId={userId!}
+          bookings={bookings.data ?? []}
+          limit={sessionsPerMonth(plan)}
+        />
       ) : (
         <CoachingLocked feature="In-person sessions" from={BOOKING_MIN}>
           <SampleRows rows={["Saturday, 10 AM", "City Gym", "Confirmed", "Add to calendar"]} />
@@ -102,7 +109,15 @@ function ClientBookings({ userId }: { userId: string | undefined }) {
 /** The new sessions appear above "Sent", which would push it off a phone screen. */
 const bringIntoView = (element: HTMLElement | null) => element?.scrollIntoView({ block: "center" });
 
-function RequestForm({ userId, bookings }: { userId: string; bookings: Booking[] }) {
+function RequestForm({
+  userId,
+  bookings,
+  limit,
+}: {
+  userId: string;
+  bookings: Booking[];
+  limit: number;
+}) {
   const request = useRequestBooking(userId);
   const fullSessions = useFullSessions(userId);
   const hours = useCoachHours(userId);
@@ -128,7 +143,7 @@ function RequestForm({ userId, bookings }: { userId: string; bookings: Booking[]
     days.length === 0
       ? 0
       : months.filter((m) => m.toISOString().slice(0, 7) === at.toISOString().slice(0, 7)).length;
-  const full = months.some((at) => sessionsInMonth(bookings, at) + picked(at) > SESSIONS_PER_MONTH);
+  const full = months.some((at) => sessionsInMonth(bookings, at) + picked(at) > limit);
   const used = sessionsInMonth(bookings, months[0]!);
   const takenAt = (option: string) => days.filter((day) => isTaken(atTime(day, option)));
 
@@ -151,7 +166,7 @@ function RequestForm({ userId, bookings }: { userId: string; bookings: Booking[]
     }
     const location = `${place}: ${address.trim()}`;
     request.mutate(
-      { startsAt, location },
+      { startsAt, location, limit },
       {
         onSuccess: () => {
           setSent({ at: startsAt, location });
@@ -248,9 +263,14 @@ function RequestForm({ userId, bookings }: { userId: string; bookings: Booking[]
         </button>
         <p className="mt-3 text-center text-sm text-muted-foreground" aria-live="polite">
           {full
-            ? `That is more than your ${SESSIONS_PER_MONTH} sessions for the month.`
-            : `${used} of ${SESSIONS_PER_MONTH} sessions used`}
+            ? `That is more than your ${limit} sessions for the month.`
+            : `${used} of ${limit} sessions used`}
         </p>
+        <ul className="mt-5 space-y-1 text-center text-sm text-muted-foreground">
+          <li>Be on time. A late start still ends on time.</li>
+          <li>Cancel at least 24 hours before, or it counts as used.</li>
+          <li>Unused sessions don't move to next month.</li>
+        </ul>
       </div>
     </form>
   );
@@ -335,7 +355,10 @@ function MySessions({ query }: { query: ReturnType<typeof useBookings> }) {
                     className={cn(SOFT_BUTTON, "min-h-12")}
                     disabled={cancel.isPending}
                     onClick={() => {
-                      if (!window.confirm("Cancel this session?")) return;
+                      const question = isLateToCancel(booking)
+                        ? "It starts in less than 24 hours, so it still counts as one of your sessions. Cancel it?"
+                        : "Cancel this session?";
+                      if (!window.confirm(question)) return;
                       cancel.mutate(booking.id, {
                         onSuccess: () => toast.success("Session cancelled."),
                         onError: () => toast.error("It was not cancelled. Please try again."),

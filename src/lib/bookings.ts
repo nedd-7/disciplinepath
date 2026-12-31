@@ -3,7 +3,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api/client";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
-import { SESSIONS_PER_MONTH } from "@/lib/plans";
 import { dateLocale } from "@/lib/i18n";
 
 export type Booking = Database["public"]["Tables"]["session_bookings"]["Row"];
@@ -43,11 +42,17 @@ export const formatTime = (at: string | Date) =>
 
 export const isOpen = (b: Booking) => b.status === "requested" || b.status === "confirmed";
 
-/** Requested and confirmed sessions in the same (UTC) month as `date`. */
+/** Cancelling a confirmed session later than this still uses it up. The database decides. */
+const CANCEL_HOURS = 24;
+export const isLateToCancel = (b: Booking) =>
+  b.status === "confirmed" && Date.parse(b.starts_at) - Date.now() < CANCEL_HOURS * 3_600_000;
+
+/** Sessions used in the same (UTC) month as `date`: requested, confirmed or cancelled too late. */
 export function sessionsInMonth(bookings: Booking[], date: Date): number {
   const month = date.toISOString().slice(0, 7);
   return bookings.filter(
-    (b) => isOpen(b) && new Date(b.starts_at).toISOString().slice(0, 7) === month,
+    (b) =>
+      (isOpen(b) || b.late_cancel) && new Date(b.starts_at).toISOString().slice(0, 7) === month,
   ).length;
 }
 
@@ -135,7 +140,7 @@ export function useRequestBooking(userId: string | null | undefined) {
   const queryClient = useQueryClient();
   return useMutation({
     /** All of them or none, so nobody ends up with half of what they asked for. */
-    mutationFn: async (input: { startsAt: Date[]; location: string }) => {
+    mutationFn: async (input: { startsAt: Date[]; location: string; limit: number }) => {
       if (!userId) throw new Error("Sign in to book a session.");
       const { data, error } = await supabase
         .from("session_bookings")
@@ -150,7 +155,7 @@ export function useRequestBooking(userId: string | null | undefined) {
         .select("id");
       if (error?.code === ALREADY_ASKED) throw new Error("You already asked for that time.");
       if (error?.code === LIMIT_REACHED) {
-        throw new Error(`You have used your ${SESSIONS_PER_MONTH} sessions for that month.`);
+        throw new Error(`You have used your ${input.limit} sessions for that month.`);
       }
       if (error) throw new Error("Your request was not sent. Please try again.");
       // One message to the coach, however many days it is.
