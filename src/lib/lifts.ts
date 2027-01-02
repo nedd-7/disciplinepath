@@ -7,7 +7,7 @@ import { kgToLb, lbToKg } from "./units";
 export type Lift = { exercise: string; first: number; best: number; last: number };
 
 const NO_WEIGHT =
-  /plank|push-?\s?up|pull-?\s?up|chin-?\s?up|\bdips?\b|nordic|dead bug|bird dog|knee raise|leg raise|sit-?\s?up|crunch|mobility|stretch|\bbike|cycl|\brun|walk|sprint|rower|\bjump|bound|skip|burpee|bodyweight|cardio|zone 2|neck|swim|yoga|foam/i;
+  /plank|push-?\s?up|pull-?\s?up|chin-?\s?up|\bdips?\b|nordic|dead bug|bird dog|knee raise|leg raise|sit-?\s?up|crunch|mobility|stretch|\bbike|cycl|\brun|walk|sprint|rower|\bjump|bound|skip|burpee|bodyweight|cardio|zone 2|neck|swim|kick with a board|catch-up|backstroke|boxing|heavy bag|shuffle|defensive slide|skater|balance|crawl|court line|cones|\bjog|\bride\b|hollow|flutter|superman|climber|bridge|yoga|foam/i;
 
 /** Whether it makes sense to ask for a weight. */
 export const usesWeight = (exercise: string) =>

@@ -16,6 +16,9 @@ export const SPORTS = [
   "Soccer",
   "Swimming",
   "Running",
+  "Boxing",
+  "Cycling",
+  "Volleyball",
 ] as const;
 
 /** Labels people see, with the goal the workout builder uses. */

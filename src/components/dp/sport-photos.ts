@@ -1,4 +1,5 @@
 import basketball from "@/assets/opening/basketball.jpg";
+import cycling from "@/assets/opening/cycling.jpg";
 import football from "@/assets/opening/football.jpg";
 import running from "@/assets/opening/running.jpg";
 import soccer from "@/assets/opening/soccer.jpg";
@@ -12,13 +13,15 @@ import row from "@/assets/workouts/row.jpg";
 import squat from "@/assets/workouts/squat.jpg";
 import type { SPORTS } from "@/lib/join-choice";
 
-export const SPORT_PHOTOS: Record<(typeof SPORTS)[number], string> = {
+/** A sport without a photo gets one of our drawings. */
+export const SPORT_PHOTOS: Partial<Record<(typeof SPORTS)[number], string>> = {
   Tennis: tennis,
   Football: football,
   Basketball: basketball,
   Soccer: soccer,
   Swimming: swimming,
   Running: running,
+  Cycling: cycling,
 };
 
 const bySport = (sport: string | undefined) =>
@@ -30,7 +33,7 @@ const WORKOUT_PHOTOS: [RegExp, string[]][] = [
   [/push|upper/i, [bench, row]],
   [/pull/i, [row]],
   [/core|mobility/i, [plank]],
-  [/conditioning|circuit|power|speed/i, [carry, hinge]],
+  [/conditioning|circuit|power|speed|jump|quick|fitness|strength/i, [carry, hinge]],
   [/./, [row, hinge]],
 ];
 const ALL = [squat, row, carry, hinge, bench, plank];
@@ -39,7 +42,9 @@ const ALL = [squat, row, carry, hinge, bench, plank];
 export function photosForWeek(titles: string[], sport: string | undefined): string[] {
   const used = new Set<string>();
   return titles.map((title) => {
-    const own = /sport/i.test(title) ? bySport(sport) : undefined;
+    const ownSport = /sport|pool|\brun\b|ride|court|field|match|footwork/i.test(title);
+    const mine = ownSport ? bySport(sport) : undefined;
+    const own = mine && !used.has(mine) ? mine : undefined;
     const fitting = WORKOUT_PHOTOS.find(([words]) => words.test(title))?.[1] ?? [];
     const photo = own ?? [...fitting, ...ALL].find((p) => !used.has(p)) ?? squat;
     used.add(photo);

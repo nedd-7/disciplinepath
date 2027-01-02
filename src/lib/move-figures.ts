@@ -53,7 +53,134 @@ const sideways = (hip: Point, foot: Limb, foot2: Limb): Pose => ({
   foot2,
 });
 
+/** Where a hand goes in one swimming stroke: reach, pull under the body, and over the water. */
+const STROKE: Point[] = [
+  [158, 72],
+  [142, 97],
+  [114, 101],
+  [94, 82],
+  [104, 52],
+  [136, 46],
+];
+const WATER: Fixed = { line: [10, 62, 190, 62], width: 2 };
+const KICK_UP = { a: -94, b: -84 };
+const KICK_DOWN = { a: -82, b: -98 };
+
+const swim = (hands: Point[], kick: boolean, toe: number): Move => ({
+  round: true,
+  around: [WATER],
+  poses: hands.map((hand, i) => ({
+    hip: [92, 72],
+    lean: 90,
+    hand,
+    hand2: hands[(i + 3) % hands.length]!,
+    foot: kick && i % 2 ? KICK_UP : KICK_DOWN,
+    foot2: kick && i % 2 === 0 ? KICK_UP : KICK_DOWN,
+    toe,
+  })),
+});
+
+const GUARD: Point = [112, 47];
+const PUNCH: Point = [130, 50];
+const fight = (hand: Point, hand2: Point, lean = 6): Pose => ({
+  hip: [94, 84],
+  lean,
+  hand,
+  hand2,
+  foot: [112, 129],
+  foot2: [76, 129],
+});
+const PUNCHES: Move = {
+  poses: [fight(PUNCH, GUARD), fight(GUARD, GUARD), fight(GUARD, PUNCH, 10)],
+  load: { kind: "pad", at: "hands" },
+};
+
 const MOVES: [RegExp, Move][] = [
+  [
+    /kick with a board/i,
+    {
+      round: true,
+      around: [WATER, { box: [146, 60, 32, 6] }],
+      poses: [0, 1].map((i) => ({
+        hip: [92, 72],
+        lean: 90,
+        hand: [156, 70],
+        foot: i ? { a: -102, b: -84 } : { a: -74, b: -100 },
+        foot2: i ? { a: -74, b: -100 } : { a: -102, b: -84 },
+        toe: 180,
+      })),
+    },
+  ],
+  [/backstroke/i, swim([...STROKE].reverse(), true, 230)],
+  [/pull buoy/i, { ...swim(STROKE, false, 180), load: { kind: "ball", at: "hip", off: [-20, 0] } }],
+  [
+    /catch-up/i,
+    {
+      round: true,
+      around: [WATER],
+      poses: STROKE.map((hand, i) => ({
+        hip: [92, 72],
+        lean: 90,
+        hand,
+        hand2: [158, 72],
+        foot: i % 2 ? KICK_UP : KICK_DOWN,
+        foot2: i % 2 ? KICK_DOWN : KICK_UP,
+        toe: 180,
+      })),
+    },
+  ],
+  [/swim/i, swim(STROKE, true, 180)],
+  [
+    /heavy bag/i,
+    {
+      ...PUNCHES,
+      around: [{ line: [151, 6, 151, 26], width: 3 }, { box: [138, 26, 26, 76] }],
+    },
+  ],
+  [
+    /boxing footwork/i,
+    {
+      poses: [
+        { hip: [70, 84], lean: 6, hand: [88, 47], foot: [88, 129], foot2: [52, 129] },
+        { hip: [84, 82], lean: 6, hand: [102, 45], foot: [112, 126], foot2: [60, 129] },
+        { hip: [106, 84], lean: 6, hand: [124, 47], foot: [124, 129], foot2: [88, 129] },
+      ],
+      load: { kind: "pad", at: "hands" },
+    },
+  ],
+  [/boxing/i, PUNCHES],
+  [
+    /volleyball/i,
+    {
+      poses: [
+        {
+          hip: [84, 82],
+          lean: 4,
+          hand: [102, 18],
+          hand2: { a: 60, b: 110 },
+          foot: { a: 0, b: -60 },
+          foot2: { a: -18, b: -80 },
+          toe: 60,
+        },
+      ],
+      load: { kind: "ball", at: "hand", off: [9, -7] },
+      around: [
+        { line: [150, 40, 150, 133], width: 5 },
+        { line: [143, 40, 157, 40], width: 3 },
+      ],
+    },
+  ],
+  [
+    /shuffle|defensive slide/i,
+    {
+      front: true,
+      poses: [
+        { hip: [62, 94], hand: { a: 60, b: 120 }, foot: [90, 129], foot2: [34, 129] },
+        { hip: [100, 90], hand: { a: 60, b: 120 }, foot: [114, 129], foot2: [86, 129] },
+        { hip: [138, 94], hand: { a: 60, b: 120 }, foot: [166, 129], foot2: [110, 129] },
+      ],
+    },
+  ],
   [
     /chop|woodchop/i,
     {

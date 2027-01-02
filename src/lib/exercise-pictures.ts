@@ -15,6 +15,22 @@ const FILES = import.meta.glob<string>("../assets/moves/*.webp", {
 
 /** First match wins, so the exact names come before the general ones. */
 const PICTURES: [RegExp, string][] = [
+  // Drawn by us, in move-figures.ts.
+  [/swim|catch-up|backstroke|kick with a board|boxing|heavy bag|shuffle|defensive slide/i, ""],
+  [/jump rope/i, "jump-rope"],
+  [/bear crawl/i, "bear-crawl"],
+  [/single-leg balance/i, "supported-single-leg-stand"],
+  [/side lunge/i, "side-lunge"],
+  [/single-leg romanian/i, "single-leg-romanian-deadlift"],
+  [/straight-arm/i, "straight-arm-pulldown"],
+  [/hollow/i, "hollow-body-hold"],
+  [/flutter/i, "flutter-kicks"],
+  [/superman/i, "superman"],
+  [/glute bridge/i, "glute-bridge"],
+  [/russian twist/i, "russian-twist"],
+  [/wrist curl/i, "wrist-curl"],
+  [/warm-up ride|easy ride|long ride|hill ride|cool-down ride/i, "cycling"],
+  [/\b(run|runs|jog|cones)\b/i, "running"],
   [/goblet/i, "goblet-squat"],
   [/bulgarian/i, "bulgarian-split-squat"],
   [/split squat/i, "split-squat"],

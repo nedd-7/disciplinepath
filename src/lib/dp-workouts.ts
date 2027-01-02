@@ -1,4 +1,5 @@
 import type { Onboarding } from "./dp-types";
+import { sportWeek, type SplitDay } from "./sport-workouts";
 
 export type Exercise = {
   name: string;
@@ -25,6 +26,40 @@ export type Session = {
 
 export function swapForJoints(ex: Exercise, joints: string[]): Exercise {
   const has = (j: string) => joints.some((x) => x.toLowerCase().includes(j));
+  const add = (note: string) => ({ ...ex, note: [ex.note, note].filter(Boolean).join(" ") });
+  if (
+    (has("knee") || has("ankle")) &&
+    /skater|lateral bound|jump rope|shuffle|slide|zigzag|shuttle|line run|bear crawl|cones|boxing footwork/i.test(
+      ex.name,
+    )
+  ) {
+    return {
+      name: `${ex.name} → Low-impact sled / bike`,
+      sets: 1,
+      reps: "10 min easy",
+      rest: 0,
+      note: "No jumps or sharp turns, so it is easier on your knees and ankles.",
+    };
+  }
+  if (
+    (has("knee") || has("ankle") || has("hip") || has("back")) &&
+    /\brun\b|running|\bjog/i.test(ex.name)
+  ) {
+    return add("Stop if it hurts. You can ride a bike for the same time instead.");
+  }
+  if ((has("shoulder") || has("neck")) && /swim|catch-up|backstroke/i.test(ex.name)) {
+    return add("Stop if it hurts. Kick with a board instead.");
+  }
+  if (has("shoulder") && /slam/i.test(ex.name)) {
+    return add("Lift the ball only as high as feels good.");
+  }
+  if ((has("wrist") || has("shoulder") || has("elbow")) && /heavy bag/i.test(ex.name)) {
+    return {
+      ...ex,
+      name: `${ex.name} → Shadow boxing`,
+      note: "No hitting, so it is easier on your arms.",
+    };
+  }
   if (has("knee") && /squat|lunge|jump|split/i.test(ex.name)) {
     return {
       ...ex,
@@ -39,7 +74,10 @@ export function swapForJoints(ex: Exercise, joints: string[]): Exercise {
       note: "Easier on your shoulders.",
     };
   }
-  if ((has("back") || has("hip")) && /deadlift|good morning|barbell row/i.test(ex.name)) {
+  if (
+    (has("back") || has("hip")) &&
+    /deadlift|good morning|barbell row|kettlebell swing/i.test(ex.name)
+  ) {
     return {
       ...ex,
       name: `${ex.name} → ${/row/i.test(ex.name) ? "Chest-supported row" : "Hip thrust"}`,
@@ -121,7 +159,13 @@ function sportBlock(sport: string): Exercise[] {
       { name: "Deficit deadlift", sets: 3, reps: "3", rest: 180 },
     ];
   }
-  if (/run|marathon|triath|cycl|swim|endur/.test(s)) {
+  if (/swim/.test(s)) {
+    return [
+      { name: "Straight-arm pulldown", sets: 3, reps: "12", rest: 60 },
+      { name: "Shoulder external rotation", sets: 3, reps: "12 / side", rest: 45 },
+    ];
+  }
+  if (/run|marathon|triath|cycl|endur/.test(s)) {
     return [
       { name: "Tempo run / ride 20 min", sets: 1, reps: "20 min @ threshold", rest: 0 },
       { name: "Single-leg calf raise", sets: 3, reps: "15 / side", rest: 60 },
@@ -153,12 +197,7 @@ function sportBlock(sport: string): Exercise[] {
 /* Goal-specific splits                                                */
 /* ------------------------------------------------------------------ */
 
-type Split = {
-  day: string;
-  title: string;
-  focus: string;
-  exercises: Exercise[];
-}[];
+type Split = SplitDay[];
 
 function fatLossSplit(): Split {
   return [
@@ -502,7 +541,7 @@ function chosenDays(o: Onboarding | null): number | null {
 function fitToDays(split: Split, days: number | null): Split {
   const week = days ? WEEK_DAYS[days] : null;
   if (!week) return split;
-  let sessions = split;
+  let sessions = split.length > week.length ? split.filter((s) => !s.extra) : split;
   for (const title of DROP_FIRST) {
     if (sessions.length <= week.length) break;
     sessions = sessions.filter((s) => s.title !== title);
@@ -527,8 +566,11 @@ const SECONDS_PER_REP = 4;
 /** How long one set takes, read from its reps text. */
 function setSeconds(reps: string): number {
   const bothSides = /side|leg|each way/.test(reps) ? 2 : 1;
-  const minutes = /(\d+) min/.exec(reps);
-  if (minutes) return Number(minutes[1]) * 60;
+  const minutes = [...reps.matchAll(/(\d+) min/g)].reduce((sum, m) => sum + Number(m[1]), 0);
+  if (minutes) return minutes * 60;
+  // A length of the pool takes about 35 seconds.
+  const lengths = /(\d+) length/.exec(reps);
+  if (lengths) return Number(lengths[1]) * 35;
   // "40 s hard / 80 s easy" counts both parts.
   const seconds = [...reps.matchAll(/(\d+) s(?:ec)?\b/g)].reduce((sum, m) => sum + Number(m[1]), 0);
   if (seconds) return seconds * bothSides;
@@ -550,6 +592,11 @@ export function estimateMinutes(exercises: Pick<Exercise, "sets" | "reps" | "res
   return Math.max(5, Math.round(seconds / 300) * 5);
 }
 
+const GENTLE: Exercise[] = [
+  { name: "Dead bug", sets: 3, reps: "10 / side", rest: 30 },
+  { name: "Glute bridge", sets: 3, reps: "12", rest: 45 },
+];
+
 export function buildPlan(o: Onboarding | null, now = new Date()): Session[] {
   const goal = o?.goal ?? "health";
   const joints = o?.jointIssues ?? [];
@@ -560,7 +607,8 @@ export function buildPlan(o: Onboarding | null, now = new Date()): Session[] {
   const phase = currentPhase(o, now);
   const sport = (o?.sport ?? "").trim();
 
-  const split = fitToDays(splitForGoal(goal), chosenDays(o)).map((s) => ({
+  const week = goal === "performance" ? sportWeek(sport, { beginner, week: phase.index }) : null;
+  const split = fitToDays(week ?? splitForGoal(goal), chosenDays(o) ?? (week && 4)).map((s) => ({
     ...s,
     exercises: s.exercises.length ? s.exercises : sportBlock(sport),
   }));
@@ -579,8 +627,8 @@ export function buildPlan(o: Onboarding | null, now = new Date()): Session[] {
         )
       : split;
 
-  return withSport.map((s) => {
-    const exercises = dropRepeats(
+  return withSport.map(({ extra: _, ...s }) => {
+    const usual = dropRepeats(
       s.exercises.map((raw) => {
         let ex = applyProgression(swapForJoints(raw, joints), phase.index);
         if (beginner && ex.sets > 3)
@@ -597,7 +645,12 @@ export function buildPlan(o: Onboarding | null, now = new Date()): Session[] {
               .filter(Boolean)
               .join(" "),
           };
-        if (asthma && /interval|sled|jump|bound|sprint|bike|row|assault/i.test(ex.name)) {
+        if (
+          asthma &&
+          /interval|sled|jump|bound|sprint|bike|row|assault|swim|\brun|jog|ride|shuffle|slide|cone|boxing|heavy bag|climber/i.test(
+            ex.name,
+          )
+        ) {
           ex = {
             ...ex,
             rest: ex.rest + 30,
@@ -612,6 +665,11 @@ export function buildPlan(o: Onboarding | null, now = new Date()): Session[] {
         return ex;
       }),
     );
+    // Sore joints can leave a sport day almost empty. These are kind to all of them.
+    const exercises =
+      week && usual.length < 3 && usual.length < s.exercises.length
+        ? dropRepeats([...usual, ...GENTLE])
+        : usual;
     return {
       ...s,
       block: `${phase.name}: ${phase.note}`,

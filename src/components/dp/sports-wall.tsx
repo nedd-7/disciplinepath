@@ -2,6 +2,7 @@ import * as React from "react";
 import { Pause, Play } from "lucide-react";
 import basketball from "@/assets/opening/basketball.jpg";
 import bike from "@/assets/opening/bike.jpg";
+import cycling from "@/assets/opening/cycling.jpg";
 import football from "@/assets/opening/football.jpg";
 import lunge from "@/assets/opening/lunge.jpg";
 import press from "@/assets/opening/press.jpg";
@@ -11,39 +12,48 @@ import soccer from "@/assets/opening/soccer.jpg";
 import squat from "@/assets/opening/squat.jpg";
 import swimming from "@/assets/opening/swimming.jpg";
 import tennis from "@/assets/opening/tennis.jpg";
+import { MoveFigure } from "@/components/dp/move-figure";
 import type { JoinFocus } from "@/lib/join-choice";
 import { cn } from "@/lib/utils";
 
-/** `focus` is what a tap picks on the joining page. */
-type Sport = { name: string; photo: string; focus: JoinFocus };
+/** `focus` is what a tap picks on the joining page. A sport without a photo has a drawing. */
+type Sport = { name: string; focus: JoinFocus } & ({ photo: string } | { drawing: string });
 
+/** Goals in the top row, sports under them. */
 const ROWS: Sport[][] = [
   [
-    { name: "Tennis", photo: tennis, focus: "Tennis" },
+    { name: "Muscle", photo: pull, focus: "Build muscle" },
     { name: "Fitness", photo: squat, focus: "Get fit" },
-    { name: "Basketball", photo: basketball, focus: "Basketball" },
-    { name: "Swimming", photo: swimming, focus: "Swimming" },
+    { name: "Cardio", photo: bike, focus: "Lose fat" },
     { name: "Strength", photo: press, focus: "Build muscle" },
+    { name: "Mobility", photo: lunge, focus: "Get fit" },
   ],
   [
-    { name: "Football", photo: football, focus: "Football" },
+    { name: "Basketball", photo: basketball, focus: "Basketball" },
+    { name: "Boxing", drawing: "Heavy bag", focus: "Boxing" },
     { name: "Soccer", photo: soccer, focus: "Soccer" },
-    { name: "Mobility", photo: lunge, focus: "Get fit" },
+    { name: "Tennis", photo: tennis, focus: "Tennis" },
+    { name: "Football", photo: football, focus: "Football" },
+    { name: "Swimming", photo: swimming, focus: "Swimming" },
+    { name: "Volleyball", drawing: "Volleyball", focus: "Volleyball" },
     { name: "Running", photo: running, focus: "Running" },
-    { name: "Cardio", photo: bike, focus: "Lose fat" },
-    { name: "Muscle", photo: pull, focus: "Build muscle" },
+    { name: "Cycling", photo: cycling, focus: "Cycling" },
   ],
 ];
 
 const TILE =
-  "relative mr-2 aspect-[3/4] h-full shrink-0 overflow-hidden rounded-2xl bg-neutral-900 lg:mr-3 lg:rounded-3xl";
+  "@container relative mr-2 aspect-[3/4] h-full shrink-0 overflow-hidden rounded-2xl bg-black lg:mr-3 lg:rounded-3xl";
 
 function SportPhoto({ sport }: { sport: Sport }) {
   return (
     <>
-      <img src={sport.photo} alt="" loading="lazy" className="h-full w-full object-cover" />
+      {"photo" in sport ? (
+        <img src={sport.photo} alt="" loading="lazy" className="h-full w-full object-cover" />
+      ) : (
+        <MoveFigure name={sport.drawing} className="h-full w-full pb-[15%]" />
+      )}
       <span className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black via-black/80 to-transparent lg:h-24" />
-      <span className="dp-wide absolute bottom-3.5 left-4 text-lg text-white lg:bottom-5 lg:left-5 lg:text-2xl">
+      <span className="dp-wide absolute bottom-[5%] left-[8%] text-[min(1.5rem,11cqw)] text-white">
         {sport.name}
       </span>
     </>

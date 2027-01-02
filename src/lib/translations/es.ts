@@ -50,6 +50,7 @@ export const words: Record<string, string> = {
   "A file with your answers, signed form, food, supplements and check-ins.":
     "Un archivo con tus respuestas, formulario firmado, comida, suplementos y revisiones.",
   "A full week of showing up. No missed days.": "Una semana entera. Ningún día perdido.",
+  "A goal": "Un objetivo",
   "A link works once, and only for a short time.": "Un enlace funciona una vez y por poco tiempo.",
   "A lot of omega-3 can cause bleeding with blood thinners.":
     "Mucho omega-3 puede causar sangrado con anticoagulantes.",
@@ -194,6 +195,7 @@ export const words: Record<string, string> = {
   "Bacon ×3 slices": "Beicon ×3 lonchas",
   "Bacon, egg and cheese sandwich": "Sándwich de beicon, huevo y queso",
   "Bad joints: {0}. {1}": "Articulaciones delicadas: {0}. {1}",
+  "Bag work: combinations": "Trabajo de saco: combinaciones",
   "Bagel, plain": "Bagel normal",
   "Baguette 100g": "Baguette 100g",
   "Bake at 400°F for 12 to 15 min.": "Hornea a 400°F (200°C) 12 a 15 min.",
@@ -205,6 +207,7 @@ export const words: Record<string, string> = {
   Basketball: "Baloncesto",
   "Be on time. Over 15 minutes late counts as used.":
     "Llega a tiempo. Más de 15 minutos tarde cuenta como usada.",
+  "Bear crawl": "Caminata del oso",
   "Beef & potato hash": "Salteado de ternera y patata",
   "Beef & sweet potato": "Ternera con boniato",
   "Beef burrito": "Burrito de ternera",
@@ -246,6 +249,9 @@ export const words: Record<string, string> = {
   Bookings: "Reservas",
   "Box jump": "Salto al cajón",
   "Box squat": "Sentadilla al cajón",
+  Boxing: "Boxeo",
+  "Boxing basics": "Bases del boxeo",
+  "Boxing footwork": "Juego de pies de boxeo",
   Breakfast: "Desayuno",
   "Breakfast wrap": "Wrap de desayuno",
   "Brisk incline walk": "Caminata rápida en cuesta",
@@ -301,6 +307,7 @@ export const words: Record<string, string> = {
   "Casein protein powder, 1 scoop": "Caseína en polvo, 1 cacito",
   "Casein shake, 1 scoop": "Batido de caseína, 1 cacito",
   "Cashews 30g": "Anacardos 30g",
+  "Catch-up drill": "Ejercicio de alcance",
   "Cauliflower, 1 cup": "Coliflor, 1 taza",
   "Cereal with milk, 1 bowl": "Cereales con leche, 1 bol",
   Change: "Cambiar",
@@ -417,6 +424,8 @@ export const words: Record<string, string> = {
   "Cooked quinoa": "Quinoa cocida",
   "Cooked rice": "Arroz cocido",
   "Cooked spinach, 1 cup": "Espinacas cocidas, 1 taza",
+  "Cool-down ride": "Vuelta a la calma en bici",
+  "Cool-down walk": "Caminata de vuelta a la calma",
   "Copenhagen plank": "Plancha Copenhague",
   "Copy the list": "Copiar la lista",
   "Copyright ©2026 DP. All rights reserved.": "Copyright ©2026 DP. Todos los derechos reservados.",
@@ -433,6 +442,9 @@ export const words: Record<string, string> = {
   "Could not send reset email": "No se pudo enviar el correo",
   "Could not sign in": "No se pudo entrar",
   Court: "Pista",
+  "Court fitness": "Resistencia en la cancha",
+  "Court legs": "Piernas para la pista",
+  "Court line runs": "Carreras de línea a línea",
   "Couscous, 1 cup cooked": "Cuscús, 1 taza cocido",
   "Crab meat 100g": "Carne de cangrejo 100g",
   "Crack in the eggs, cover and cook until set.":
@@ -456,6 +468,7 @@ export const words: Record<string, string> = {
   "Cucumber & tomato salad": "Ensalada de pepino y tomate",
   Cumin: "Comino",
   "Cups of water a day": "Vasos de agua al día",
+  Cycling: "Ciclismo",
   "DP Navigation": "Navegación de DP",
   "DP is coaching guidance, not medical care.": "DP es orientación deportiva, no atención médica.",
   "Dark chocolate 20g": "Chocolate negro 20 g",
@@ -464,6 +477,7 @@ export const words: Record<string, string> = {
   Days: "Días",
   "Days a week": "Días por semana",
   "Dead bug": "Bicho muerto",
+  "Defensive slide": "Deslizamiento defensivo",
   "Deficit deadlift": "Peso muerto en déficit",
   "Delete forever": "Eliminar para siempre",
   "Delete it now": "Eliminarla ahora",
@@ -497,16 +511,26 @@ export const words: Record<string, string> = {
   "Download or delete": "Descargar o borrar",
   "Dress with the oil and lemon.": "Aliña con el aceite y el limón.",
   "Dress with the oil and salt.": "Aliña con el aceite y la sal.",
+  "Dribble through cones": "Regate entre conos",
   "Drizzle with honey.": "Echa un hilo de miel.",
   "Duck breast 150g": "Pechuga de pato 150g",
   "Dumbbell bench press": "Press de banca con mancuernas",
+  "Dumbbell row": "Remo con mancuerna",
   "Easier on your back.": "Más suave para tu espalda.",
+  "Easier on your knees.": "Más suave para tus rodillas.",
   "Easier on your knees. Only go as low as feels good.":
     "Más suave para tus rodillas. Baja solo hasta donde estés cómodo.",
   "Easier on your shoulders.": "Más suave para tus hombros.",
+  "Easy backstroke": "Espalda suave",
   "Easy bike": "Bici suave",
   "Easy bike or incline walk": "Bici suave o caminata en cuesta",
   "Easy cardio + mobility": "Cardio fácil + movilidad",
+  "Easy ride": "Paseo suave",
+  "Easy ride and back care": "Paseo suave y cuidado de la espalda",
+  "Easy run": "Carrera suave",
+  "Easy swim": "Nado suave",
+  "Easy warm-up jog": "Trote suave de calentamiento",
+  "Easy warm-up ride": "Calentamiento suave en bici",
   "Easy week with fewer sets, so your body can recover.":
     "Semana fácil con menos series, para que tu cuerpo se recupere.",
   "Eat 1 to 4 hours before you train. Have a meal with protein after.":
@@ -551,11 +575,14 @@ export const words: Record<string, string> = {
   "Exercise data by RepDB (repdb.co)": "Ejercicios: RepDB (repdb.co)",
   Experience: "Experiencia",
   "Experience: {0}": "Experiencia: {0}",
+  "Explosive speed on the field": "Velocidad explosiva en el campo",
   "Export downloaded": "Descargado",
   "Export failed": "La descarga falló",
   "Face pull": "Face pull",
   "Falafel ×4": "Falafel ×4",
   "Farmer carry": "Paseo del granjero",
+  "Fast run": "Carrera rápida",
+  "Fast swim": "Nado rápido",
   Fat: "Grasa",
   Fats: "Grasas",
   "Feet flat on the floor. Lower the weight slowly.":
@@ -583,6 +610,7 @@ export const words: Record<string, string> = {
   "Fix my card": "Arreglar mi tarjeta",
   "Flake it over the rice.": "Desmenúzalo sobre el arroz.",
   "Flour tortilla": "Tortilla de harina",
+  "Flutter kicks": "Patadas de aleteo",
   Food: "Comida",
   "Food allergies": "Alergias a alimentos",
   "Food data by USDA FoodData Central": "Alimentos: USDA FoodData Central",
@@ -592,6 +620,7 @@ export const words: Record<string, string> = {
   "Food {0}": "Alimento {0}",
   Foods: "Alimentos",
   Football: "Fútbol americano",
+  "Footwork and speed": "Juego de pies y velocidad",
   "For your asthma: warm up longer, rest longer and keep your inhaler close.":
     "Por tu asma: calienta más, descansa más y ten tu inhalador cerca.",
   "Forgot password?": "¿Olvidaste tu contraseña?",
@@ -609,6 +638,8 @@ export const words: Record<string, string> = {
   "Fried rice, 1 cup": "Arroz frito, 1 taza",
   "From ${0} a month": "Desde ${0} al mes",
   "From your coach": "De tu entrenador",
+  "Front foot moves first when you go forward. Never cross your feet.":
+    "Al avanzar, el pie de delante va primero. Nunca cruces los pies.",
   "Fruit smoothie, 400ml": "Batido de frutas, 400ml",
   "Fry diced chicken in the oil 6–7 min; add sliced garlic and chilli for 1 min.":
     "Fríe el pollo en dados en el aceite 6 o 7 min; añade ajo y chile 1 min.",
@@ -632,10 +663,12 @@ export const words: Record<string, string> = {
   "Full body — Strength B": "Cuerpo completo — Fuerza B",
   "Full gym": "Gimnasio completo",
   "Full name": "Nombre completo",
+  "Full sprints, 40 yards": "Sprints a tope, 40 yardas",
   Garlic: "Ajo",
   "General fitness": "Forma general",
   "Get fit": "Ponerme en forma",
   "Getting it ready…": "Preparando…",
+  "Glute bridge": "Puente de glúteos",
   Go: "Ya",
   "Go all the way up. Hold for one second.": "Sube del todo. Aguanta un segundo.",
   "Go back to the app's": "Volver a la versión de la app:",
@@ -671,6 +704,8 @@ export const words: Record<string, string> = {
   "Ham 100g": "Jamón cocido 100g",
   "Ham and cheese sandwich": "Sándwich de jamón y queso",
   "Hammer curl": "Curl martillo",
+  "Hands under your shoulders. Bring your knees in fast.":
+    "Manos bajo los hombros. Lleva las rodillas rápido al pecho.",
   "Hang power clean": "Cargada de potencia colgante",
   "Hanging knee raise": "Elevación de rodillas colgado",
   "Hard but steady. You can say a few words, no more.":
@@ -683,11 +718,15 @@ export const words: Record<string, string> = {
   "Health-data consent {0} granted": "Consentimiento de datos de salud {0} dado",
   "Heart problem": "Problema del corazón",
   Heavy: "Grande",
+  "Heavy bag: combinations": "Saco: combinaciones",
+  "Heavy bag: jab and cross": "Saco: jab y cross",
   "Heavy squat": "Sentadilla pesada",
   Height: "Altura",
   "Height, feet": "Altura, pies",
   Help: "Ayuda",
+  "Helps prevent groin pain.": "Ayuda a evitar dolor en la ingle.",
   "Helps prevent pulled hamstrings.": "Ayuda a evitar tirones en los isquios.",
+  "Helps your grip and your elbows.": "Ayuda a tu agarre y a tus codos.",
   "Hi,": "Hola,",
   "Hi, {0}": "Hola, {0}",
   "Hidden from {0}, because of an allergy.": "Oculto para {0}, por una alergia.",
@@ -697,13 +736,21 @@ export const words: Record<string, string> = {
   "High blood pressure": "Presión alta",
   "High in potassium, which can build up with a kidney problem.":
     "Alto en potasio, que puede acumularse con un problema de riñón.",
+  "Hill ride": "Ruta en cuesta",
+  "Hill ride intervals": "Intervalos en cuesta",
   Hip: "Cadera",
   "Hip and back stretches": "Estiramientos de cadera y espalda",
   "Hip thrust": "Empuje de cadera",
   History: "Historial",
+  "Hit with your first two knuckles. Keep your wrist straight.":
+    "Golpea con los dos primeros nudillos. Muñeca recta.",
+  "Hitting power and court speed": "Potencia de golpe y velocidad en la cancha",
   "Hold handles, so your wrists stay straight.": "Usa agarres para mantener las muñecas rectas.",
+  "Hold the float between your legs. Only your arms move you.":
+    "Sujeta el flotador entre las piernas. Solo te mueven los brazos.",
   "Hold the weight at your chest. Sit down between your knees.":
     "Sujeta el peso contra el pecho. Baja entre tus rodillas.",
+  "Hollow body hold": "Posición hueca",
   Home: "Inicio",
   "Home gym": "Gimnasio en casa",
   "Home, with weights": "Casa, con pesas",
@@ -785,19 +832,31 @@ export const words: Record<string, string> = {
   "It was not saved. Please try again.": "No se guardó. Inténtalo otra vez.",
   "It was not sent. Please try again.": "No se envió. Inténtalo otra vez.",
   "It's like pouring water on sand.": "Es como echar agua en la arena.",
+  "Jab with your front hand, cross with your back hand. Go slow.":
+    "Jab con la mano de delante, cross con la de atrás. Ve despacio.",
   "Jam, 1 tbsp": "Mermelada, 1 cda",
   "Joint pain": "Dolor articular",
   Joints: "Articulaciones",
+  "Jump rope": "Saltar la cuerda",
+  "Jump squat": "Sentadilla con salto",
   "Jump the bar up. Catch it on your shoulders.":
     "Sube la barra con un salto. Recíbela en los hombros.",
+  "Jump to the side. Land softly on one foot.": "Salta a un lado. Aterriza suave en un pie.",
+  "Jumps and quick feet": "Saltos y pies rápidos",
+  "Jumps for blocks and spikes": "Saltos para bloqueos y remates",
   "Keep a small bend in your elbows. Bring your hands together.":
     "Mantén los codos un poco doblados. Junta las manos.",
   "Keep a steady rhythm.": "Mantén un ritmo constante.",
+  "Keep a steady rhythm. You should be able to talk.":
+    "Mantén un ritmo constante. Debes poder hablar.",
   "Keep mine": "Mantener los míos",
   "Keep my account": "Mantener mi cuenta",
   "Keep my clients": "Mantener a mis clientes",
   "Keep progress photos under 4MB.": "Las fotos deben pesar menos de 4 MB.",
+  "Keep the ball close. Use both feet.": "Mantén el balón cerca. Usa los dos pies.",
   "Keep them": "Mantener",
+  "Keep your arms long. Push the bar down to your legs.":
+    "Mantén los brazos largos. Lleva la barra a tus piernas.",
   "Keep your body in one straight line.": "Mantén el cuerpo en línea recta.",
   "Keep your elbows still. Lower slowly.": "Mantén los codos quietos. Baja despacio.",
   "Keep your elbows still. Only your arms move.":
@@ -808,11 +867,16 @@ export const words: Record<string, string> = {
     "Mantén la zona lumbar en el respaldo. No bloquees las rodillas.",
   "Kefir, 1 cup": "Kéfir, 1 taza",
   "Kettlebell swing": "Swing con pesa rusa",
+  "Kick from your hips. Keep your legs long.": "Patea desde la cadera. Piernas largas.",
+  "Kick with a board": "Patada con tabla",
+  "Kick with a board instead.": "Haz patada con tabla en su lugar.",
   "Kidney beans (drained)": "Alubias rojas (escurridas)",
   "Kidney beans, 1 cup cooked": "Frijoles rojos, 1 taza cocidos",
   "Kidney problem": "Problema de riñón",
   "Kiwi ×2": "Kiwi ×2",
   Knee: "Rodilla",
+  "Knees just off the floor. Move the opposite hand and foot.":
+    "Rodillas casi en el suelo. Mueve la mano y el pie contrarios.",
   "Labels change. Always read them before you eat.":
     "Las etiquetas cambian. Léelas siempre antes de comer.",
   "Lamb chop 150g": "Chuleta de cordero 150g",
@@ -833,6 +897,8 @@ export const words: Record<string, string> = {
   "Layer quinoa, turkey, tomatoes and cucumber.":
     "Pon la quinoa, el pavo, los tomates y el pepino.",
   Lean: "Magro",
+  "Lean back a little. Turn your chest, not only your arms.":
+    "Inclínate un poco atrás. Gira el pecho, no solo los brazos.",
   "Lean beef 5%": "Ternera magra 5 %",
   "Lean beef 5% 170g": "Ternera magra 5 % 170 g",
   "Lean in. Push the floor away with each step.":
@@ -847,7 +913,13 @@ export const words: Record<string, string> = {
   "Leg curl": "Curl femoral",
   "Leg extension": "Extensión de piernas",
   "Leg press": "Prensa de piernas",
+  "Leg strength": "Fuerza de piernas",
+  "Leg strength for kicking and sprinting": "Fuerza de piernas para patear y esprintar",
+  "Leg strength for runners": "Fuerza de piernas para corredores",
+  "Leg strength for the bike": "Fuerza de piernas para la bici",
+  "Leg strength to jump higher": "Fuerza de piernas para saltar más",
   Legs: "Piernas",
+  "Legs and core for starts and turns": "Piernas y core para salidas y virajes",
   "Legs — Posterior chain": "Piernas — Cadena posterior",
   "Legs — Quad dominant": "Piernas — Cuádriceps",
   Lemon: "Limón",
@@ -857,10 +929,13 @@ export const words: Record<string, string> = {
   "Lentil soup, 1 bowl": "Sopa de lentejas, 1 bol",
   "Lentil stew": "Guiso de lentejas",
   "Lentils, 1 cup cooked": "Lentejas, 1 taza cocida",
+  "Lift the ball only as high as feels good.": "Levanta el balón solo hasta donde te sientas bien.",
   "Lift to shoulder height. Lower slowly.": "Sube a la altura del hombro. Baja despacio.",
   "Lift until your body is straight. No higher.": "Sube hasta tener el cuerpo recto. No más.",
   "Lift until your legs are straight. Lower slowly.":
     "Sube hasta estirar las piernas. Baja despacio.",
+  "Lift your arms and legs a little. Look at the floor.":
+    "Levanta un poco brazos y piernas. Mira al suelo.",
   "Lift your knees without swinging.": "Sube las rodillas sin balancearte.",
   Light: "Ligera",
   "Like this: two eggs, toast and a coffee with caramel.":
@@ -878,10 +953,14 @@ export const words: Record<string, string> = {
   "Log in again to sign.": "Entra otra vez para firmar.",
   "Log out": "Cerrar sesión",
   Login: "Entrar",
+  "Long ride": "Ruta larga",
+  "Long run": "Carrera larga",
+  "Long strokes. Breathe out under the water.": "Brazadas largas. Suelta el aire bajo el agua.",
   "Longer rest, because you sleep under 6 hours.": "Más descanso, porque duermes menos de 6 horas.",
   Longest: "Récord",
   Look: "Ver",
   "Look in Spam and Promotions.": "Mira en Spam y Promociones.",
+  "Look up. Keep your hips high.": "Mira hacia arriba. Mantén la cadera alta.",
   "Looking for more…": "Buscando más…",
   "Looking…": "Buscando…",
   "Lose fat": "Perder grasa",
@@ -890,6 +969,8 @@ export const words: Record<string, string> = {
   Lower: "Tren inferior",
   "Lower + Conditioning": "Tren inferior + cardio",
   "Lower back": "Zona lumbar",
+  "Lower back on the floor. Arms and legs long.":
+    "Espalda baja en el suelo. Brazos y piernas largos.",
   "Lower yourself as slowly as you can. Catch with your hands.":
     "Baja lo más despacio que puedas. Frena con las manos.",
   "Lower — Strength": "Tren inferior — Fuerza",
@@ -907,6 +988,7 @@ export const words: Record<string, string> = {
   "Mark as seen": "Marcar como visto",
   "Marked as seen.": "Marcado como visto.",
   "Mashed potatoes, 1 cup": "Puré de patatas, 1 taza",
+  "Match fitness with the ball": "Resistencia de partido con balón",
   "Max strength": "Fuerza máxima",
   "Max strength — Lower": "Fuerza máxima — Tren inferior",
   "Max strength — Upper": "Fuerza máxima — Tren superior",
@@ -917,6 +999,7 @@ export const words: Record<string, string> = {
   "Meals per day: {0}": "Comidas al día: {0}",
   "Meals saved.": "Comidas guardadas.",
   "Med-ball rotational throw": "Lanzamiento de balón con giro",
+  "Med-ball side throw": "Lanzamiento lateral de balón medicinal",
   "Med-ball slam": "Balón medicinal al suelo",
   Medication: "Medicación",
   Medium: "Media",
@@ -950,6 +1033,7 @@ export const words: Record<string, string> = {
   "More than 15 minutes late. It counts as used.": "Más de 15 minutos tarde. Cuenta como usada.",
   Morning: "Mañana",
   "Morning, daily": "Por la mañana, a diario",
+  "Mountain climbers": "Escaladores",
   "Move slowly and with control. Stop if it hurts.":
     "Muévete despacio y con control. Para si duele.",
   "Move slowly. Stretch, but it should not hurt.": "Muévete despacio. Estira, pero sin dolor.",
@@ -995,7 +1079,10 @@ export const words: Record<string, string> = {
   "No equipment": "Sin equipo",
   "No exercises yet.": "Sin ejercicios todavía.",
   "No health problems.": "Sin problemas de salud.",
+  "No hitting, so it is easier on your arms.": "Sin golpear, así es más suave para tus brazos.",
   "No jumping, so it is easier on your ankles.": "Sin saltos, así es más suave para tus tobillos.",
+  "No jumps or sharp turns, so it is easier on your knees and ankles.":
+    "Sin saltos ni giros bruscos, así es más suave para rodillas y tobillos.",
   "No need to type. Tap the microphone on your keyboard and say it, like: two eggs, toast and a coffee with caramel.":
     "No hace falta escribir. Toca el micrófono de tu teclado y dilo, por ejemplo: dos huevos, una tostada y un café con leche.",
   "No one by that name.": "Nadie con ese nombre.",
@@ -1064,6 +1151,7 @@ export const words: Record<string, string> = {
   "Omega-3 fish oil": "Omega-3 (aceite de pescado)",
   "Omelet with cheese, 3 eggs": "Tortilla con queso, 3 huevos",
   On: "Sí",
+  "On a hill, or with the bike set heavier.": "En una cuesta, o con más resistencia en la bici.",
   "On iPhone, put the app on your home screen first.":
     "En iPhone, pon primero la app en tu pantalla de inicio.",
   "On this device only": "Solo en este dispositivo",
@@ -1071,9 +1159,12 @@ export const words: Record<string, string> = {
   "Onboarding health history stored after consent":
     "Respuestas de salud guardadas tras tu consentimiento",
   "One discipline. Every sport.": "Una disciplina. Todos los deportes.",
+  "One hand waits in front until the other one touches it.":
+    "Una mano espera delante hasta que la otra la toca.",
   "One hundred consecutive active days.": "Cien días activos seguidos.",
   "One moment…": "Un momento…",
   Onion: "Cebolla",
+  "Only go as low as feels good.": "Baja solo hasta donde te sientas bien.",
   "Only if a blood test says so": "Solo si un análisis de sangre lo indica",
   Open: "Abrir",
   "Open it on the same phone or computer you asked from.":
@@ -1090,9 +1181,11 @@ export const words: Record<string, string> = {
   "Opening your clients…": "Abriendo tus clientes…",
   "Opening…": "Abriendo…",
   "Or a goal": "O un objetivo",
+  "Or a sport": "O un deporte",
   Orange: "Naranja",
   "Orange juice, 1 cup": "Zumo de naranja, 1 taza",
   Other: "Otro",
+  "Outside, wear a helmet.": "Al aire libre, usa casco.",
   "Over 3 years": "Más de 3 años",
   "Overhead press": "Press por encima de la cabeza",
   "Overhead triceps extension": "Extensión de tríceps sobre la cabeza",
@@ -1144,6 +1237,8 @@ export const words: Record<string, string> = {
   "Pick up {0}": "Tomar a {0}",
   "Pick your breakfast": "Elige tu desayuno",
   "Pick your dinner": "Elige tu cena",
+  "Pick your goal or sport, your training days and a plan.":
+    "Elige tu objetivo o deporte, tus días de entrenamiento y un plan.",
   "Pick your lunch": "Elige tu almuerzo",
   "Pick your meal": "Elige tu comida",
   "Pick your plan": "Elige tu plan",
@@ -1164,6 +1259,8 @@ export const words: Record<string, string> = {
     "Llega a tiempo, por favor. Si llegas tarde, la sesión termina igual a la hora prevista. Si llegas más de 15 minutos tarde, tu coach puede cancelarla y cuenta como una de tus sesiones del mes.",
   "Please check the values you entered.": "Revisa lo que escribiste.",
   "Please try again.": "Inténtalo otra vez.",
+  "Pool: better technique": "Piscina: mejor técnica",
+  "Pool: speed and endurance": "Piscina: velocidad y resistencia",
   "Popcorn, 3 cups": "Palomitas, 3 tazas",
   "Pork chop 150g": "Chuleta de cerdo 150g",
   "Pork sausage, 1 link": "Salchicha de cerdo, 1 unidad",
@@ -1203,6 +1300,10 @@ export const words: Record<string, string> = {
   "Pull your heels to you. Let them back slowly.": "Lleva los talones hacia ti. Vuelve despacio.",
   "Pull — Back and biceps": "Tirón — Espalda y bíceps",
   "Pull-up": "Dominada",
+  "Pulling strength and shoulder care": "Fuerza de tracción y cuidado de hombros",
+  "Punch the air. Hands go back to your face every time.":
+    "Golpea el aire. Las manos vuelven a la cara cada vez.",
+  "Punching speed and core": "Velocidad de golpe y core",
   Push: "Empuje",
   "Push gently. Your head should not move.": "Empuja suave. La cabeza no debe moverse.",
   "Push them aside and scramble the eggs.": "Apártalas y revuelve los huevos.",
@@ -1212,10 +1313,15 @@ export const words: Record<string, string> = {
   "Push your hips back. Keep your back flat.": "Lleva la cadera atrás. Mantén la espalda recta.",
   "Push — Chest, shoulders, triceps": "Empuje — Pecho, hombros, tríceps",
   "Push-up": "Flexiones",
+  "Put 6 cones in a zigzag. Slow down with short steps, then turn.":
+    "Pon 6 conos en zigzag. Frena con pasos cortos y gira.",
   "Put the salmon and asparagus on a tray with the oil and dill.":
     "Pon el salmón y los espárragos en una bandeja con el aceite y el eneldo.",
+  "Put your whole foot on the box. Push up with that leg.":
+    "Apoya todo el pie en el cajón. Empuja con esa pierna.",
   "Quad dominant": "Cuádriceps",
   "Quick add": "Añadir rápido",
+  "Quick feet and game fitness": "Pies rápidos y resistencia de partido",
   "Quinoa, 1 cup cooked": "Quinoa, 1 taza cocida",
   Quit: "Lo dejó",
   "Raises blood sugar fast.": "Sube rápido el azúcar en la sangre.",
@@ -1240,6 +1346,8 @@ export const words: Record<string, string> = {
   "Rest is part of the work. Earn it, then take it.":
     "El descanso es parte del trabajo. Gánatelo y tómalo.",
   "Rest today. Next: {0}": "Hoy descansas. Siguiente: {_0}",
+  "Rest your arm on your leg. Only your hand moves.":
+    "Apoya el brazo en la pierna. Solo se mueve la mano.",
   "Rest your head and keep your neck straight.": "Apoya la cabeza y mantén el cuello recto.",
   "Rest {#0} seconds between sets.": "Descansa {0} segundos entre series.",
   Returning: "De vuelta",
@@ -1255,9 +1363,20 @@ export const words: Record<string, string> = {
   "Rope pushdown": "Tríceps con cuerda",
   Rosemary: "Romero",
   "Rower intervals": "Intervalos en remo",
+  "Run 5 yards to one side, 10 to the other, then back to the middle.":
+    "Corre 5 yardas a un lado, 10 al otro y vuelve al centro.",
+  "Run and walk": "Correr y caminar",
   "Run as fast as you can. Rest fully after each one.":
     "Corre lo más rápido que puedas. Descansa del todo después de cada uno.",
+  "Run fast, then jog or walk. That is one set.":
+    "Corre rápido y luego trota o camina. Eso es una serie.",
+  "Run for 2 minutes, then walk for 1. Repeat until time is up.":
+    "Corre 2 minutos y camina 1. Repite hasta terminar.",
+  "Run to a line, touch it and run back. Then the next line.":
+    "Corre a una línea, tócala y vuelve. Luego la siguiente.",
   Running: "Correr",
+  "Running intervals": "Carrera por intervalos",
+  "Russian twist": "Giro ruso",
   Salmon: "Salmón",
   "Salmon & potatoes": "Salmón con patatas",
   "Salmon & quinoa": "Salmón con quinoa",
@@ -1309,6 +1428,7 @@ export const words: Record<string, string> = {
   "Sending…": "Enviando…",
   Sent: "Enviado",
   "Sent.": "Enviado.",
+  "Serve and swing power": "Potencia de saque y golpe",
   "Serve on toast with halved tomatoes.": "Sirve sobre la tostada con los tomates partidos.",
   "Serve over pasta with parmesan.": "Sirve sobre la pasta con parmesano.",
   "Serve over quinoa with lemon.": "Sirve sobre quinoa con limón.",
@@ -1332,6 +1452,10 @@ export const words: Record<string, string> = {
   Settings: "Ajustes",
   "Sex, for your calories": "Sexo, para tus calorías",
   "Sex: {0}": "Sexo: {0}",
+  "Shadow boxing": "Boxeo de sombra",
+  "Shadow boxing: all punches": "Boxeo de sombra: todos los golpes",
+  "Shadow boxing: fast hands": "Boxeo de sombra: manos rápidas",
+  "Shadow boxing: jab and cross": "Boxeo de sombra: jab y cross",
   "Shake & banana": "Batido y plátano",
   "Shared with your DP coach.": "Compartido con tu entrenador de DP.",
   Shellfish: "Mariscos",
@@ -1339,6 +1463,8 @@ export const words: Record<string, string> = {
   Shopping: "Compra",
   "Shopping extras": "Extras para comprar",
   "Short sleep": "Poco sueño",
+  "Short, quick punches. Bring your hands back to your face.":
+    "Golpes cortos y rápidos. Vuelve las manos a la cara.",
   Shoulder: "Hombro",
   "Shoulder external rotation": "Rotación externa de hombro",
   "Show all {#0}": "Ver las {0}",
@@ -1350,6 +1476,10 @@ export const words: Record<string, string> = {
   "Show up. Do the work.": "Ven. Haz el trabajo.",
   "Shrimp 170g": "Gambas 170 g",
   "Side jump and hold": "Salto lateral y aguantar",
+  "Side lunge": "Zancada lateral",
+  "Side plank": "Plancha lateral",
+  "Side shuffle": "Desplazamiento lateral",
+  "Side-to-side shuttle run": "Carrera de lado a lado",
   Sign: "Firmar",
   "Sign here": "Firma aquí",
   "Sign in again to answer bookings.": "Entra otra vez para responder a las reservas.",
@@ -1369,11 +1499,14 @@ export const words: Record<string, string> = {
     "Cocina a fuego lento 15 min hasta que el pavo esté a 165°F (74°C) por dentro. Sirve sobre la pasta.",
   "Simmer oats in the milk/water for 4–5 min, stirring.":
     "Cuece la avena en la leche o el agua 4 o 5 min, removiendo.",
+  "Single-leg Romanian deadlift": "Peso muerto rumano a una pierna",
+  "Single-leg balance": "Equilibrio a una pierna",
   "Single-leg calf raise": "Gemelos a una pierna",
   "Sirloin steak 200g": "Bistec de solomillo 200g",
   Sitting: "Sentado",
   Size: "Tamaño",
   "Skater bound": "Saltos de patinador",
+  "Skater jump": "Salto de patinador",
   Skip: "Omitir",
   "Skip rest": "Saltar el descanso",
   "Skip this one": "Saltar este",
@@ -1383,6 +1516,12 @@ export const words: Record<string, string> = {
   "Slice banana over the cottage cheese.": "Corta el plátano sobre el queso cottage.",
   "Slice the eggs on top.": "Corta los huevos encima.",
   Slim: "Delgado",
+  "Slow enough to talk. Take short, light steps.":
+    "Lo bastante lento para hablar. Da pasos cortos y ligeros.",
+  "Small jumps. Turn the rope with your wrists.":
+    "Saltos pequeños. Gira la cuerda con las muñecas.",
+  "Small, quick kicks. Keep your lower back on the floor.":
+    "Patadas pequeñas y rápidas. Espalda baja en el suelo.",
   "Small, repeated, unglamorous. That is how bodies change.":
     "Pequeño, repetido, sin brillo. Así cambian los cuerpos.",
   "Smoke or vape": "Fumas o vapeas",
@@ -1422,27 +1561,43 @@ export const words: Record<string, string> = {
   "Soy sauce": "Salsa de soja",
   "Spaghetti bolognese": "Espaguetis a la boloñesa",
   "Spiced chicken & rice": "Pollo especiado con arroz",
+  "Split squat": "Sentadilla dividida",
   "Spoon the cottage cheese into a bowl.": "Pon el queso cottage en un bol.",
   "Spoon yogurt into a bowl.": "Pon el yogur en un bol.",
   Sport: "Deporte",
   "Sport transfer": "Para tu deporte",
   "Sports drink, 500ml": "Bebida deportiva, 500ml",
   "Spread the avocado, then the cottage cheese.": "Unta el aguacate y luego el queso cottage.",
+  "Sprint starts, 10 yards": "Salidas de sprint, 10 yardas",
+  "Sprint to the net": "Sprint a la red",
+  "Sprints and turns on the field": "Sprints y giros en el campo",
+  "Stand on one foot with a soft knee. Look ahead.":
+    "Párate en un pie con la rodilla suelta. Mira al frente.",
   "Stand tall. Take short, steady steps.": "Mantente erguido. Da pasos cortos y firmes.",
   "Standing calf raise": "Gemelos de pie",
   Start: "Empezar",
+  "Start at the back line. Run to the net, then walk back.":
+    "Empieza en la línea de fondo. Corre a la red y vuelve caminando.",
   "Start free week": "Empezar la semana gratis",
   "Start from a full hang. Get your chin over the bar.":
     "Empieza colgado del todo. Pasa la barbilla por encima de la barra.",
+  "Start low. Push hard for the first steps.": "Empieza bajo. Empuja fuerte en los primeros pasos.",
   "Start position": "Posición inicial",
   "Start times": "Horas de inicio",
   "Started at {0} lb": "Empezó con {0} lb",
+  "Stay low. Do not let your feet touch.": "Mantente bajo. Que no se toquen tus pies.",
+  "Stay seated. Push hard, then ride easy. That is one set.":
+    "Quédate sentado. Empuja fuerte y luego rueda suave. Eso es una serie.",
   "Stay tall. Drop your back knee straight down.":
     "Mantente erguido. Baja la rodilla de atrás en línea recta.",
   "Steady run or bike": "Carrera o bici a ritmo constante",
+  "Steady swim": "Nado constante",
   "Steak & potatoes plate": "Filete con patatas",
   "Steam beans 4–5 min; toss with remaining oil and crushed garlic.":
     "Cuece las judías al vapor 4 o 5 min; mezcla con el resto del aceite y ajo machacado.",
+  "Step wide. Sit back on one leg and keep the other straight.":
+    "Da un paso ancho. Siéntate sobre una pierna y deja la otra recta.",
+  "Step-up": "Subida al cajón",
   "Still stuck? Write to": "¿Sigues sin poder entrar? Escribe a",
   "Stir in the lentils and spinach until warm.":
     "Mezcla las lentejas y las espinacas hasta que estén calientes.",
@@ -1454,12 +1609,19 @@ export const words: Record<string, string> = {
   "Stir vanilla into yogurt.": "Mezcla la vainilla con el yogur.",
   "Stir-fry vegetables": "Verduras para saltear",
   "Stop each set with about 3 left in you.": "Para cada serie con unas 3 repeticiones de reserva.",
+  "Stop if it hurts.": "Para si duele.",
+  "Stop if it hurts. Kick with a board instead.":
+    "Para si duele. Haz patada con tabla en su lugar.",
+  "Stop if it hurts. You can ride a bike for the same time instead.":
+    "Para si duele. Puedes hacer bici el mismo tiempo en su lugar.",
   "Straight line from head to heels. Keep breathing.":
     "Línea recta de la cabeza a los talones. Sigue respirando.",
+  "Straight-arm pulldown": "Jalón con brazos rectos",
   "Strawberries, 1 cup": "Fresas, 1 taza",
   "Streak reset. One logged session today starts the next one.":
     "Racha a cero. Una sesión hoy empieza la siguiente.",
   Strength: "Fuerza",
+  "Strength for punching": "Fuerza para golpear",
   Stress: "Estrés",
   "Stress: {0}": "Estrés: {0}",
   Stretch: "Estiramientos",
@@ -1469,11 +1631,16 @@ export const words: Record<string, string> = {
   Sun: "Dom",
   Sunday: "Domingo",
   "Sunflower seeds 30g": "Pipas de girasol 30g",
+  Superman: "Superman",
   Supplements: "Suplementos",
   "Sushi, 8 pieces": "Sushi, 8 piezas",
   "Swap an exercise": "Cambiar un ejercicio",
   "Sweet potato": "Boniato",
   "Sweet potato 300g": "Boniato 300 g",
+  "Swim as fast as you can with long strokes.":
+    "Nada lo más rápido que puedas con brazadas largas.",
+  "Swim only where there is a lifeguard.": "Nada donde haya un socorrista.",
+  "Swim with a pull buoy": "Nado con pull buoy",
   Swimming: "Natación",
   "Tahini, 1 tbsp": "Tahini, 1 cda",
   Take: "Quitar a",
@@ -1518,6 +1685,8 @@ export const words: Record<string, string> = {
     "La página de la tarjeta es de Stripe. Nunca vemos tu tarjeta.",
   "The difference comes off your next bill.": "La diferencia se descuenta de tu próxima factura.",
   "The link doesn't work": "El enlace no funciona",
+  "The long, flat shape you need in the water.":
+    "La posición larga y plana que necesitas en el agua.",
   "The messages could not load. Check your internet and refresh.":
     "Los mensajes no se pudieron cargar. Revisa tu internet y actualiza.",
   "The page you're looking for doesn't exist or has been moved.":
@@ -1646,6 +1815,8 @@ export const words: Record<string, string> = {
   "Two check-ins and the trend line appears. One data point is noise.":
     "Con dos revisiones aparece la línea.",
   "Two straight weeks of active days.": "Dos semanas activas seguidas.",
+  "Two to four punches, then move. Keep your wrists straight.":
+    "De dos a cuatro golpes y muévete. Muñecas rectas.",
   "Type DELETE to confirm": "Escribe DELETE para confirmar",
   "Type ERASE to confirm": "Escribe ERASE para confirmar",
   "Type it again": "Escríbela otra vez",
@@ -1663,6 +1834,9 @@ export const words: Record<string, string> = {
   "Unused sessions don't move to next month. Cancel a session at least 24 hours before, or it counts as used.":
     "Las sesiones sin usar no pasan al mes siguiente. Cancela una sesión al menos 24 horas antes o cuenta como usada.",
   Upper: "Tren superior",
+  "Upper body and core": "Tren superior y core",
+  "Upper body and shoulder care": "Tren superior y cuidado de hombros",
+  "Upper body strength": "Fuerza del tren superior",
   "Upper — Hypertrophy": "Tren superior — Músculo",
   "Upper — Hypertrophy volume": "Tren superior — Volumen",
   "Upper — Strength": "Tren superior — Fuerza",
@@ -1688,6 +1862,7 @@ export const words: Record<string, string> = {
     "La vitamina K puede impedir que algunos anticoagulantes, como la warfarina, funcionen.",
   "Vitamin K can stop some blood thinners, like warfarin, from working. Check with a doctor first.":
     "La vitamina K puede impedir que algunos anticoagulantes, como la warfarina, funcionen. Consulta antes a un médico.",
+  Volleyball: "Voleibol",
   "Wait 5 minutes. It can be slow.": "Espera 5 minutos. Puede tardar.",
   Waiting: "En espera",
   "Waiting for another coach": "Esperando a otro entrenador",
@@ -1721,6 +1896,7 @@ export const words: Record<string, string> = {
   "We sent you an email. Open the link in it first.":
     "Te enviamos un correo. Abre primero el enlace.",
   "We train in your area.": "Entrenamos en tu zona.",
+  "Wear wraps and gloves.": "Usa vendas y guantes.",
   Wed: "Mié",
   Wednesday: "Miércoles",
   Week: "Semana",
@@ -1799,6 +1975,7 @@ export const words: Record<string, string> = {
   "Workouts done that week": "Entrenos hechos esa semana",
   "Wrap, whole wheat": "Tortilla integral de trigo",
   Wrist: "Muñeca",
+  "Wrist curl": "Curl de muñeca",
   "Write a message": "Escribe un mensaje",
   "Write a message first.": "Escribe primero un mensaje.",
   "Write what is in it, and how much.": "Escribe qué lleva y cuánto.",
@@ -1814,6 +1991,8 @@ export const words: Record<string, string> = {
   "You can change your mind until then.": "Puedes cambiar de idea hasta entonces.",
   "You can change {0}'s plan from ${1} a month. Until then, the app makes it.":
     "Puedes cambiar el plan de {0} desde ${1} al mes. Hasta entonces, lo hace la app.",
+  "You can ride a bike for the same time instead.":
+    "Puedes hacer bici el mismo tiempo en su lugar.",
   "You do not need more hype. You need one more honest rep.":
     "No necesitas más motivación. Necesitas una repetición honesta más.",
   "You don't have a coach yet. Your chat opens when you do.":
@@ -1920,6 +2099,7 @@ export const words: Record<string, string> = {
   "Your workouts, meals, check-ins, photos and messages are deleted.":
     "Se borran tus entrenos, comidas, revisiones, fotos y mensajes.",
   "Your zip code": "Tu código postal",
+  "Zigzag cone run": "Carrera en zigzag entre conos",
   Zinc: "Zinc",
   Zucchini: "Calabacín",
   "Zucchini, 1 cup": "Calabacín, 1 taza",
@@ -1984,7 +2164,10 @@ export const words: Record<string, string> = {
   "{#0} each way": "{0} por lado",
   "{#0} egg": "{0} huevo",
   "{#0} eggs": "{0} huevos",
+  "{#0} length": "{0} largo",
+  "{#0} lengths": "{0} largos",
   "{#0} min easy": "{0} min suave",
+  "{#0} min hard, {#1} min easy": "{0} min fuerte, {1} min suave",
   "{#0} pc": "{0}",
   "{#0} pinch": "{0} pizcas",
   "{#0} request": "{0} solicitud",

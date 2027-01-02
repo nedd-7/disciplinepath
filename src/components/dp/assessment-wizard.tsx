@@ -246,10 +246,15 @@ export function AssessmentWizard({
             done: !!a.focus && !!a.days,
             node: (
               <>
-                <ChoiceRow label="Sport" options={SPORTS} value={a.focus} onPick={pick("focus")} />
                 <ChoiceRow
-                  label="Or a goal"
+                  label="A goal"
                   options={GOALS.map((g) => g.label)}
+                  value={a.focus}
+                  onPick={pick("focus")}
+                />
+                <ChoiceRow
+                  label="Or a sport"
+                  options={SPORTS}
                   value={a.focus}
                   onPick={pick("focus")}
                 />

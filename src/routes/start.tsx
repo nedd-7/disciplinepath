@@ -1,6 +1,7 @@
 import * as React from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Choice, MAIN_BUTTON, SplitScreen, StepTop } from "@/components/dp/plain";
+import { MoveFigure } from "@/components/dp/move-figure";
 import { SPORT_PHOTOS } from "@/components/dp/sport-photos";
 import { PlanPicker } from "@/components/dp/plan-picker";
 import { inArea } from "@/lib/area";
@@ -25,11 +26,11 @@ export const Route = createFileRoute("/start")({
   head: () => ({
     meta: [
       { title: "Start your free week — DP" },
-      { name: "description", content: "Pick your sport or goal, your training days and a plan." },
+      { name: "description", content: "Pick your goal or sport, your training days and a plan." },
       { property: "og:title", content: "Start your free week — DP" },
       {
         property: "og:description",
-        content: "Pick your sport or goal, your training days and a plan.",
+        content: "Pick your goal or sport, your training days and a plan.",
       },
     ],
   }),
@@ -95,17 +96,7 @@ function StartPage() {
         {step === "sport" && (
           <>
             <h1 className="dp-wide text-3xl xl:text-4xl">What are you training for?</h1>
-            <div className="mt-6 grid grid-cols-3 gap-2">
-              {SPORTS.map((sport) => (
-                <SportChoice
-                  key={sport}
-                  name={sport}
-                  active={choice.focus === sport}
-                  onClick={() => pick({ focus: sport })}
-                />
-              ))}
-            </div>
-            <p className="mb-2.5 mt-6 font-semibold">Or a goal</p>
+            <p className="mb-2.5 mt-6 font-semibold">A goal</p>
             <div className="grid grid-cols-3 gap-2">
               {GOALS.map(({ label }) => (
                 <Choice
@@ -116,6 +107,17 @@ function StartPage() {
                 >
                   {label}
                 </Choice>
+              ))}
+            </div>
+            <p className="mb-2.5 mt-6 font-semibold">Or a sport</p>
+            <div className="grid grid-cols-3 gap-2">
+              {SPORTS.map((sport) => (
+                <SportChoice
+                  key={sport}
+                  name={sport}
+                  active={choice.focus === sport}
+                  onClick={() => pick({ focus: sport })}
+                />
               ))}
             </div>
           </>
@@ -175,6 +177,9 @@ function StartPage() {
   );
 }
 
+/** What our drawing shows when a sport has no photo. */
+const SPORT_DRAWINGS: Partial<Record<(typeof SPORTS)[number], string>> = { Boxing: "Heavy bag" };
+
 function SportChoice({
   name,
   active,
@@ -190,14 +195,22 @@ function SportChoice({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "relative aspect-[4/5] overflow-hidden rounded-2xl bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black",
+        "@container relative aspect-square overflow-hidden rounded-2xl bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black",
         active && "ring-4 ring-gold ring-offset-2 ring-offset-white",
       )}
     >
-      <img src={SPORT_PHOTOS[name]} alt="" className="h-full w-full object-cover" />
+      {SPORT_PHOTOS[name] ? (
+        <img
+          src={SPORT_PHOTOS[name]}
+          alt=""
+          className="h-full w-full object-cover object-[50%_25%]"
+        />
+      ) : (
+        <MoveFigure name={SPORT_DRAWINGS[name] ?? name} className="h-full w-full pb-[18%]" />
+      )}
       <span
         className={cn(
-          "absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent px-2 pb-2.5 pt-8 text-[0.95rem] font-semibold",
+          "absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent px-1 pb-2 pt-8 text-[min(0.95rem,15cqw)] font-semibold",
           active ? "text-gold" : "text-white",
         )}
       >
