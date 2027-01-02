@@ -170,9 +170,14 @@ export function AppShell({
 
       <footer className="mt-12 bg-black py-8 pb-24 text-neutral-300 lg:pb-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 text-xs">
-          <p className="dp-wide mb-2 text-[2.5rem] uppercase leading-none text-gold lg:text-6xl">
+          <Link
+            to={home}
+            // Already on the home page, so go to the top of it.
+            onClick={() => window.scrollTo({ top: 0 })}
+            className="dp-wide mb-2 block w-fit text-[2.5rem] uppercase leading-none text-gold lg:text-6xl"
+          >
             Discipline
-          </p>
+          </Link>
           <p className="w-fit rounded-full border border-gold px-3 py-1.5 font-semibold text-gold">
             Food data from USDA
           </p>

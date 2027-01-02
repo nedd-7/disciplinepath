@@ -50,9 +50,12 @@ export function LegalPage({ title, sections }: { title: string; sections: LegalS
 
       <footer className="bg-black py-8 text-neutral-300">
         <div className="mx-auto max-w-3xl px-4 text-xs">
-          <p className="dp-wide mb-4 text-[2.5rem] uppercase leading-none text-gold lg:text-6xl">
+          <Link
+            to="/"
+            className="dp-wide mb-4 block w-fit text-[2.5rem] uppercase leading-none text-gold lg:text-6xl"
+          >
             Discipline
-          </p>
+          </Link>
           <p>Copyright ©2026 DP. All rights reserved.</p>
           <p className="mt-2 flex flex-wrap gap-x-3">
             <Link to="/terms" className="underline underline-offset-2 hover:text-white">
