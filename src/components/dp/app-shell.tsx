@@ -190,15 +190,16 @@ export function AppShell({
             >
               Help
             </a>
-            <a
-              href="https://repdb.co"
-              target="_blank"
-              rel="noopener nofollow"
-              className="underline underline-offset-2 hover:text-white"
-            >
-              Exercise data by RepDB (repdb.co)
-            </a>
           </p>
+          {/* The license of the exercise pictures needs this link, in these words. */}
+          <a
+            href="https://repdb.co"
+            target="_blank"
+            rel="noopener nofollow"
+            className="mt-4 w-fit text-[11px] text-neutral-400"
+          >
+            Exercise data by RepDB (repdb.co)
+          </a>
         </div>
       </footer>
 
